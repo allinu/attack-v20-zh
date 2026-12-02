@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abuse Elevation Control Mechanism: Bypass User Account Control — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Abuse Elevation Control Mechanism: Bypass User Account Control</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Abuse Elevation Control Mechanism: Bypass User Account Control</h1>
+        <p class="subtitle"><span class="badge id">T1548.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1548.002</td></tr><tr><td>战术</td><td>权限提升</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Casey Smith; Stefan Kanthak</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2020年1月30日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能绕过 UAC 机制以提升系统上的进程权限。Windows 用户账户控制（UAC）允许程序提升其权限（以从低到高的完整性级别跟踪），以在管理员级权限下执行任务，可能会提示用户进行确认。对用户的影响 ranging 从在高强制级别下拒绝操作，到如果用户位于本地管理员组并点击通过提示则允许其执行操作，或允许其输入管理员密码以完成操作。如果计算机 UAC 保护级别设置为除最高级别之外的任何级别，某些 Windows 程序可提升权限或执行某些提升的组件对象模型对象，而无需通过 UAC 通知框提示用户。一个例子是使用 Rundll32 加载特制 DLL，该 DLL 加载自动提升的组件对象模型对象，并在通常需提升访问权限的受保护目录中执行文件操作。恶意软件也可能被注入受信任进程，以在无需提示用户的情况下获得提升权限。已发现许多绕过 UAC 的方法。UACME 的 Github readme 页面包含已发现和已实现方法的广泛列表，但可能不是绕过方法的完整列表。新的绕过方法会定期被发现，一些已在实践中使用，例如：如果已知具有管理员权限账户的凭据，某些横向移动技术也可能实现另一种绕过，因为 UAC 是单一系统安全机制，在一台系统上运行的进程的权限或完整性在远程系统上是未知的，默认默认为高完整性。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0584 · AppleJeus</li><li>G0016 · APT29</li><li>G0067 · APT37</li><li>G0082 · APT38</li><li>S0129 · AutoIt backdoor</li><li>S0640 · Avaddon</li><li>S0606 · Bad Rabbit</li><li>S1081 · BADHATCH</li><li>S0570 · BitPaymer</li><li>S1068 · BlackCat</li><li>S0089 · BlackEnergy</li><li>G0060 · BRONZE BUTLER</li><li>S1039 · Bumblebee</li><li>S1149 · CHIMNEYSWEEP</li><li>S0660 · Clambling</li><li>G0080 · Cobalt Group</li><li>S0154 · Cobalt Strike</li><li>S0527 · CSPY Downloader</li><li>S1111 · DarkGate</li><li>S0134 · Downdelph</li><li>G1006 · Earth Lusca</li><li>S0363 · Empire</li><li>G0120 · Evilnum</li><li>S0182 · FinFisher</li><li>S0666 · Gelsemium</li><li>S0531 · Grandoreiro</li><li>S0132 · H1N1</li><li>S9007 · HTTPTroy</li><li>S0260 · InvisiMole</li><li>S0250 · Koadic</li><li>S0669 · KOCTOPUS</li><li>S0356 · KONNI</li><li>S1199 · LockBit 2.0</li><li>S1202 · LockBit 3.0</li><li>S0447 · Lokibot</li><li>G1051 · Medusa Group</li><li>G0069 · MuddyWater</li><li>C0006 · Operation Honeybee</li><li>G0040 · Patchwork</li><li>S0501 · PipeMon</li></ul><h3>缓解措施（4）</h3><ul><li>M1047 · 审计</li><li>M1026 · 特权账户管理</li><li>M1051 · 更新软件</li><li>M1052 · 用户账户控制（UAC）</li></ul><h3>检测策略（1）</h3><ul><li>DET0388 · Detection Strategy for T1548.002 – Bypass User Account Control (UAC)</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据销毁（Data Destruction） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">数据销毁</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>数据销毁</h1>
+        <p class="subtitle"><span class="badge id">T0809</span> 原名：Data Destruction
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T0809</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>抑制响应功能</td></tr><tr><td>适用平台</td><td>嵌入式、Linux、网络设备、Windows</td></tr><tr><td>贡献者</td><td>Matan Dobrushin - Otorio</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2020年5月21日</td></tr><tr><td>最后修改时间</td><td>2026年10月13日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在一次行动过程中执行数据销毁。为此，攻击者可能在目标系统上投放或创建恶意软件、工具或其他非原生文件，并可能留下恶意活动的痕迹。此类非原生文件及其他数据可能在入侵过程中被删除，以保持较小的痕迹，或作为入侵后清理流程的标准环节。数据销毁还可用于使操作员界面无法响应，并阻止响应功能按预期发生。攻击者还可能销毁对事件后恢复至关重要的数据备份。大多数操作系统和设备接口都提供标准文件删除命令来执行清理，但攻击者也可能使用其他工具。两个例子是 Windows Sysinternals SDelete 和 Active@ Killdisk。</p>
+        
+        <h3>程序示例（5）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>S1157 · Fuxnet</li><li>S1045 · INCONTROLLER</li><li>S0604 · Industroyer</li><li>S0607 · KillDisk</li></ul><h3>缓解措施（3）</h3><ul><li>M0953 · 数据备份</li><li>M0926 · 特权账户管理</li><li>M0922 · 限制文件和目录权限</li></ul><h3>检测策略（4）</h3><ul><li>DET0758 · Detection of Data Destruction</li><li>AN2139</li><li>AN2194</li><li>AN2248</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

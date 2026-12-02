@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masquerading: Right-to-Left Override — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Masquerading: Right-to-Left Override</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Masquerading: Right-to-Left Override</h1>
+        <p class="subtitle"><span class="badge id">T1036.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1036.002</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月10日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用到右覆盖（RTLO 或 RLO）字符（U+202E）来伪装字符串和/或文件名，使其看起来良性。RTLO 是非打印 Unicode 字符，会使其后的文本反向显示。例如，名为 March 25 后接 U+202E 和 xcod.scr 的 Windows 屏保可执行文件将显示为 March 25 rcs.docx。名为 photo_high_re 后接 U+202E 和 gnp.js 的 JavaScript 文件将显示为 photo_high_resj.png。攻击者可能滥用 RTLO 字符作为诱骗用户执行其认为是良性文件类型的手段。这种技术的一个常见用途与鱼叉式钓鱼附件/恶意文件有关，因为如果最终用户和防御者不知道其工具如何显示和渲染 RTLO 字符，它可以同时欺骗两者。RTLO 字符的使用已在许多定向入侵尝试和犯罪活动中被发现。RTLO 也可在 Windows 注册表中使用，其中 regedit.exe 显示反向字符，但命令行工具 reg.exe 默认不显示。</p>
+        
+        <h3>程序示例（5）</h3><ul><li>G0098 · BlackTech</li><li>G0060 · BRONZE BUTLER</li><li>G0137 · Ferocious Kitten</li><li>G0004 · Ke3chang</li><li>G0029 · Scarlet Mimic</li></ul><h3>检测策略（3）</h3><ul><li>DET0527 · Right-to-Left Override Masquerading Detection via Filename and Execution Context</li><li>AN1462</li><li>AN1463</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

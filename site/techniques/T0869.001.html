@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Application Layer Protocol: DNS — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Standard Application Layer Protocol: DNS</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Standard Application Layer Protocol: DNS</h1>
+        <p class="subtitle"><span class="badge id">T0869.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T0869.001</td></tr><tr><td>战术</td><td>命令与控制</td></tr><tr><td>贡献者</td><td>Yokogawa (Thailand &amp; IT/OT SOC)</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2026年9月26日</td></tr><tr><td>最后修改时间</td><td>2026年10月15日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用域名系统（DNS）应用层协议进行通信，通过与现有流量融合来规避检测/网络过滤。到远程系统的命令以及这些命令的结果通常将嵌入客户端与服务器之间的协议流量中。DNS 协议在计算机网络中提供管理功能，因此在环境中可能非常常见。DNS 流量甚至可能在网络认证完成之前就被允许。DNS 数据包包含许多可隐藏数据的字段和报头。通常称为 DNS 隧道，攻击者可能滥用 DNS 与受害者网络内其控制下的系统通信，同时模仿正常、预期的流量。DNS 信标可用于通过 DNS 查询向远程系统发送命令。DNS 信标是通过隧道化 DNS 流量（即协议隧道）创建的。命令可能嵌入不同的 DNS 记录中，例如 TXT 或 A 记录。DNS 信标可能难以检测，因为信标与被感染设备的通信不频繁。不频繁的通信将恶意 DNS 流量隐藏在正常 DNS 流量中。攻击者还可能使用基于 TLS 的 DNS（DoT）或基于 HTTPS 的 DNS（DoH）来解析 C2 服务器。这加密了 DNS 请求，使恶意软件能够查找 C2 服务器而不被安全系统检测到（例如基于失陷指标的 DNS 过滤）。</p>
+        
+        <h3>程序示例（1）</h3><ul><li>S9046 · IOControl</li></ul><h3>缓解措施（2）</h3><ul><li>M0937 · 过滤网络流量</li><li>M0931 · 网络入侵防护</li></ul><h3>检测策略（4）</h3><ul><li>DET0934 · Behavioral Detection of DNS Protocol Misuse for Command and Control</li><li>AN2097</li><li>AN2098</li><li>AN2096</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

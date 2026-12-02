@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijack Execution Flow: DLL — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Hijack Execution Flow: DLL</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Hijack Execution Flow: DLL</h1>
+        <p class="subtitle"><span class="badge id">T1574.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1574.001</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Ami Holeston, CrowdStrike; Hajime Yanagishita, Macnica, Inc.; Marina Liang; Stefan Kanthak; Suguru Ishimaru, ITOCHU Cyber &amp; Intelligence Inc.; Travis Smith, Tripwire; Wietze Beukema @Wietze; Will Alexander, CrowdStrike; Yusuke Niwa, ITOCHU Cyber &amp; Intelligence Inc.</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2020年3月13日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可滥用动态链接库文件（DLL）以实现持久化、提升权限和规避防御。DLL 是包含可由多个程序同时使用的代码和数据的库。虽然 DLL 本身并非恶意，但它们可通过侧加载、劫持搜索顺序和幽灵 DLL 劫持等机制被滥用。攻击者滥用 DLL 的具体方式包括：攻击者可通过 DLL 侧加载执行自己的恶意载荷。侧加载涉及通过植入并调用执行其载荷的合法应用程序，劫持程序加载哪个 DLL。侧加载将受害应用程序和恶意载荷并排放置。攻击者可能使用侧加载作为掩盖其在合法、受信任且可能提升的系统或软件进程下执行操作的手段。用于侧加载载荷的良性可执行文件在投递和/或执行期间可能不会被标记。攻击者载荷在加载到受信任进程的内存之前也可能被加密/打包或以其他方式混淆。攻击者还可侧加载其他包，例如 BPL（Borland Package Library）。攻击者可多次链接 DLL 侧加载以分割功能，阻碍分析。使用多个 DLL 文件的攻击者可将加载器功能分散到不同 DLL 中，由一个主 DLL 加载分离的导出函数。将加载器功能分散到多个 DLL 使分析更加困难，因为必须收集所有文件才能完全理解恶意软件行为。另一种方法实现「加载器的加载器」，其中恶意 DLL 的唯一作用是加载包含真实载荷的第二个 DLL（或 DLL 链）。攻击者可通过劫持 Windows 加载 DLL 使用的搜索顺序来执行自己的恶意载荷。此搜索顺序是程序加载 DLL 时检查的一系列特殊和标准搜索位置。攻击者可在 DLL 搜索顺序优先于合法库位置的目录中植入特洛伊 DLL。这将导致 Windows 在受害程序调用时加载恶意 DLL。攻击者可通过 DLL 重定向直接修改搜索顺序，启用后（通过注册表或创建重定向文件）可能导致程序从不同位置加载 DLL。攻击者可利用幽灵 DLL 劫持，针对不存在的 DLL 文件的引用。他们可能通过将自己的恶意 DLL 以正确名称植入缺失模块的位置来加载它。攻击者可针对现有有效的 DLL 文件，将其替换为自己的恶意 DLL，以相同的名称和位置植入。遭受 DLL 劫持的程序可能看似正常运行，因为恶意 DLL 可配置为同时加载它们本应替换的合法 DLL，从而规避防御。当程序在加载 DLL 前将其当前目录设置为远程位置（例如 Web 共享）时，可能发生远程 DLL 劫持。如果有效 DLL 配置为以更高权限级别运行，则加载的受攻击者控制的 DLL 也将在更高级别执行。在这种情况下，此技术可用于权限提升。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0057 · 3CX Supply Chain Attack</li><li>S9027 · ANELLDR</li><li>G0099 · APT-C-36</li><li>G0073 · APT19</li><li>G0022 · APT3</li><li>G0050 · APT32</li><li>G0096 · APT41</li><li>C0040 · APT41 DUST</li><li>G0143 · Aquatic Panda</li><li>S9031 · AshTag</li><li>S0373 · Astaroth</li><li>G0135 · BackdoorDiplomacy</li><li>S0128 · BADNEWS</li><li>S0127 · BBSRAT</li><li>G0098 · BlackTech</li><li>S1226 · BOOKWORM</li><li>S0415 · BOOSTWRITE</li><li>G0060 · BRONZE BUTLER</li><li>S1063 · Brute Ratel C4</li><li>S1237 · CANONSTAGER</li><li>S0631 · Chaes</li><li>G0114 · Chimera</li><li>S1041 · Chinoxy</li><li>G1021 · Cinnamon Tempest</li><li>S1236 · CLAIMLOADER</li><li>S0660 · Clambling</li><li>S1235 · CorKLOG</li><li>S0538 · Crutch</li><li>G1034 · Daggerfly</li><li>S1111 · DarkGate</li><li>S9065 · DCSYNCER.SLICK</li><li>S0354 · Denis</li><li>S0134 · Downdelph</li><li>S0384 · Dridex</li><li>G1006 · Earth Lusca</li><li>S0624 · Ecipekac</li><li>S0554 · Egregor</li><li>S0363 · Empire</li><li>G0120 · Evilnum</li><li>G1016 · FIN13</li></ul><h3>缓解措施（5）</h3><ul><li>M1013 · 应用程序开发者指南</li><li>M1047 · 审计</li><li>M1038 · 执行防护</li><li>M1044 · 限制库加载</li><li>M1051 · 更新软件</li></ul><h3>检测策略（1）</h3><ul><li>DET0201 · Detection Strategy for Hijack Execution Flow for DLLs</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

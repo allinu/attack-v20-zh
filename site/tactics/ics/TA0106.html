@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>损害过程控制（Impair Process Control） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../../css/bootstrap.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link active" href="../../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link" href="../../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../../index.html">首页</a><a class="nav-link" href="../../matrices/index.html">矩阵</a><a class="nav-link active" href="../../tactics/index.html">战术</a><a class="nav-link" href="../../techniques/index.html">技术</a><a class="nav-link" href="../../mitigations/index.html">缓解措施</a><a class="nav-link" href="../../datasources/index.html">数据源</a><a class="nav-link" href="../../datacomponents/index.html">数据组件</a><a class="nav-link" href="../../assets/index.html">资产</a><a class="nav-link" href="../../groups/index.html">群组</a><a class="nav-link" href="../../software/index.html">软件</a><a class="nav-link" href="../../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="../index.html">战术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">损害过程控制</li></ol></nav>
+    <main class="main">
+<div class="card">
+            <h1>损害过程控制</h1>
+            <p class="subtitle"><span class="badge id">TA0106</span> 原名：Impair Process Control · 领域：工业控制系统（ICS）</p>
+            <p>攻击者正试图操纵、禁用或破坏物理控制流程。损害过程控制由攻击者用来破坏控制逻辑并对目标环境中被控制的流程造成有害影响的技术组成。感兴趣的目标可能包括操纵物理环境的活动程序或参数。这些技术还可能包括对报告要素和控制逻辑的阻止或操纵。如果攻击者修改了流程功能，他们还可能混淆结果，这些结果在其对产品或环境的产出影响中往往是自我暴露的。这些技术施加的直接物理控制还可能威胁操作员和下游用户的安全，从而触发响应机制。攻击者可能随后使用或结合使用抑制响应功能技术，以帮助成功滥用控制流程并导致影响。</p>
+            </div>
+            <div class="card"><h2>相关技术（8）</h2><ul><li><a href="../../techniques/T1693.002.html">Modify Firmware: Module Firmware</a> <span class="badge id">T1693.002</span></li><li><a href="../../techniques/T1693.001.html">Modify Firmware: System Firmware</a> <span class="badge id">T1693.001</span></li><li><a href="../../techniques/T1692.001.html">Unauthorized Message: Command Message</a> <span class="badge id">T1692.001</span></li><li><a href="../../techniques/T1692.002.html">Unauthorized Message: Reporting Message</a> <span class="badge id">T1692.002</span></li><li><a href="../../techniques/T0836.html">修改参数</a> <span class="badge id">T0836</span></li><li><a href="../../techniques/T1693.html">修改固件</a> <span class="badge id">T1693</span></li><li><a href="../../techniques/T0806.html">暴力破解 I/O</a> <span class="badge id">T0806</span></li><li><a href="../../techniques/T1692.html">未授权消息</a> <span class="badge id">T1692</span></li></ul></div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

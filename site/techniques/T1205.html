@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流量信号（Traffic Signaling） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">流量信号</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>流量信号</h1>
+        <p class="subtitle"><span class="badge id">T1205</span> 原名：Traffic Signaling
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1205</td></tr><tr><td>子技术</td><td>T1205.001 , T1205.002</td></tr><tr><td>适用平台</td><td>Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Josh Day, Gigamon; Tony Lee</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2018年4月18日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用流量信号来隐藏用于持久化或命令与控制的开放端口或其他恶意功能。流量信号涉及使用必须发送到系统的特殊值或序列，以触发特定响应，例如打开关闭的端口或执行恶意任务。这可能表现为在端口被打开之前发送一系列具有特定特征的数据包，供攻击者用于命令与控制。通常，这一系列数据包由尝试连接到预定义的关闭端口序列组成（即端口碰撞），但也可能涉及异常标志、特定字符串或其他独特特征。序列完成后，打开端口可能由基于主机的防火墙完成，但也可由自定义软件实现。攻击者还可能与已开放的端口通信，但监听该端口的服务只有在收到适当的特殊值时才会响应命令或触发其他恶意功能。观察触发通信的信号数据包可通过不同方法完成。一种最初由 Cd00r 实现的方法是使用 libpcap 库嗅探相关数据包。另一种方法利用原始套接字，使恶意软件能够使用已被其他程序占用的开放端口。在网络设备上，攻击者可能使用特制数据包，为设备提供的标准服务（如 telnet）启用网络设备身份验证。此类信号还可用于打开关闭的服务端口（如 telnet），或触发设备上恶意植入体的模块修改，添加、移除或更改恶意能力。攻击者可能使用特制数据包尝试连接到一个或多个（开放或关闭的）端口，但也可能尝试在同一端口上连接到路由器接口、广播和网络地址 IP，以实现其目标。要在嵌入式设备上启用这种流量信号，攻击者必须首先实现并利用系统镜像修补，因为架构具有单体性质。攻击者还可能使用局域网唤醒功能来开启已关机的系统。局域网唤醒是一项硬件功能，允许通过向断电系统发送特殊数据包来为其加电或唤醒。系统加电后，可能成为横向移动的目标。</p>
+        
+        <h3>程序示例（23）</h3><ul><li>S9011 · BRUSHFIRE</li><li>S1118 · BUSHWALK</li><li>S0220 · Chaos</li><li>C0029 · Cutting Edge</li><li>S1203 · J-magic</li><li>G0094 · Kimsuky</li><li>S0641 · Kobalos</li><li>S9043 · Mini Shai-Hulud</li><li>G0129 · Mustang Panda</li><li>S0664 · Pandora</li><li>S0587 · Penquin</li><li>S1228 · PUBLOAD</li><li>C0056 · RedPenguin</li><li>S1219 · REPTILE</li><li>S0446 · Ryuk</li><li>S0519 · SYNful Knock</li><li>S1239 · TONESHELL</li><li>S1201 · TRANSLATEXT</li><li>S0221 · Umbreon</li><li>G1048 · UNC3886</li><li>S0022 · Uroburos</li><li>S0430 · Winnti for Linux</li><li>S1114 · ZIPLINE</li></ul><h3>缓解措施（2）</h3><ul><li>M1042 · 禁用或移除功能或程序</li><li>M1037 · 过滤网络流量</li></ul><h3>检测策略（4）</h3><ul><li>DET0524 · Traffic Signaling (Port-knock / magic-packet → firewall or service activation) – T1205</li><li>AN1449</li><li>AN1450</li><li>AN1451</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

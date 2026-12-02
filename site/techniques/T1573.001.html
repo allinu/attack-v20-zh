@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypted Channel: Symmetric Cryptography — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Encrypted Channel: Symmetric Cryptography</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Encrypted Channel: Symmetric Cryptography</h1>
+        <p class="subtitle"><span class="badge id">T1573.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1573.001</td></tr><tr><td>战术</td><td>命令与控制</td></tr><tr><td>适用平台</td><td>ESXi、Linux、网络设备、Windows、macOS</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2020年3月16日</td></tr><tr><td>最后修改时间</td><td>2026年9月2日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可采用已知的对称加密算法隐藏命令与控制流量，而非依赖通信协议提供的任何固有保护。对称加密算法使用相同的密钥进行明文加密和密文解密。常见的对称加密算法包括 AES、DES、3DES、Blowfish 和 RC4。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0057 · 3CX Supply Chain Attack</li><li>S0066 · 3PARA RAT</li><li>S0065 · 4H RAT</li><li>S0045 · ADVSTORESHELL</li><li>G0007 · APT28</li><li>G0064 · APT33</li><li>S0438 · Attor</li><li>S0344 · Azorult</li><li>S0245 · BADCALL</li><li>S0128 · BADNEWS</li><li>S0234 · Bandook</li><li>S0534 · Bazar</li><li>S0127 · BBSRAT</li><li>S0574 · BendyBear</li><li>S0268 · Bisonal</li><li>S0520 · BLINDINGCAN</li><li>S0486 · Bonadan</li><li>S1226 · BOOKWORM</li><li>G0060 · BRONZE BUTLER</li><li>S1039 · Bumblebee</li><li>S0077 · CallMe</li><li>S0030 · Carbanak</li><li>S0348 · Cardinal RAT</li><li>S1224 · CASTLETAP</li><li>S0220 · Chaos</li><li>S0674 · CharmPower</li><li>S0144 · ChChes</li><li>S0023 · CHOPSTICK</li><li>S0154 · Cobalt Strike</li><li>S0244 · Comnie</li><li>G1052 · Contagious Interview</li><li>S0137 · CORESHELL</li><li>S0050 · CosmicDuke</li><li>G0012 · Darkhotel</li><li>S0187 · Daserf</li><li>S0021 · Derusbi</li><li>S0200 · Dipsind</li><li>S0472 · down_new</li><li>S0134 · Downdelph</li><li>S0384 · Dridex</li></ul><h3>缓解措施（1）</h3><ul><li>M1031 · 网络入侵防护</li></ul><h3>检测策略（5）</h3><ul><li>DET0143 · Detection Strategy for Encrypted Channel via Symmetric Cryptography across OS Platforms</li><li>AN0401</li><li>AN0402</li><li>AN0403</li><li>AN0404</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

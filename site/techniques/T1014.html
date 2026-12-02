@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rootkit — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Rootkit</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Rootkit</h1>
+        <p class="subtitle"><span class="badge id">T1014</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1014</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Menachem Goldstein</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用 rootkit 隐藏程序、文件、网络连接、服务、驱动程序和其他系统组件的存在。Rootkit 是通过拦截/钩取和修改提供系统信息的操作系统 API 调用来隐藏恶意软件存在的程序。Rootkit 或启用 rootkit 的功能可能驻留在操作系统的用户级或内核级或更低层，包括管理程序或系统固件。Windows、Linux 和 Mac OS X 系统都曾出现过 rootkit。驻留或修改引导扇区的 rootkit 称为 Bootkit，专门针对操作系统的引导过程。</p>
+        
+        <h3>程序示例（33）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>G0007 · APT28</li><li>G0096 · APT41</li><li>C0046 · ArcaneDoor</li><li>S0484 · Carberp</li><li>S0572 · Caterpillar WebShell</li><li>S1105 · COATHANGER</li><li>S0502 · Drovorub</li><li>S0377 · Ebury</li><li>S0047 · Hacking Team UEFI Rootkit</li><li>S0394 · HiddenWasp</li><li>S0135 · HIDEDRV</li><li>S0009 · Hikit</li><li>S0601 · Hildegard</li><li>S0040 · HTRAN</li><li>S1186 · Line Dancer</li><li>S0397 · LoJax</li><li>S1220 · MEDUSA</li><li>S0012 · PoisonIvy</li><li>S0458 · Ramsay</li><li>C0056 · RedPenguin</li><li>S1219 · REPTILE</li><li>G0106 · Rocke</li><li>S0468 · Skidmap</li><li>S0603 · Stuxnet</li><li>G0139 · TeamTNT</li><li>S0221 · Umbreon</li><li>G1048 · UNC3886</li><li>S0022 · Uroburos</li><li>S0670 · WarzoneRAT</li><li>S0430 · Winnti for Linux</li><li>G0044 · Winnti Group</li><li>S0027 · Zeroaccess</li></ul><h3>检测策略（3）</h3><ul><li>DET0377 · Detection of Kernel/User-Level Rootkit Behavior Across Platforms</li><li>AN1062</li><li>AN1063</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

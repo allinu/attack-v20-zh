@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外部远程服务（External Remote Services） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">外部远程服务</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>外部远程服务</h1>
+        <p class="subtitle"><span class="badge id">T1133</span> 原名：External Remote Services
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1133</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>适用平台</td><td>容器、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Alfredo Oliveira, Trend Micro; Ariel Shuper, Cisco; Brad Geesaman, @bradgeesaman; Daniel Oakley; David Fiser, @anu4is, Trend Micro; David Tayouri; ExtraHop; Idan Frimark, Cisco; Jay Chen, Palo Alto Networks; Liran Ravich, CardinalOps; Magno Logan, @magnologan, Trend Micro; Rory McCune, Aqua Security; Travis Smith, Tripwire; Vishwas Manral, McAfee; Yossi Weizman, Azure Defender Research Team; Yuval Avrahami, Palo Alto Networks</td></tr><tr><td>版本</td><td>2.5</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能利用面向外部访问的远程服务来初步访问和/或在网络中持久化。VPN、Citrix 等远程服务及其他访问机制允许用户从外部位置连接到企业内部网络资源。通常存在远程服务网关来管理这些服务的连接和凭据认证。Windows 远程管理和 VNC 等服务也可在外部使用。使用该服务通常需要访问有效账户，这可通过凭据诱骗获得，或在攻陷企业网络后从用户处获取凭据。在行动期间，远程服务访问可用作冗余或持久化访问机制。也可能通过无需身份验证的暴露服务获得访问。在容器化环境中，这可能包括暴露的 Docker API、Kubernetes API 服务器、kubelet 或 Kubernetes 仪表板等 Web 应用程序。攻击者还可能通过在已攻陷系统上配置 Tor 隐藏服务来在网络上建立持久化。攻击者可利用 ShadowLink 工具来协助安装和配置 Tor 隐藏服务。随后，由于 ShadowLink 在已攻陷系统上设置了 .onion 地址，可通过 Tor 网络访问该 Tor 隐藏服务。ShadowLink 可用于将任何入站连接转发到 RDP，使攻击者获得远程访问。攻击者可能通过将 ShadowLink 伪装成 MS Defender 应用程序，使其在系统上持久化。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0028 · 2015 Ukraine Electric Power Attack</li><li>C0063 · 2025 Poland Wiper Attacks</li><li>G1024 · Akira</li><li>G0099 · APT-C-36</li><li>G0026 · APT18</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>G0096 · APT41</li><li>C0046 · ArcaneDoor</li><li>C0027 · C0027</li><li>C0032 · C0032</li><li>G0114 · Chimera</li><li>C0004 · CostaRicto</li><li>S0600 · Doki</li><li>G0035 · Dragonfly</li><li>G1003 · Ember Bear</li><li>G1016 · FIN13</li><li>G0053 · FIN5</li><li>G0093 · GALLIUM</li><li>G0115 · GOLD SOUTHFIELD</li><li>S0601 · Hildegard</li><li>G0004 · Ke3chang</li><li>G0094 · Kimsuky</li><li>S0599 · Kinsing</li><li>G1004 · LAPSUS$</li><li>G0065 · Leviathan</li><li>S0362 · Linux Rabbit</li><li>S1060 · Mafalda</li><li>C0002 · Night Dragon</li><li>G0049 · OilRig</li><li>C0012 · Operation CuckooBees</li><li>C0014 · Operation Wocao</li><li>G1040 · Play</li><li>G0034 · Sandworm Team</li><li>G1015 · Scattered Spider</li><li>G1041 · Sea Turtle</li><li>C0024 · SolarWinds Compromise</li><li>G0139 · TeamTNT</li><li>G0027 · Threat Group-3390</li><li>G1047 · Velvet Ant</li></ul><h3>缓解措施（5）</h3><ul><li>M1042 · 禁用或移除功能或程序</li><li>M1035 · 限制通过网络访问资源</li><li>M1032 · 多因素认证（MFA）</li><li>M1030 · 网络分段</li><li>M1021 · 限制基于 Web 的内容</li></ul><h3>检测策略（4）</h3><ul><li>DET0354</li><li>AN1005</li><li>AN1006</li><li>AN1007</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

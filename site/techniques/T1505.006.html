@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Software Component: vSphere Installation Bundles — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Server Software Component: vSphere Installation Bundles</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Server Software Component: vSphere Installation Bundles</h1>
+        <p class="subtitle"><span class="badge id">T1505.006</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1505.006</td></tr><tr><td>战术</td><td>持久化</td></tr><tr><td>适用平台</td><td>ESXi</td></tr><tr><td>贡献者</td><td>Janantha Marasinghe</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2025年3月27日</td></tr><tr><td>最后修改时间</td><td>2025年4月15日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用 vSphere 安装捆绑包（VIB），建立对 ESXi 管理程序的持久访问。VIB 是用于 VMware 环境中软件分发和虚拟系统管理的文件集合。由于 ESXi 使用内存文件系统，对大多数文件所做的更改存储在 RAM 而非持久存储中，这些修改在重启后会丢失。然而，VIB 可用于创建启动任务、应用自定义防火墙规则，或部署跨重启持续存在的二进制文件。通常，管理员使用 VIB 进行更新和系统维护。VIB 可分解为三个组件：攻击者可利用恶意 VIB 包维持对 ESXi 管理程序的持久访问，使系统更改在 ESXi 每次启动时执行——例如使用 esxcli 为后门流量启用防火墙规则、在硬编码端口上创建监听器，以及执行后门。攻击者还可能通过修改 XML 描述符文件，将其恶意 VIB 文件伪装为 PartnerSupported。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>G1048 · UNC3886</li><li>S1218 · VIRTUALPIE</li></ul><h3>缓解措施（3）</h3><ul><li>M1047 · 审计</li><li>M1046 · 启动完整性</li><li>M1045 · 代码签名</li></ul><h3>检测策略（1）</h3><ul><li>DET0535 · Detect Abuse of vSphere Installation Bundles (VIBs) for Persistent Access</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

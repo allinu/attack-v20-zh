@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云服务发现（Cloud Service Discovery） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">云服务发现</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>云服务发现</h1>
+        <p class="subtitle"><span class="badge id">T1526</span> 原名：Cloud Service Discovery
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1526</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>IaaS、身份提供程序、办公套件、SaaS</td></tr><tr><td>贡献者</td><td>Arun Seelagan, CISA; Praetorian; Suzy Schapperle - Microsoft Azure Red Team; Thanabodi Phrakhun, I-SECURE</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2019年8月30日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在获得访问后尝试枚举系统上运行的云服务。这些方法可能因平台即服务（PaaS）、基础设施即服务（IaaS）或软件即服务（SaaS）而异。各云提供商中存在许多服务，可包括持续集成和持续交付（CI/CD）、Lambda 函数、Entra ID 等。它们还可能包括安全服务（如 AWS GuardDuty 和 Microsoft Defender for Cloud）以及日志服务（如 AWS CloudTrail 和 Google Cloud Audit Logs）。攻击者可能尝试发现整个环境中启用的服务信息。Azure 工具和 API（如 Microsoft Graph API 和 Azure Resource Manager API）可枚举资源和服务，包括应用程序、管理组、资源和策略定义，以及可由某个身份访问的关系。例如，Stormspotter 是一个用于枚举和构建 Azure 资源与服务图形的开源工具，Pacu 是一个开源 AWS 利用框架，支持多种发现云服务的方法。攻击者可使用获得的信息来塑造后续行为，例如针对枚举出的服务中的数据或凭据，或通过禁用或修改工具、禁用或修改云日志来规避已识别的防御。</p>
+        
+        <h3>程序示例（7）</h3><ul><li>S0677 · AADInternals</li><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>S1091 · Pacu</li><li>S0684 · ROADTools</li><li>G1053 · Storm-0501</li><li>S9041 · TeamPCP Cloud Stealer</li><li>S9009 · TruffleHog</li></ul><h3>检测策略（4）</h3><ul><li>DET0402 · Detection Strategy for Cloud Service Discovery</li><li>AN1128</li><li>AN1129</li><li>AN1130</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

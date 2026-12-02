@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compromise Infrastructure: Domains — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Compromise Infrastructure: Domains</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Compromise Infrastructure: Domains</h1>
+        <p class="subtitle"><span class="badge id">T1584.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1584.001</td></tr><tr><td>战术</td><td>资源开发</td></tr><tr><td>适用平台</td><td>PRE</td></tr><tr><td>贡献者</td><td>Jeremy Galloway</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2020年10月1日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可劫持可用于定向攻击的域名和/或子域名。域名注册劫持是在未经原始注册者许可的情况下更改域名注册的行为。攻击者可能获得列为域名所有者的电子邮件账户的访问权限。随后，攻击者可声称忘记密码，以更改域名注册。其他可能性包括对社会工程域名注册帮助台以获得账户访问权限、利用续费流程漏洞，或攻陷支持管理域名的云服务（例如 AWS Route53）。当组织拥有指向不存在或已停用资源的 DNS 条目时，可能发生子域名劫持。在这种情况下，攻击者可控制子域名，并利用与该域名关联的信任开展行动。攻陷域名的攻击者还可能从事域名影子（domain shadowing），在其控制下创建恶意子域名，同时保留任何现有 DNS 记录。由于服务不会中断，恶意子域名可能长期不被察觉。</p>
+        
+        <h3>程序示例（12）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>G0006 · APT1</li><li>C0010 · C0010</li><li>C0021 · C0021</li><li>S1138 · Gootloader</li><li>G0094 · Kimsuky</li><li>G0059 · Magic Hound</li><li>G1020 · Mustard Tempest</li><li>C0022 · Operation Dream Job</li><li>G1008 · SideCopy</li><li>C0024 · SolarWinds Compromise</li><li>G0134 · Transparent Tribe</li></ul><h3>缓解措施（1）</h3><ul><li>M1056 · 攻陷前</li></ul><h3>检测策略（1）</h3><ul><li>DET0863 · Detection of Domains</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

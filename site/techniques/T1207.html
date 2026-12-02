@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流氓域控制器（Rogue Domain Controller） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">流氓域控制器</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>流氓域控制器</h1>
+        <p class="subtitle"><span class="badge id">T1207</span> 原名：Rogue Domain Controller
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1207</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>防御损害</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Vincent Le Toux</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2018年4月18日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能注册恶意域控制器，以实现对 Active Directory 数据的操纵。DCShadow 可用于创建恶意域控制器（DC）。DCShadow 是一种通过注册（或重用不活动的注册）并模拟 DC 的行为来操纵 Active Directory（AD）数据（包括对象和架构）的方法。一旦注册，恶意 DC 可能能够向 AD 基础设施注入并复制任何域对象的更改，包括凭据和密钥。注册恶意 DC 涉及在 AD 架构的配置分区中创建新的服务器和 nTDSDSA 对象，这需要管理员权限（域管理员或 DC 本地管理员）或 KRBTGT 哈希。此技术可能绕过系统日志记录和安全监控，例如安全信息和事件管理（SIEM）产品（因为在恶意 DC 上执行的操作可能不会报告给这些传感器）。此技术还可用于更改和删除复制及其他相关元数据，以阻碍取证分析。攻击者还可能利用此技术执行 SID 历史注入，和/或操纵 AD 对象（如账户、访问控制列表、架构），以建立持久化后门。</p>
+        
+        <h3>程序示例（1）</h3><ul><li>S0002 · Mimikatz</li></ul><h3>检测策略（1）</h3><ul><li>DET0276</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

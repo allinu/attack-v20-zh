@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy: Multi-hop Proxy — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Proxy: Multi-hop Proxy</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Proxy: Multi-hop Proxy</h1>
+        <p class="subtitle"><span class="badge id">T1090.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1090.003</td></tr><tr><td>战术</td><td>命令与控制</td></tr><tr><td>适用平台</td><td>ESXi、Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Eduardo Chavarro Ovalle</td></tr><tr><td>版本</td><td>2.4</td></tr><tr><td>创建时间</td><td>2020年3月14日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能将多个代理链接在一起以掩盖恶意流量的来源。通常，防御者将能够识别恶意流量进入其网络前经过的最后一个代理；防御者可能能够也可能无法识别最后一个代理之前的任何代理。这种技术通过要求防御者通过多个代理追踪恶意流量以识别其来源，使识别恶意流量的原始来源更加困难。例如，攻击者可能构建或使用洋葱路由网络——例如公开可用的 Tor 网络——通过被攻陷的群体传输加密的 C2 流量，允许与网络内任何设备通信。攻击者还可能使用由虚拟专用服务器（VPS）、物联网（IoT）设备、智能设备和寿命终止的路由器组成的操作中继盒（ORB）网络来混淆其操作。在网络基础设施的情况下，攻击者可能利用多个被攻陷设备创建多跳代理链（即网络设备）。通过利用路由器上的补丁系统映像，攻击者可以向受影响的网络设备添加自定义代码，在这些节点之间实现洋葱路由。此方法依赖于网络边界桥接方法，允许攻击者越过互联网边界的受保护网络边界进入组织的广域网（WAN）。ICMP 等协议可用作传输。类似地，攻击者可能滥用点对点（P2P）和面向区块链的基础设施，在对等节点的去中心化网络之间实现路由。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>S1087 · AsyncRAT</li><li>S0438 · Attor</li><li>S1184 · BOLDMOVE</li><li>C0004 · CostaRicto</li><li>S0687 · Cyclops Blink</li><li>S0281 · Dok</li><li>S0384 · Dridex</li><li>G1003 · Ember Bear</li><li>G0085 · FIN4</li><li>C0053 · FLORAHOX Activity</li><li>S1144 · FRP</li><li>G0047 · Gamaredon Group</li><li>S0342 · GreyEnergy</li><li>G0100 · Inception</li><li>S0604 · Industroyer</li><li>S0276 · Keydnap</li><li>S0641 · Kobalos</li><li>G0065 · Leviathan</li><li>G0030 · Lotus Blossom</li><li>S0282 · MacSpy</li><li>G1051 · Medusa Group</li><li>S9043 · Mini Shai-Hulud</li><li>S1106 · NGLite</li><li>S1100 · Ninja</li><li>S1107 · NKAbuse</li><li>C0014 · Operation Wocao</li><li>C0055 · Quad7 Activity</li><li>C0056 · RedPenguin</li><li>C0059 · Salesforce Data Exfiltration</li><li>G1045 · Salt Typhoon</li><li>G1057 · ShinyHunters</li><li>S0623 · Siloscape</li><li>C0052 · SPACEHOP Activity</li><li>S0491 · StrongPity</li><li>S9001 · SystemBC</li><li>S0183 · Tor</li><li>S0022 · Uroburos</li></ul><h3>缓解措施（1）</h3><ul><li>M1037 · 过滤网络流量</li></ul><h3>检测策略（5）</h3><ul><li>DET0359 · Multi-hop Proxy Behavior via Relay Node Chaining, Onion Routing, and Network Tunneling</li><li>AN1021</li><li>AN1022</li><li>AN1023</li><li>AN1024</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

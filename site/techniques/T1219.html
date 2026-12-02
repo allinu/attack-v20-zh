@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>远程访问工具（Remote Access Tools） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">远程访问工具</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>远程访问工具</h1>
+        <p class="subtitle"><span class="badge id">T1219</span> 原名：Remote Access Tools
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1219</td></tr><tr><td>子技术</td><td>T1219.001 , T1219.002 , T1219.003</td></tr><tr><td>战术</td><td>命令与控制</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Dray Agha, @Purp1eW0lf, Huntress Labs; Matt Kelly, @breakersall; Zachary Stanford, @svch0st</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2018年4月18日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用合法的远程访问工具在网络中建立交互式命令与控制通道。远程访问工具通过图形界面、命令行交互、通过开发或管理软件的协议隧道，或硬件级访问（例如 IP 上的 KVM（键盘、视频、鼠标）解决方案），在两个受信任主机之间创建会话。桌面支持软件（通常是图形界面）和远程管理软件（通常是命令行界面）允许用户远程控制计算机，如同继承用户或软件权限的本地用户一样。此软件通常用于故障排除、软件安装和系统管理。攻击者可能类似地滥用 EDR 和其他防御工具中包含的远程访问响应功能。远程访问工具可在攻陷后安装和使用，作为冗余访问的替代通信通道，或与目标系统建立交互式远程桌面会话。它也可作为恶意软件组件，用于建立与服务或受攻击者控制系统的反向连接或回连。许多远程访问工具的安装还可能包含持久化（例如软件的安装例程会创建 Windows 服务）。远程访问模块/功能也可能作为其他现有软件的一部分存在（例如 Google Chrome 的远程桌面）。</p>
+        
+        <h3>程序示例（22）</h3><ul><li>G1024 · Akira</li><li>G1043 · BlackByte</li><li>S0030 · Carbanak</li><li>G0008 · Carbanak</li><li>G0080 · Cobalt Group</li><li>G0105 · DarkVishnya</li><li>S0384 · Dridex</li><li>S0554 · Egregor</li><li>G0046 · FIN7</li><li>G0115 · GOLD SOUTHFIELD</li><li>S0601 · Hildegard</li><li>G1032 · INC Ransom</li><li>S1245 · InvisibleFerret</li><li>G1051 · Medusa Group</li><li>C0002 · Night Dragon</li><li>G0049 · OilRig</li><li>C0060 · Operation AkaiRyū</li><li>S0148 · RTM</li><li>G0034 · Sandworm Team</li><li>G1057 · ShinyHunters</li><li>G0139 · TeamTNT</li><li>S0266 · TrickBot</li></ul><h3>缓解措施（5）</h3><ul><li>M1042 · 禁用或移除功能或程序</li><li>M1038 · 执行防护</li><li>M1037 · 过滤网络流量</li><li>M1034 · 限制硬件安装</li><li>M1031 · 网络入侵防护</li></ul><h3>检测策略（3）</h3><ul><li>DET0496 · Behavior-Chain Detection for Remote Access Tools (Tool-Agnostic)</li><li>AN1367</li><li>AN1368</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

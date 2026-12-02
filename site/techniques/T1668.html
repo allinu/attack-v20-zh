@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独占控制（Exclusive Control） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">独占控制</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>独占控制</h1>
+        <p class="subtitle"><span class="badge id">T1668</span> 原名：Exclusive Control
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1668</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>持久化</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Menachem Goldstein</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2025年1月31日</td></tr><tr><td>最后修改时间</td><td>2025年4月15日</td></tr></table>
+        
+        <p class="tech-desc">成功攻陷系统的攻击者可能试图通过在其身后「关门」来维持持久化，换言之，阻止其他威胁行为者最初访问或在同一系统上维持立足点。例如，攻击者可能修补已攻陷且存在漏洞的系统，以防止其他威胁行为者将来利用该漏洞。他们也可能通过其他方式「关门」，例如禁用易受攻击的服务、剥夺账户权限，或移除已存在于被攻陷设备上的其他恶意软件。阻碍其他威胁行为者可能使攻击者维持对已攻陷系统或网络的唯一访问。这使该威胁行为者无需与其他威胁行为者竞争，甚至无需担心被其他威胁行为者移除。这也减少了环境中的「噪声」，降低了被防御者发现并驱逐的可能性。最后，在资源劫持的情况下，充分利用被攻陷设备的全部能力可使威胁行为者实现利润最大化。</p>
+        
+        <h3>检测策略（3）</h3><ul><li>DET0015 · Detection Strategy for Exclusive Control</li><li>AN0046</li><li>AN0047</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

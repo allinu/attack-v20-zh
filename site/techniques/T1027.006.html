@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscated Files or Information: HTML Smuggling — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Obfuscated Files or Information: HTML Smuggling</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Obfuscated Files or Information: HTML Smuggling</h1>
+        <p class="subtitle"><span class="badge id">T1027.006</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1027.006</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Jonathan Boucher, @crash_wave, Bank of Canada; Krishnan Subramanian, @krish203; Stan Hegt, Outflank; Vinay Pidathala</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2021年5月20日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过将恶意有效载荷隐藏在看似良性的 HTML 文件中，将数据和文件偷运过内容过滤器。HTML 文档可以存储称为 JavaScript Blob 的大型二进制对象（表示原始字节的不可变数据），这些对象稍后可以构造为类文件对象。数据也可以存储在 Data URL 中，它支持在 HTML 文档中内联嵌入媒体类型或 MIME 文件。HTML5 还引入了可用于启动文件下载的 download 属性。攻击者可能通过滥用 JavaScript Blob 和/或 HTML5 download 属性，通过 HTML 偷运向受害者交付绕过安全控制的有效载荷。Web 内容过滤器等安全控制可能无法识别 HTML/JS 文件中偷运的恶意文件，因为内容可能基于通常良性的 MIME 类型，例如 text/plain 和/或 text/html。恶意文件或数据可以通过 Data URL 和/或 JavaScript Blob 混淆并隐藏在 HTML 文件中，并在到达受害者时反混淆（即反混淆/解码文件或信息），可能绕过内容过滤器。例如，JavaScript Blob 可被滥用于在受害者机器上动态生成恶意文件，并可能通过滥用 msSaveBlob 等 JavaScript 函数将其投放到磁盘。</p>
+        
+        <h3>程序示例（3）</h3><ul><li>G0016 · APT29</li><li>S0634 · EnvyScout</li><li>S0650 · QakBot</li></ul><h3>缓解措施（1）</h3><ul><li>M1048 · 应用程序隔离与沙箱</li></ul><h3>检测策略（3）</h3><ul><li>DET0313 · Detection Strategy for HTML Smuggling via JavaScript Blob + Dynamic File Drop</li><li>AN0873</li><li>AN0874</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

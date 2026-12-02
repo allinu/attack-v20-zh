@@ -1,0 +1,1061 @@
+MITRE ATT&CK v20 中文术语对照表
+============================================================
+
+/etc/passwd and /etc/shadow	/etc/passwd 与 /etc/shadow
+AI Result Poisoning	AI 结果投毒（AI Result Poisoning）
+AI-Enabled Exfiltration	AI 赋能的窃取（AI-Enabled Exfiltration）
+API Calls	API 调用
+ARP Cache Poisoning	ARP 缓存投毒
+AS-REP Roasting	AS-REP 烘焙（AS-REP Roasting）
+Abuse Accessibility Features	滥用辅助功能
+Abuse Elevation Control Mechanism	滥用提权控制机制
+Access Management	访问管理
+Access Notifications	访问通知
+Access Token Manipulation	访问令牌操纵
+Accessibility Features	辅助功能
+Account Access Removal	账户访问移除
+Account Discovery	账户发现
+Account Manipulation	账户操纵
+Account Use Policies	账户使用策略
+Accounts	账户
+Acquire Access	获取访问权限
+Acquire Infrastructure	获取基础设施
+Activate Firmware Update Mode	激活固件更新模式
+Active DNS	主动 DNS
+Active Directory	Active Directory（活动目录）
+Active Directory Configuration	Active Directory 配置
+Active Directory Credential Request	Active Directory 凭据请求
+Active Directory Object Access	Active Directory 对象访问
+Active Directory Object Creation	Active Directory 对象创建
+Active Directory Object Deletion	Active Directory 对象删除
+Active Directory Object Modification	Active Directory 对象修改
+Active Scanning	主动扫描
+Active Setup	Active Setup（活动安装）
+Add-ins	加载项
+Additional Cloud Credentials	附加云凭据
+Additional Cloud Roles	附加云角色
+Additional Container Cluster Roles	附加容器集群角色
+Additional Email Delegate Permissions	附加邮件代理权限
+Additional Local or Domain Groups	附加本地或域组
+Adversary-in-the-Middle	中间人攻击（Adversary-in-the-Middle）
+Alarm Suppression	告警抑制
+Anti-Automation Evasion	反自动化规避
+Antivirus/Antimalware	防病毒/反恶意软件
+AppCert DLLs	AppCert DLL
+AppDomainManager	AppDomainManager
+AppInit DLLs	AppInit DLL
+AppleScript	AppleScript
+Application Access Token	应用程序访问令牌
+Application Assets	应用程序资产
+Application Developer Guidance	应用程序开发者指南
+Application Exhaustion Flood	应用耗尽型洪泛
+Application Isolation and Sandboxing	应用程序隔离与沙箱
+Application Layer Protocol	应用层协议
+Application Log	应用程序日志
+Application Log Content	应用程序日志内容
+Application Permission	应用程序权限
+Application Server	应用服务器
+Application Shimming	应用程序垫片（Application Shimming）
+Application State	应用程序状态
+Application Versioning	应用程序版本控制
+Application Vetting	应用程序审查
+Application Window Discovery	应用窗口发现
+Application or System Exploitation	应用程序或系统利用
+Archive Collected Data	归档收集的数据
+Archive via Custom Method	通过自定义方法归档
+Archive via Library	通过库归档
+Archive via Utility	通过实用工具归档
+Artificial Intelligence	人工智能（Artificial Intelligence）
+Asset	资产
+Asset Inventory	资产清单
+Asymmetric Cryptography	非对称密码学
+Asynchronous Procedure Call	异步过程调用（APC）
+At	At（at 命令）
+Attestation	证明（Attestation）
+Audio Capture	音频捕获
+Audio-Visual Content	音视频内容
+Audit	审计
+Authentication Package	认证包
+Authorization Enforcement	授权强制
+AutoHotKey & AutoIT	AutoHotKey 与 AutoIT
+Automate CAPTCHA Completion	自动化完成 CAPTCHA
+Automated Collection	自动化收集
+Automated Exfiltration	自动化外传
+Autorun Image	自动运行映像
+Avoid CAPTCHA	规避 CAPTCHA
+BITS Jobs	BITS 作业（BITS Jobs）
+Backup Software Discovery	备份软件发现
+Bandwidth Hijacking	带宽劫持
+Behavior Prevention on Endpoint	端点行为防护
+Bidirectional Communication	双向通信
+Binary Padding	二进制填充
+Bind Mounts	绑定挂载
+Block Communications	阻断通信
+Block Operational Technology Message	阻断运营技术消息
+Boot Integrity	启动完整性
+Boot or Logon Autostart Execution	引导或登录时自动启动执行
+Boot or Logon Initialization Scripts	引导或登录初始化脚本
+Bootkit	Bootkit（引导区恶意软件）
+Botnet	僵尸网络
+Break Process Trees	中断进程树
+Broadcast Discovery	广播发现
+Broadcast Receivers	广播接收器
+Browser Extensions	浏览器扩展
+Browser Fingerprint	浏览器指纹
+Browser Information Discovery	浏览器信息发现
+Browser Session Hijacking	浏览器会话劫持
+Brute Force	暴力破解
+Brute Force I/O	暴力破解 I/O
+Build Image on Host	在主机上构建映像
+Business Relationships	业务关系
+Bypass User Account Control	绕过用户账户控制（UAC）
+CDNs	CDN（内容分发网络）
+CMSTP	CMSTP
+COR_PROFILER	COR_PROFILER
+Cached Domain Credentials	缓存的域凭据
+Calendar Entries	日历条目
+Call Control	调用控制
+Call Log	通话记录
+Ccache Files	Ccache 文件
+Certificate	证书
+Certificate Registration	证书注册
+Change Credential	更改凭据
+Change Default File Association	更改默认文件关联
+Change Operating Mode	更改运行模式
+Chat Messages	聊天消息
+Clear Command History	清除命令历史
+Clear Linux or Mac System Logs	清除 Linux 或 Mac 系统日志
+Clear Mailbox Data	清除邮箱数据
+Clear Network Connection History and Configurations	清除网络连接历史与配置
+Clear Persistence	清除持久化
+Clear Windows Event Logs	清除 Windows 事件日志
+ClickOnce	ClickOnce
+Client Configurations	客户端配置
+Clipboard Data	剪贴板数据
+Cloud API	云 API
+Cloud Account	云账户
+Cloud Accounts	云账户
+Cloud Administration Command	云管理命令
+Cloud Application Integration	云应用集成
+Cloud Firewall	云防火墙
+Cloud Groups	云组
+Cloud Infrastructure Discovery	云基础设施发现
+Cloud Instance Metadata API	云实例元数据 API
+Cloud Secrets Management Stores	云密钥管理存储
+Cloud Service	云服务
+Cloud Service Dashboard	云服务仪表板
+Cloud Service Disable	禁用云服务
+Cloud Service Discovery	云服务发现
+Cloud Service Enumeration	云服务枚举
+Cloud Service Hijacking	云服务劫持
+Cloud Service Metadata	云服务元数据
+Cloud Service Modification	云服务修改
+Cloud Services	云服务
+Cloud Storage	云存储
+Cloud Storage Access	云存储访问
+Cloud Storage Creation	云存储创建
+Cloud Storage Deletion	云存储删除
+Cloud Storage Enumeration	云存储枚举
+Cloud Storage Metadata	云存储元数据
+Cloud Storage Modification	云存储修改
+Cloud Storage Object Discovery	云存储对象发现
+Cluster	集群
+Code Repositories	代码仓库
+Code Signing	代码签名
+Code Signing Certificates	代码签名证书
+Code Signing Policy Modification	代码签名策略修改
+Collection	收集
+Command	命令
+Command Execution	命令执行
+Command Message	命令消息
+Command Obfuscation	命令混淆
+Command and Control	命令与控制
+Command and Scripting Interpreter	命令与脚本解释器
+Commonly Used Port	常用端口
+Communication Authenticity	通信真实性
+Communication Through Removable Media	通过可移动介质通信
+Compile After Delivery	投递后编译
+Compiled HTML File	编译的 HTML 文件（CHM）
+Component Firmware	组件固件
+Component Object Model	组件对象模型（COM）
+Component Object Model Hijacking	组件对象模型劫持
+Compression	压缩
+Compromise Accounts	攻陷账户
+Compromise Application Executable	攻陷应用程序可执行文件
+Compromise Client Software Binary	攻陷客户端软件二进制文件
+Compromise Hardware Supply Chain	攻陷硬件供应链
+Compromise Host Software Binary	攻陷主机软件二进制文件
+Compromise Infrastructure	攻陷基础设施
+Compromise Software Dependencies and Development Tools	攻陷软件依赖与开发工具
+Compromise Software Supply Chain	攻陷软件供应链
+Compute Hijacking	计算资源劫持
+Conceal Multimedia Files	隐藏多媒体文件
+Conditional Access Policies	条件访问策略
+Confluence	Confluence
+Connection Proxy	连接代理
+Contact List	联系人列表
+Container	容器
+Container API	容器 API
+Container Administration Command	容器管理命令
+Container CLI/API	容器 CLI/API
+Container Creation	容器创建
+Container Enumeration	容器枚举
+Container Orchestration Job	容器编排作业
+Container Service	容器服务
+Container Start	容器启动
+Container and Resource Discovery	容器与资源发现
+Content Injection	内容注入
+Control Panel	控制面板
+Control Server	控制服务器
+Create Account	创建账户
+Create Cloud Instance	创建云实例
+Create Process with Token	使用令牌创建进程
+Create Snapshot	创建快照
+Create or Modify System Process	创建或修改系统进程
+Credential API Hooking	凭据 API 挂钩
+Credential Access	凭据访问
+Credential Access Protection	凭据访问防护
+Credential Stuffing	凭据填充（Credential Stuffing）
+Credentials	凭据
+Credentials In Files	文件中的凭据
+Credentials from Password Store	来自密码存储的凭据
+Credentials from Password Stores	来自密码存储的凭据
+Credentials from Web Browsers	来自 Web 浏览器的凭据
+Credentials in Registry	注册表中的凭据
+Cron	Cron
+Customer Relationship Management Software	客户关系管理软件
+DCSync	DCSync
+DHCP Spoofing	DHCP 欺骗
+DLL	DLL（动态链接库）
+DNS	DNS
+DNS Calculation	DNS 计算
+DNS Server	DNS 服务器
+DNS/Passive DNS	DNS/被动 DNS
+Damage to Property	财产损坏
+Data Backup	数据备份
+Data Destruction	数据销毁
+Data Encoding	数据编码
+Data Encrypted for Impact	为产生影响而加密数据
+Data Gateway	数据网关
+Data Historian	数据历史库（Data Historian）
+Data Loss Prevention	数据防泄漏（DLP）
+Data Manipulation	数据操纵
+Data Obfuscation	数据混淆
+Data Staged	暂存数据
+Data Transfer Size Limits	数据传输大小限制
+Data from Cloud Storage	来自云存储的数据
+Data from Configuration Repository	来自配置存储库的数据
+Data from Information Repositories	来自信息存储库的数据
+Data from Local System	来自本地系统的数据
+Data from Network Shared Drive	来自网络共享驱动器的数据
+Data from Removable Media	来自可移动介质的数据
+Databases	数据库
+Dead Drop Resolver	死信箱解析器（Dead Drop Resolver）
+Debugger Evasion	调试器规避
+Defacement	篡改网页
+Default Accounts	默认账户
+Default Credentials	默认凭据
+Defense Evasion	防御规避
+Defense Impairment	防御损害
+Delay Execution	延迟执行
+Delete Cloud Instance	删除云实例
+Deliver Malicious Application via Other Means	通过其他方式投递恶意应用
+Denial of Control	控制拒绝
+Denial of Service	拒绝服务
+Denial of View	视图拒绝
+Deobfuscate/Decode Files or Information	去混淆/解码文件或信息
+Deploy Compromised Device Detection Method	部署受损设备检测方法
+Deploy Container	部署容器
+Detect Operating Mode	检测运行模式
+Determine Physical Locations	确定物理位置
+Develop Capabilities	开发能力
+Device Administrator Permissions	设备管理员权限
+Device Alarm	设备告警
+Device Driver Discovery	设备驱动程序发现
+Device Lockout	设备锁定
+Device Registration	设备注册
+Device Restart/Shutdown	设备重启/关闭
+Digital Certificates	数字证书
+Direct Cloud VM Connections	直接云虚拟机连接
+Direct Network Flood	直接网络洪泛
+Direct Prompt Injection	直接提示注入
+Direct Volume Access	直接卷访问
+Disable Crypto Hardware	禁用加密硬件
+Disable or Modify Cloud Log	禁用或修改云日志
+Disable or Modify Linux Audit System Log	禁用或修改 Linux 审计系统日志
+Disable or Modify System Firewall	禁用或修改系统防火墙
+Disable or Modify Tools	禁用或修改工具
+Disable or Modify Windows Event Log	禁用或修改 Windows 事件日志
+Disable or Remove Feature or Program	禁用或移除功能或程序
+Discovery	发现
+Disguise Root/Jailbreak Indicators	伪装越狱/破解迹象
+Disk Content Wipe	磁盘内容擦除
+Disk Structure Wipe	磁盘结构擦除
+Disk Wipe	磁盘擦除
+Distributed Component Object Model	分布式组件对象模型（DCOM）
+Distributed Control System (DCS) Controller	分布式控制系统（DCS）控制器
+Do Not Mitigate	不予缓解
+Domain Account	域账户
+Domain Accounts	域账户
+Domain Controller Authentication	域控制器认证
+Domain Fronting	域前置（Domain Fronting）
+Domain Generation Algorithms	域名生成算法（DGA）
+Domain Groups	域组
+Domain Name	域名
+Domain Properties	域属性
+Domain Registration	域名注册
+Domain Trust Discovery	域信任发现
+Domain or Tenant Policy Modification	域或租户策略修改
+Domains	域名
+Double File Extension	双重文件扩展名
+Downgrade Attack	降级攻击
+Downgrade System Image	降级系统映像
+Download All	全部下载
+Download New Code at Runtime	运行时下载新代码
+Drive	驱动器
+Drive Access	驱动器访问
+Drive Creation	驱动器创建
+Drive Modification	驱动器修改
+Drive-By Compromise	网页挂马攻陷
+Drive-by Compromise	网页挂马攻陷
+Drive-by Target	网页挂马目标
+Driver	驱动程序
+Driver Load	驱动程序加载
+Driver Metadata	驱动程序元数据
+Dylib Hijacking	Dylib 劫持
+Dynamic API Resolution	动态 API 解析
+Dynamic Data Exchange	动态数据交换（DDE）
+Dynamic Linker Hijacking	动态链接器劫持
+Dynamic Resolution	动态解析
+Dynamic-link Library Injection	动态链接库注入
+ESXi Administration Command	ESXi 管理命令
+Electron Applications	Electron 应用
+Elevated Execution with Prompt	带提示的提升执行
+Email Account	邮件账户
+Email Accounts	邮件账户
+Email Addresses	电子邮件地址
+Email Bombing	邮件轰炸
+Email Collection	邮件收集
+Email Forwarding Rule	邮件转发规则
+Email Hiding Rules	邮件隐藏规则
+Email Spoofing	邮件欺骗
+Embedded Payloads	嵌入式载荷
+Emond	Emond
+Employee Names	员工姓名
+Encrypt Network Traffic	加密网络流量
+Encrypt Sensitive Information	加密敏感信息
+Encrypted Channel	加密通道
+Encrypted/Encoded File	加密/编码文件
+Endpoint Denial of Service	端点拒绝服务
+Enterprise Policy	企业策略
+Environment Variable Permissions	环境变量权限
+Environmental Keying	环境密钥（Environmental Keying）
+Escape to Host	逃逸到主机
+Establish Accounts	建立账户
+Ethernet	以太网
+Evasion	规避
+Event Triggered Execution	事件触发执行
+Evil Twin	邪恶双胞胎（Evil Twin）
+Exclusive Control	独占控制
+Executable Installer File Permissions Weakness	可执行安装程序文件权限弱点
+Execution	执行
+Execution Guardrails	执行护栏（Execution Guardrails）
+Execution Prevention	执行防护
+Execution through API	通过 API 执行
+Exfiltration	外传
+Exfiltration Over Alternative Protocol	通过替代协议外传
+Exfiltration Over Asymmetric Encrypted Non-C2 Protocol	通过非对称加密的非 C2 协议外传
+Exfiltration Over Bluetooth	通过蓝牙外传
+Exfiltration Over C2 Channel	通过 C2 通道外传
+Exfiltration Over Other Network Medium	通过其他网络介质外传
+Exfiltration Over Physical Medium	通过物理介质外传
+Exfiltration Over Symmetric Encrypted Non-C2 Protocol	通过对称加密的非 C2 协议外传
+Exfiltration Over Unencrypted Non-C2 Protocol	通过未加密的非 C2 协议外传
+Exfiltration Over Web Service	通过 Web 服务外传
+Exfiltration Over Webhook	通过 Webhook 外传
+Exfiltration over USB	通过 USB 外传
+Exfiltration to Cloud Storage	外传到云存储
+Exfiltration to Code Repository	外传到代码仓库
+Exfiltration to Text Storage Sites	外传到文本存储站点
+Exploit Protection	漏洞利用防护
+Exploit Public-Facing Application	利用面向公众的应用程序
+Exploitation for Client Execution	利用漏洞实现客户端执行
+Exploitation for Credential Access	利用漏洞获取凭据
+Exploitation for Defense Impairment	利用漏洞损害防御
+Exploitation for Evasion	利用漏洞规避
+Exploitation for Initial Access	利用漏洞实现初始访问
+Exploitation for Privilege Escalation	利用漏洞实现权限提升
+Exploitation for Stealth	利用漏洞实现隐蔽
+Exploitation of Remote Services	利用远程服务
+Exploits	漏洞利用
+Extended Attributes	扩展属性
+External Defacement	外部篡改
+External Proxy	外部代理
+External Remote Services	外部远程服务
+Extra Window Memory Injection	额外窗口内存注入
+Fallback Channels	回退通道
+Fast Flux DNS	快速通量 DNS（Fast Flux DNS）
+Field I/O	现场 I/O
+File	文件
+File Access	文件访问
+File Creation	文件创建
+File Deletion	文件删除
+File Metadata	文件元数据
+File Modification	文件修改
+File Transfer Protocols	文件传输协议
+File and Directory Discovery	文件和目录发现
+File and Directory Permissions Modification	文件和目录权限修改
+File/Path Exclusions	文件/路径排除
+Fileless Storage	无文件存储
+Filter Network Traffic	过滤网络流量
+Financial Theft	金融盗窃
+Firewall	防火墙
+Firewall Disable	防火墙禁用
+Firewall Enumeration	防火墙枚举
+Firewall Metadata	防火墙元数据
+Firewall Rule Modification	防火墙规则修改
+Firmware	固件
+Firmware Corruption	固件损坏
+Firmware Modification	固件修改
+Forced Authentication	强制认证
+Foreground Persistence	前台持久化
+Forge Web Credentials	伪造 Web 凭据
+GUI Input Capture	GUI 输入捕获
+Gatekeeper Bypass	绕过 Gatekeeper
+Gather Victim Host Information	收集受害者主机信息
+Gather Victim Identity Information	收集受害者身份信息
+Gather Victim Network Information	收集受害者网络信息
+Gather Victim Org Information	收集受害者组织信息
+Generate Content	生成内容
+Generate Traffic from Victim	从受害者生成流量
+Geofencing	地理围栏
+Golden Ticket	黄金票据（Golden Ticket）
+Graphical User Interface	图形用户界面
+Group	组
+Group Enumeration	组枚举
+Group Metadata	组元数据
+Group Modification	组修改
+Group Policy Discovery	组策略发现
+Group Policy Modification	组策略修改
+Group Policy Preferences	组策略首选项
+HTML Smuggling	HTML 走私（HTML Smuggling）
+Hardcoded Credentials	硬编码凭据
+Hardware	硬件
+Hardware Additions	硬件添加
+Hidden File System	隐藏文件系统
+Hidden Files and Directories	隐藏文件和目录
+Hidden Users	隐藏用户
+Hidden Window	隐藏窗口
+Hide Artifacts	隐藏痕迹
+Hide Infrastructure	隐藏基础设施
+Hijack Execution Flow	劫持执行流程
+Hooking	挂钩（Hooking）
+Host Status	主机状态
+Human User Authentication	人工用户认证
+Human-Machine Interface (HMI)	人机界面（HMI）
+Hybrid Identity	混合身份
+Hypervisor CLI	Hypervisor CLI（虚拟机监控器命令行）
+I/O Image	I/O 映像
+IDE Extensions	IDE 扩展
+IDE Tunneling	IDE 隧道
+IIS Components	IIS 组件
+IP Addresses	IP 地址
+Identify Business Tempo	识别业务节奏
+Identify Roles	识别角色
+Ignore Process Interrupts	忽略进程中断
+Image	映像
+Image Creation	映像创建
+Image Deletion	映像删除
+Image File Execution Options Injection	映像文件执行选项注入
+Image Metadata	映像元数据
+Image Modification	映像修改
+Impact	影响
+Impair Autonomous Defenses	损害自主防御
+Impair Defenses	损害防御
+Impair Process Control	损害过程控制
+Impersonate SS7 Nodes	冒充 SS7 节点
+Impersonation	冒充
+Implant Internal Image	植入内部映像
+Indicator Removal	痕迹清除
+Indicator Removal from Tools	从工具中清除痕迹
+Indicator Removal on Host	在主机上清除痕迹
+Indirect Command Execution	间接命令执行
+Indirect Prompt Injection	间接提示注入
+Ingress Tool Transfer	入侵工具传输
+Inhibit Response Function	抑制响应功能
+Inhibit System Recovery	抑制系统恢复
+Initial Access	初始访问
+Input Capture	输入捕获
+Input Injection	输入注入
+Insecure Credentials	不安全凭据
+Install Digital Certificate	安装数字证书
+Install Root Certificate	安装根证书
+InstallUtil	InstallUtil
+Installer Packages	安装程序包
+Instance	实例
+Instance Creation	实例创建
+Instance Deletion	实例删除
+Instance Enumeration	实例枚举
+Instance Metadata	实例元数据
+Instance Modification	实例修改
+Instance Start	实例启动
+Instance Stop	实例停止
+Intelligent Electronic Device (IED)	智能电子设备（IED）
+Inter-Process Communication	进程间通信
+Interconnection Filtering	互连过滤
+Internal Defacement	内部篡改
+Internal Proxy	内部代理
+Internal Spearphishing	内部鱼叉式钓鱼
+Internet Accessible Device	可访问互联网的设备
+Internet Connection Discovery	互联网连接发现
+Internet Scan	互联网扫描
+Invalid Code Signature	无效代码签名
+Invisible Unicode	不可见 Unicode 字符
+JamPlus	JamPlus
+JavaScript	JavaScript
+Jump Host	跳板主机
+Junk Code Insertion	垃圾代码插入
+Junk Data	垃圾数据
+Kerberoasting	Kerberoasting（Kerberos 票据爆破）
+Kernel	内核
+Kernel Module Load	内核模块加载
+Kernel Modules and Extensions	内核模块与扩展
+KernelCallbackTable	KernelCallbackTable
+Keychain	钥匙串（Keychain）
+Keylogging	键盘记录
+LC_LOAD_DYLIB Addition	LC_LOAD_DYLIB 添加
+LNK Icon Smuggling	LNK 图标走私
+LSA Secrets	LSA 机密
+LSASS Driver	LSASS 驱动程序
+LSASS Memory	LSASS 内存
+Lateral Movement	横向移动
+Lateral Tool Transfer	横向工具传输
+Launch Agent	启动代理（Launch Agent）
+Launch Daemon	启动守护进程（Launch Daemon）
+Launchctl	Launchctl
+Lifecycle-Triggered Deletion	生命周期触发的删除
+Limit Access to Resource Over Network	限制通过网络访问资源
+Limit Hardware Installation	限制硬件安装
+Limit Software Installation	限制软件安装
+Limit Software/Package Installation	限制软件/软件包安装
+Link Target	链接目标
+Linked Devices	关联设备
+Linux and Mac Permissions	Linux 与 Mac 权限
+ListPlanting	ListPlanting（列表植入）
+Local Account	本地账户
+Local Accounts	本地账户
+Local Data Staging	本地数据暂存
+Local Email Collection	本地邮件收集
+Local Groups	本地组
+Local Storage Discovery	本地存储发现
+Location Tracking	位置追踪
+Lock Bootloader	锁定引导加载程序
+Lockscreen Bypass	锁屏绕过
+Log Enumeration	日志枚举
+Login Hook	登录钩子
+Login Items	登录项
+Logon Script (Windows)	登录脚本（Windows）
+Logon Session	登录会话
+Logon Session Creation	登录会话创建
+Logon Session Metadata	登录会话元数据
+Loss of Availability	可用性丧失
+Loss of Control	控制丧失
+Loss of Productivity and Revenue	生产力与收入损失
+Loss of Protection	防护丧失
+Loss of Safety	安全丧失
+Loss of View	视图丧失
+Lua	Lua
+MMC	MMC（微软管理控制台）
+MSBuild	MSBuild
+Mail Protocols	邮件协议
+Make and Impersonate Token	制造并冒充令牌
+Malicious Copy and Paste	恶意复制粘贴
+Malicious File	恶意文件
+Malicious Image	恶意映像
+Malicious Library	恶意库
+Malicious Link	恶意链接
+Malvertising	恶意广告
+Malware	恶意软件
+Malware Content	恶意软件内容
+Malware Metadata	恶意软件元数据
+Malware Repository	恶意软件仓库
+Manipulate I/O Image	操纵 I/O 映像
+Manipulation of Control	操纵控制
+Manipulation of View	操纵视图
+Mark-of-the-Web Bypass	绕过 Web 标记（Mark-of-the-Web）
+Masquerade Account Name	伪装账户名
+Masquerade File Type	伪装文件类型
+Masquerade Task or Service	伪装任务或服务
+Masquerading	伪装
+Match Legitimate Name or Location	匹配合法名称或位置
+Match Legitimate Resource Name or Location	匹配合法资源名称或位置
+Mavinject	Mavinject
+Mechanical Protection Layers	机械防护层
+Messaging Applications	消息应用程序
+Minimize Wireless Signal Propagation	最小化无线信号传播
+Mitigation Limited or Not Effective	缓解有限或无效
+Modify Alarm Settings	修改告警设置
+Modify Authentication Process	修改认证过程
+Modify Cloud Compute Configurations	修改云计算配置
+Modify Cloud Compute Infrastructure	修改云计算基础设施
+Modify Cloud Resource Hierarchy	修改云资源层级
+Modify Controller Tasking	修改控制器任务
+Modify Firmware	修改固件
+Modify Parameter	修改参数
+Modify Program	修改程序
+Modify Registry	修改注册表
+Modify System Image	修改系统映像
+Modify or Spoof Tool UI	修改或伪造工具界面
+Module	模块
+Module Firmware	模块固件
+Module Load	模块加载
+Monitor Process State	监控进程状态
+Mshta	Mshta
+Msiexec	Msiexec
+Multi-Factor Authentication	多因素认证（MFA）
+Multi-Factor Authentication Interception	多因素认证拦截
+Multi-Factor Authentication Request Generation	多因素认证请求生成
+Multi-Stage Channels	多阶段通道
+Multi-factor Authentication	多因素认证（MFA）
+Multi-hop Proxy	多跳代理
+Multicast Discovery	组播发现
+Mutual Exclusion	互斥
+NTDS	NTDS
+NTFS File Attributes	NTFS 文件属性
+Name Resolution Poisoning and SMB Relay	名称解析投毒与 SMB 中继
+Named Pipe	命名管道
+Named Pipe Metadata	命名管道元数据
+Native API	原生 API
+Netsh Helper DLL	Netsh 辅助 DLL
+Network Address Translation Traversal	网络地址转换穿越
+Network Allowlists	网络允许列表
+Network Boundary Bridging	网络边界桥接
+Network Communication	网络通信
+Network Connection Creation	网络连接创建
+Network Connection Enumeration	网络连接枚举
+Network Denial of Service	网络拒绝服务
+Network Device Authentication	网络设备认证
+Network Device CLI	网络设备 CLI
+Network Device Configuration Dump	网络设备配置转储
+Network Device Firewall	网络设备防火墙
+Network Devices	网络设备
+Network Intrusion Prevention	网络入侵防护
+Network Logon Script	网络登录脚本
+Network Provider DLL	网络提供程序 DLL
+Network Security Appliances	网络安全设备
+Network Segmentation	网络分段
+Network Service Discovery	网络服务发现
+Network Service Scanning	网络服务扫描
+Network Share	网络共享
+Network Share Access	网络共享访问
+Network Share Connection Removal	网络共享连接移除
+Network Share Discovery	网络共享发现
+Network Sniffing	网络嗅探
+Network Topology	网络拓扑
+Network Traffic	网络流量
+Network Traffic Content	网络流量内容
+Network Traffic Flow	网络流量流向
+Network Trust Dependencies	网络信任依赖
+Non-Application Layer Protocol	非应用层协议
+Non-Standard Encoding	非标准编码
+Non-Standard Port	非标准端口
+OS API Execution	OS API 执行
+OS Credential Dumping	操作系统凭据转储
+OS Exhaustion Flood	操作系统耗尽型洪泛
+Obfuscated Files or Information	混淆文件或信息
+Obtain Capabilities	获取能力
+Odbcconf	Odbcconf
+Office Application Startup	Office 应用程序启动
+Office Template Macros	Office 模板宏
+Office Test	Office Test
+One-Way Communication	单向通信
+Online Edit	在线编辑
+Operating System Configuration	操作系统配置
+Operational Databases	运营数据库
+Operational Information Confidentiality	运营信息保密性
+Out of Band Data	带外数据
+Out-of-Band Communications Channel	带外通信通道
+Outlook Forms	Outlook 窗体
+Outlook Home Page	Outlook 主页
+Outlook Rules	Outlook 规则
+Overwrite Process Arguments	覆盖进程参数
+Parent PID Spoofing	父进程 PID 欺骗
+Pass the Hash	哈希传递（Pass the Hash）
+Pass the Ticket	票据传递（Pass the Ticket）
+Passive DNS	被动 DNS
+Password Cracking	密码破解
+Password Filter DLL	密码过滤器 DLL
+Password Guessing	密码猜测
+Password Managers	密码管理器
+Password Policies	密码策略
+Password Policy Discovery	密码策略发现
+Password Spraying	密码喷洒（Password Spraying）
+Patch System Image	修补系统映像
+Path Interception by PATH Environment Variable	通过 PATH 环境变量进行路径拦截
+Path Interception by Search Order Hijacking	通过搜索顺序劫持进行路径拦截
+Path Interception by Unquoted Path	通过未加引号路径进行路径拦截
+Peripheral Device Discovery	外围设备发现
+Permission Groups Discovery	权限组发现
+Permissions Request	权限请求
+Persistence	持久化
+Persona	身份伪装（Persona）
+Phishing	钓鱼
+Phishing for Information	钓鱼获取信息
+Plist File Modification	Plist 文件修改
+Pluggable Authentication Modules	可插拔认证模块（PAM）
+Pod	Pod
+Pod Creation	Pod 创建
+Pod Enumeration	Pod 枚举
+Pod Modification	Pod 修改
+Point & Tag Identification	点与标签识别
+Poisoned Pipeline Execution	投毒的流水线执行
+Polymorphic Code	多态代码
+Port Knocking	端口敲门（Port Knocking）
+Port Monitors	端口监视器
+Port Scan	端口扫描
+Portable Executable Injection	可移植可执行文件注入
+Power Settings	电源设置
+PowerShell	PowerShell
+PowerShell Profile	PowerShell 配置文件
+Pre-OS Boot	操作系统启动前（Pre-OS Boot）
+Pre-compromise	攻陷前
+Prevent Application Removal	阻止应用程序移除
+Prevent Command History Logging	阻止命令历史记录
+Print Processors	打印处理器
+Private Keys	私钥
+Privilege Escalation	权限提升
+Privileged Account Management	特权账户管理
+Privileged Process Integrity	特权进程完整性
+Proc Filesystem	Proc 文件系统
+Proc Memory	Proc 内存
+Process	进程
+Process Access	进程访问
+Process Argument Spoofing	进程参数欺骗
+Process Creation	进程创建
+Process Discovery	进程发现
+Process Doppelgänging	进程替身（Process Doppelgänging）
+Process History/Live Data	进程历史/实时数据
+Process Hollowing	进程镂空（Process Hollowing）
+Process Injection	进程注入
+Process Metadata	进程元数据
+Process Modification	进程修改
+Process Termination	进程终止
+Process/Event Alarm	进程/事件告警
+Program Append	程序追加
+Program Download	程序下载
+Program Upload	程序上传
+Programmable Automation Controller (PAC)	可编程自动化控制器（PAC）
+Programmable Logic Controller (PLC)	可编程逻辑控制器（PLC）
+Project File Infection	项目文件感染
+Protected Configuration	受保护配置
+Protected User Data	受保护用户数据
+Protocol Tunneling	协议隧道
+Protocol or Service Impersonation	协议或服务冒充
+Proxy	代理
+Proxy Through Victim	通过受害者代理
+Ptrace System Calls	Ptrace 系统调用
+PubPrn	PubPrn
+Publish/Subscribe Protocols	发布/订阅协议
+Purchase Technical Data	购买技术数据
+Python	Python
+Python Startup Hooks	Python 启动钩子
+Query Public AI Services	查询公共 AI 服务
+Query Registry	查询注册表
+RC Scripts	RC 脚本
+RDP Hijacking	RDP 劫持
+ROMMONkit	ROMMONkit
+Re-opened Applications	重新打开的应用程序
+Reconnaissance	侦察
+Reduce Key Space	缩减密钥空间
+Redundancy of Service	服务冗余
+Reflection Amplification	反射放大
+Reflective Code Loading	反射式代码加载
+Registry Run Keys / Startup Folder	注册表 Run 键/启动文件夹
+Regsvcs/Regasm	Regsvcs/Regasm
+Regsvr32	Regsvr32
+Relocate Malware	重定位恶意软件
+Remote Access Hardware	远程访问硬件
+Remote Access Software	远程访问软件
+Remote Access Tools	远程访问工具
+Remote Data Staging	远程数据暂存
+Remote Data Storage	远程数据存储
+Remote Desktop Protocol	远程桌面协议（RDP）
+Remote Desktop Software	远程桌面软件
+Remote Device Management Services	远程设备管理服务
+Remote Email Collection	远程邮件收集
+Remote Service Session Hijacking	远程服务会话劫持
+Remote Services	远程服务
+Remote System Discovery	远程系统发现
+Remote System Information Discovery	远程系统信息发现
+Remote Terminal Unit (RTU)	远程终端单元（RTU）
+Rename Legitimate Utilities	重命名合法实用工具
+Replication Through Removable Media	通过可移动介质复制
+Reporting Message	报告消息
+Resource Development	资源开发
+Resource Forking	资源分叉（Resource Forking）
+Resource Hijacking	资源劫持
+Response Content	响应内容
+Response Metadata	响应元数据
+Restrict File and Directory Permissions	限制文件和目录权限
+Restrict Library Loading	限制库加载
+Restrict Registry Permissions	限制注册表权限
+Restrict Web-Based Content	限制基于 Web 的内容
+Reversible Encryption	可逆加密
+Revert Cloud Instance	还原云实例
+Right-to-Left Override	从右到左覆盖（Right-to-Left Override）
+Rogue Domain Controller	流氓域控制器
+Rogue Master	流氓主站
+Rootkit	Rootkit
+Routers	路由器
+Run Virtual Instance	运行虚拟实例
+Rundll32	Rundll32
+Runtime Data Manipulation	运行时数据操纵
+SAML Tokens	SAML 令牌
+SEO Poisoning	SEO 投毒
+SID-History Injection	SID 历史注入
+SIM Card Swap	SIM 卡交换
+SIP and Trust Provider Hijacking	SIP 与信任提供程序劫持
+SMB/Windows Admin Shares	SMB/Windows 管理共享
+SMS Control	SMS 控制
+SMS Messages	SMS 消息
+SMS Pumping	SMS 泵送（SMS Pumping）
+SNMP (MIB Dump)	SNMP（MIB 转储）
+SQL Stored Procedures	SQL 存储过程
+SSH	SSH
+SSH Authorized Keys	SSH 授权密钥
+SSH Hijacking	SSH 劫持
+SSL Pinning	SSL 固定（SSL Pinning）
+SSL/TLS Inspection	SSL/TLS 检查
+SVG Smuggling	SVG 走私
+Safe Mode Boot	安全模式启动
+Safety Controller	安全控制器
+Safety Instrumented Systems	安全仪表系统
+Scan Databases	扫描数据库
+Scanning IP Blocks	扫描 IP 块
+Scheduled Job	计划作业
+Scheduled Job Creation	计划作业创建
+Scheduled Job Metadata	计划作业元数据
+Scheduled Job Modification	计划作业修改
+Scheduled Task	计划任务
+Scheduled Task/Job	计划任务/作业
+Scheduled Transfer	计划传输
+Screen Capture	屏幕捕获
+Screensaver	屏幕保护程序
+Script	脚本
+Script Execution	脚本执行
+Search Closed Sources	搜索封闭来源
+Search Engines	搜索引擎
+Search Open Technical Databases	搜索开放技术数据库
+Search Open Websites/Domains	搜索开放网站/域名
+Search Threat Vendor Data	搜索威胁供应商数据
+Search Victim-Owned Websites	搜索受害者自有网站
+Security Account Manager	安全账户管理器（SAM）
+Security Software Discovery	安全软件发现
+Security Support Provider	安全支持提供程序（SSP）
+Security Updates	安全更新
+Securityd Memory	Securityd 内存
+Selective Exclusion	选择性排除
+Sensor Health	传感器健康状态
+Serial COM	串行 COM
+Server	服务器
+Server Software Component	服务器软件组件
+Serverless	无服务器（Serverless）
+Serverless Execution	无服务器执行
+Service	服务
+Service Creation	服务创建
+Service Execution	服务执行
+Service Exhaustion Flood	服务耗尽型洪泛
+Service Metadata	服务元数据
+Service Modification	服务修改
+Service Stop	服务停止
+Services File Permissions Weakness	服务文件权限弱点
+Services Registry Permissions Weakness	服务注册表权限弱点
+Setuid and Setgid	Setuid 与 Setgid
+Shared Modules	共享模块
+Sharepoint	SharePoint
+Shell History	Shell 历史
+Shortcut Modification	快捷方式修改
+Siemens Project File Format	西门子项目文件格式
+Silver Ticket	白银票据（Silver Ticket）
+Snapshot	快照
+Snapshot Creation	快照创建
+Snapshot Deletion	快照删除
+Snapshot Enumeration	快照枚举
+Snapshot Metadata	快照元数据
+Snapshot Modification	快照修改
+Social Engineering	社会工程
+Social Media	社交媒体
+Social Media Accounts	社交媒体账户
+Socket Filters	套接字过滤器
+Software	软件
+Software Configuration	软件配置
+Software Deployment Tools	软件部署工具
+Software Discovery	软件发现
+Software Extensions	软件扩展
+Software Packing	软件加壳
+Software Process and Device Authentication	软件过程与设备认证
+Space after Filename	文件名后空格
+Spearphishing Attachment	鱼叉式钓鱼附件
+Spearphishing Link	鱼叉式钓鱼链接
+Spearphishing Service	鱼叉式钓鱼服务
+Spearphishing Voice	鱼叉式钓鱼语音
+Spearphishing via Service	通过服务进行鱼叉式钓鱼
+Stage Capabilities	暂存能力
+Standard Application Layer Protocol	标准应用层协议
+Standard Encoding	标准编码
+Startup Items	启动项
+Static Network Configuration	静态网络配置
+Steal Application Access Token	窃取应用程序访问令牌
+Steal Application Specific Passwords	窃取应用程序专用密码
+Steal Web Session Cookie	窃取 Web 会话 Cookie
+Steal or Forge Authentication Certificates	窃取或伪造认证证书
+Steal or Forge Kerberos Tickets	窃取或伪造 Kerberos 票据
+Stealth	隐蔽
+Steganography	隐写术
+Stored Application Data	存储的应用程序数据
+Stored Data Manipulation	存储数据操纵
+Stripped Payloads	剥离的载荷
+Subvert Trust Controls	颠覆信任控制
+Sudo and Sudo Caching	Sudo 与 Sudo 缓存
+Supply Chain Compromise	供应链攻陷
+Supply Chain Management	供应链管理
+Suppress Application Icon	隐藏应用程序图标
+Switch	交换机
+Symmetric Cryptography	对称密码学
+SyncAppvPublishingServer	SyncAppvPublishingServer
+System Binary Proxy Execution	系统二进制代理执行
+System Checks	系统检查
+System Firmware	系统固件
+System Information Discovery	系统信息发现
+System Language Discovery	系统语言发现
+System Location Discovery	系统位置发现
+System Network Configuration Discovery	系统网络配置发现
+System Network Connections Discovery	系统网络连接发现
+System Notifications	系统通知
+System Owner/User Discovery	系统所有者/用户发现
+System Partition Integrity	系统分区完整性
+System Runtime API Hijacking	系统运行时 API 劫持
+System Script Proxy Execution	系统脚本代理执行
+System Service Discovery	系统服务发现
+System Services	系统服务
+System Settings	系统设置
+System Shutdown/Reboot	系统关闭/重启
+System Time Discovery	系统时间发现
+Systemctl	Systemctl
+Systemd Service	Systemd 服务
+Systemd Timers	Systemd 定时器
+TCC Manipulation	TCC 操纵（TCC Manipulation）
+TFTP Boot	TFTP 引导
+Taint Shared Content	污染共享内容
+Template Injection	模板注入
+Temporary Elevated Cloud Access	临时提升的云访问权限
+Terminal Services DLL	终端服务 DLL
+Theft of Operational Information	窃取运营信息
+Thread Execution Hijacking	线程执行劫持
+Thread Local Storage	线程本地存储（TLS）
+Threat Intel Vendors	威胁情报供应商
+Threat Intelligence Program	威胁情报计划
+Time Based Checks	基于时间的检查
+Time Providers	时间提供程序
+Timestomp	时间戳篡改（Timestomp）
+Token Impersonation/Theft	令牌冒充/窃取
+Tool	工具
+Traffic Duplication	流量复制
+Traffic Signaling	流量信号
+Transfer Data to Cloud Account	传输数据到云账户
+Transient Cyber Asset	瞬态网络资产
+Transmitted Data Manipulation	传输中数据操纵
+Transport Agent	传输代理
+Trap	陷阱
+Trust Modification	信任修改
+Trusted Developer Utilities Proxy Execution	受信任开发者实用工具代理执行
+Trusted Relationship	可信关系
+URI Hijacking	URI 劫持
+Udev Rules	Udev 规则
+Unauthorized Message	未授权消息
+Uninstall Malicious Application	卸载恶意应用
+Unix Shell	Unix Shell
+Unix Shell Configuration Modification	Unix Shell 配置修改
+Unsecured Credentials	不安全凭据
+Unused/Unsupported Cloud Regions	未使用/不支持的云区域
+Update Software	更新软件
+Upload Malware	上传恶意软件
+Upload Tool	上传工具
+Use Alternate Authentication Material	使用替代认证材料
+Use Recent OS Version	使用较新的操作系统版本
+User Account	用户账户
+User Account Authentication	用户账户认证
+User Account Control	用户账户控制（UAC）
+User Account Creation	用户账户创建
+User Account Deletion	用户账户删除
+User Account Management	用户账户管理
+User Account Metadata	用户账户元数据
+User Account Modification	用户账户修改
+User Activity Based Checks	基于用户活动的检查
+User Evasion	用户规避
+User Execution	用户执行
+User Guidance	用户指南
+User Interface	用户界面
+User Training	用户培训
+VBA Stomping	VBA 踩踏（VBA Stomping）
+VDSO Hijacking	VDSO 劫持
+VNC	VNC
+Valid Accounts	有效账户
+Validate Program Inputs	验证程序输入
+Verclsid	Verclsid
+Video Capture	视频捕获
+Virtual Machine Discovery	虚拟机发现
+Virtual Private Network (VPN) Server	虚拟专用网络（VPN）服务器
+Virtual Private Server	虚拟专用服务器
+Virtualization Solution	虚拟化解决方案
+Virtualization/Sandbox Evasion	虚拟化/沙箱规避
+Visual Basic	Visual Basic
+Volume	卷
+Volume Creation	卷创建
+Volume Deletion	卷删除
+Volume Enumeration	卷枚举
+Volume Metadata	卷元数据
+Volume Modification	卷修改
+Vulnerabilities	漏洞
+Vulnerability Scanning	漏洞扫描
+WHOIS	WHOIS
+WMI	WMI（Windows 管理规范）
+WMI Creation	WMI 创建
+Watchdog Timers	看门狗定时器
+Weaken Encryption	弱化加密
+Web Cookies	Web Cookie
+Web Credential	Web 凭据
+Web Credential Creation	Web 凭据创建
+Web Credential Usage	Web 凭据使用
+Web Portal Capture	Web 门户捕获
+Web Protocols	Web 协议
+Web Service	Web 服务
+Web Services	Web 服务
+Web Session Cookie	Web 会话 Cookie
+Web Shell	Web Shell（网页后门）
+Wi-Fi	Wi-Fi
+Wi-Fi Discovery	Wi-Fi 发现
+Wi-Fi Networks	Wi-Fi 网络
+Windows Command Shell	Windows 命令 Shell
+Windows Credential Manager	Windows 凭据管理器
+Windows Host Firewall	Windows 主机防火墙
+Windows Management Instrumentation	Windows 管理规范（WMI）
+Windows Management Instrumentation Event Subscription	WMI 事件订阅
+Windows Permissions	Windows 权限
+Windows Registry	Windows 注册表
+Windows Registry Key Access	Windows 注册表键访问
+Windows Registry Key Creation	Windows 注册表键创建
+Windows Registry Key Deletion	Windows 注册表键删除
+Windows Registry Key Modification	Windows 注册表键修改
+Windows Remote Management	Windows 远程管理（WinRM）
+Windows Service	Windows 服务
+Winlogon Helper DLL	Winlogon 辅助 DLL
+Wireless Compromise	无线攻陷
+Wireless Sniffing	无线嗅探
+Wordlist Scanning	字典扫描
+Workstation	工作站
+Written Content	书面内容
+XDG Autostart Entries	XDG 自动启动项
+XPC Services	XPC 服务
+XSL Script Processing	XSL 脚本处理
+vSphere Installation Bundles	vSphere 安装捆绑包

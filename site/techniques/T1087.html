@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>账户发现（Account Discovery） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">账户发现</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>账户发现</h1>
+        <p class="subtitle"><span class="badge id">T1087</span> 原名：Account Discovery
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1087</td></tr><tr><td>子技术</td><td>T1087.001 , T1087.002 , T1087.003 , T1087.004</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>ESXi、IaaS、身份提供程序、Linux、办公套件、SaaS、Windows、macOS</td></tr><tr><td>贡献者</td><td>Daniel Stepanic, Elastic; Microsoft Threat Intelligence Center (MSTIC); Travis Smith, Tripwire</td></tr><tr><td>版本</td><td>2.6</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能试图获取系统上或被攻陷环境中有效账户、用户名或电子邮件地址的列表。此信息可以帮助攻击者确定存在哪些账户，这有助于后续行为，例如暴力破解、鱼叉式钓鱼攻击或账户接管（例如有效账户）。攻击者可能使用多种方法枚举账户，包括滥用现有工具、内置命令，以及可能泄漏目标环境中账户名称和角色或权限的错误配置。例如，云环境通常提供易于访问的接口来获取用户列表。在主机上，攻击者可以使用默认 PowerShell 和其他命令行功能识别账户。有关电子邮件地址和账户的信息也可能通过搜索受感染系统的文件来提取。</p>
+        
+        <h3>程序示例（11）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>C0062 · Anthropic AI-orchestrated Campaign</li><li>G0143 · Aquatic Panda</li><li>G1016 · FIN13</li><li>S1229 · Havoc</li><li>G1015 · Scattered Spider</li><li>S0445 · ShimRatReporter</li><li>C0024 · SolarWinds Compromise</li><li>S1239 · TONESHELL</li><li>S1065 · Woody RAT</li><li>S0658 · XCSSET</li></ul><h3>缓解措施（2）</h3><ul><li>M1028 · 操作系统配置</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（8）</h3><ul><li>DET0587 · Enumeration of User or Account Information Across Platforms</li><li>AN1613</li><li>AN1614</li><li>AN1615</li><li>AN1616</li><li>AN1617</li><li>AN1618 · Account enumeration via bulk access to user directory features or hidden APIs.</li><li>AN1619 · Account discovery via VBA macros, COM objects, or embedded scripting.</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

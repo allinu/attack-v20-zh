@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abuse Elevation Control Mechanism: Setuid and Setgid — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Abuse Elevation Control Mechanism: Setuid and Setgid</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Abuse Elevation Control Mechanism: Setuid and Setgid</h1>
+        <p class="subtitle"><span class="badge id">T1548.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1548.001</td></tr><tr><td>战术</td><td>权限提升</td></tr><tr><td>适用平台</td><td>Linux、macOS</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年1月30日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用应用程序设置了 setuid 或 setgid 位的配置，使代码在不同（且可能更具特权）的用户上下文下运行。在 Linux 或 macOS 上，当为应用程序二进制文件设置了 setuid 或 setgid 位时，应用程序将分别以所属用户或组的权限运行。通常，应用程序在当前用户的上下文中运行，无论哪个用户或组拥有该应用程序。但是，有些情况下程序需要在提升的上下文中执行才能正常工作，而运行它们的用户可能没有特定的所需权限。无需在 sudoers 文件中创建条目（这必须由 root 完成），任何用户都可以为其自己的应用程序指定设置 setuid 或 setgid 标志（即 Linux 和 Mac 权限）。chmod 命令可通过位掩码设置这些位：chmod 4777 [file]，或通过简写命名：chmod u+s [file]。这将启用 setuid 位。要启用 setgid 位，可使用 chmod 2775 和 chmod g+s。攻击者可在自己的恶意软件上使用此机制，确保将来能够在提升的上下文中执行。这种滥用通常是「shell 逃逸」或其他绕过具有受限权限的执行环境的行为的一部分。或者，攻击者可能选择查找并针对已启用 setuid 或 setgid 位的易受攻击二进制文件（即文件和目录发现）。通过 ls -l 查看文件属性时，setuid 和 setgid 位用「s」而非「x」表示。也可使用 find 命令搜索此类文件。例如，find / -perm +4000 2&gt;/dev/null 可用于查找设置了 setuid 的文件，find / -perm +2000 2&gt;/dev/null 可用于查找 setgid。设置了这些位的二进制文件随后可能被攻击者滥用。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>S0401 · Exaramel for Linux</li><li>S0276 · Keydnap</li></ul><h3>缓解措施（1）</h3><ul><li>M1028 · 操作系统配置</li></ul><h3>检测策略（2）</h3><ul><li>DET0110 · Setuid/Setgid Privilege Abuse Detection (Linux/macOS)</li><li>AN0308</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

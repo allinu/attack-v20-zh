@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage Capabilities: Upload Malware — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Stage Capabilities: Upload Malware</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Stage Capabilities: Upload Malware</h1>
+        <p class="subtitle"><span class="badge id">T1608.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1608.001</td></tr><tr><td>战术</td><td>资源开发</td></tr><tr><td>适用平台</td><td>PRE</td></tr><tr><td>贡献者</td><td>Adam Hunt; Kobi Haimovich, CardinalOps; Menachem Goldstein; Ray Jasinski</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2021年3月17日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能将恶意软件上传到第三方或攻击者控制的基础设施，使其在目标选择期间可访问。恶意软件可以包括有效载荷、投放器、攻陷后工具、后门以及多种其他恶意内容。攻击者可能上传恶意软件以支持其行动，例如将有效载荷放置在可通过互联网访问的 Web 服务器上，使其可供受害者网络使用，从而实现入侵工具传输。恶意软件可能放置在攻击者此前购买/租用（获取基础设施）或以其他方式攻陷（攻陷基础设施）的基础设施上。恶意软件也可以暂存在 Web 服务（例如 GitHub 或 Pastebin）上；托管在星际文件系统（IPFS）上，去中心化内容存储使恶意文件难以被移除；或作为智能合约保存在区块链上，从而能够抵御会影响传统基础设施的下架操作。攻击者可能将带有后门的文件（例如软件包、应用程序二进制文件、虚拟机映像或容器映像）上传到第三方软件商店、软件包库、扩展市场或代码仓库（例如：GitHub、CNET、AWS Community AMI、Docker Hub、PyPi、NPM）。受害者可能在偶然情况下通过用户执行直接下载/安装这些带后门的文件。伪装（包括使用与合法软件高度相似的名称）可能增加用户误执行这些文件的几率。</p>
+        
+        <h3>程序示例（39）</h3><ul><li>G0099 · APT-C-36</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>G1044 · APT42</li><li>G1002 · BITTER</li><li>G1043 · BlackByte</li><li>C0010 · C0010</li><li>C0011 · C0011</li><li>C0021 · C0021</li><li>G1052 · Contagious Interview</li><li>G1006 · Earth Lusca</li><li>G1011 · EXOTIC LILY</li><li>G0046 · FIN7</li><li>G0047 · Gamaredon Group</li><li>G1001 · HEXANE</li><li>G0094 · Kimsuky</li><li>G0140 · LazyScripter</li><li>G1014 · LuminousMoth</li><li>G1036 · Moonstone Sleet</li><li>G0129 · Mustang Panda</li><li>G1020 · Mustard Tempest</li><li>C0002 · Night Dragon</li><li>G1059 · NIMBUS MANTICORE</li><li>G0049 · OilRig</li><li>C0022 · Operation Dream Job</li><li>C0013 · Operation Sharpshooter</li><li>C0005 · Operation Spalax</li><li>C0047 · RedDelta Modified PlugX Infection Chain Operations</li><li>G1031 · Saint Bear</li><li>G0034 · Sandworm Team</li><li>S9008 · Shai-Hulud</li><li>G1008 · SideCopy</li><li>G1033 · Star Blizzard</li><li>G1018 · TA2541</li><li>G0092 · TA505</li><li>G1056 · TeamPCP</li><li>G0139 · TeamTNT</li><li>G0027 · Threat Group-3390</li><li>G0090 · WIRTE</li></ul><h3>缓解措施（1）</h3><ul><li>M1056 · 攻陷前</li></ul><h3>检测策略（1）</h3><ul><li>DET0824 · Detection of Upload Malware</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

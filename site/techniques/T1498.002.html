@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Denial of Service: Reflection Amplification — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Network Denial of Service: Reflection Amplification</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Network Denial of Service: Reflection Amplification</h1>
+        <p class="subtitle"><span class="badge id">T1498.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1498.002</td></tr><tr><td>战术</td><td>影响</td></tr><tr><td>适用平台</td><td>IaaS、Linux、Windows、macOS</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2020年3月2日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能尝试通过将大量网络流量反射到目标来造成拒绝服务（DoS）。此类网络 DoS 利用第三方服务器中介，该中介托管并将响应给定的欺骗源 IP 地址。此第三方服务器通常称为反射器。攻击者通过将带有受害者欺骗地址的数据包发送给反射器来完成反射攻击。与直接网络洪泛类似，可使用多个系统实施攻击，或使用僵尸网络。同样，可使用一个或多个反射器将流量集中到目标。此网络 DoS 攻击还可能降低目标系统和网络的可用性和功能。反射攻击通常利用响应大于请求的协议来放大其流量，通常称为反射放大攻击。攻击者可能能够产生比发送给放大器的请求大几个数量级的攻击流量增量。此增量的程度取决于许多变量，例如所讨论的协议、使用的技术，以及实际产生攻击量放大的放大服务器。促成反射放大洪泛的两个突出协议是 DNS 和 NTP，尽管已有文档记录其他若干协议在实践中的使用。特别是 memcache 协议显示出它是一种强大的协议，放大倍数可达请求数据包的 51,200 倍。</p>
+        
+        <h3>缓解措施（1）</h3><ul><li>M1037 · 过滤网络流量</li></ul><h3>检测策略（4）</h3><ul><li>DET0408 · Detection Strategy for Reflection Amplification DoS (T1498.002)</li><li>AN1141</li><li>AN1142</li><li>AN1143</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

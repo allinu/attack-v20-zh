@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>执行护栏（Execution Guardrails）（Execution Guardrails） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">执行护栏（Execution Guardrails）</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>执行护栏（Execution Guardrails）</h1>
+        <p class="subtitle"><span class="badge id">T1480</span> 原名：Execution Guardrails
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1480</td></tr><tr><td>子技术</td><td>T1480.001 , T1480.002</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>ESXi、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Nick Carr, Mandiant</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2019年1月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用执行护栏，基于攻击者提供的、预期在目标上存在且与环境特定的条件来约束执行或行动。护栏确保载荷仅针对预期目标执行，并减少攻击者行动造成的附带损害。攻击者可提供的关于目标系统或环境、用作护栏的值包括特定网络共享名、连接的物理设备、文件、加入的 Active Directory（AD）域以及本地/外部 IP 地址。护栏可用于防止在未打算攻陷或运行的环境的能力暴露。这种护栏的使用不同于典型的虚拟化/沙箱规避。虽然虚拟化/沙箱规避可能涉及检查已知沙箱值并仅在无匹配时继续执行，但护栏的使用涉及检查预期的目标特定值，并仅在存在此类匹配时继续执行。攻击者可能识别并阻止某些用户代理，以规避防御并将其攻击范围缩小到最有效的受害者和平台。用户代理自我标识数据，例如用户的软件应用程序、操作系统、供应商和版本。攻击者可能检查用户代理以识别操作系统，然后仅为可利用的软件提供恶意软件，而忽略所有其他操作系统。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S1194 · Akira _v2</li><li>S0504 · Anchor</li><li>S1133 · Apostle</li><li>G0099 · APT-C-36</li><li>G0082 · APT38</li><li>S0570 · BitPaymer</li><li>G1043 · BlackByte</li><li>S1180 · BlackByte Ransomware</li><li>S1184 · BOLDMOVE</li><li>S0635 · BoomBox</li><li>S1161 · BPFDoor</li><li>S9042 · CanisterWorm</li><li>S1149 · CHIMNEYSWEEP</li><li>G1052 · Contagious Interview</li><li>S1111 · DarkGate</li><li>S1052 · DEADEYE</li><li>S0634 · EnvyScout</li><li>S9003 · evilginx2</li><li>S1179 · Exbyte</li><li>G0047 · Gamaredon Group</li><li>S9010 · GlassWorm</li><li>S9023 · HiddenFace</li><li>S9039 · LazyWiper</li><li>S1185 · LightSpy</li><li>S1199 · LockBit 2.0</li><li>S1202 · LockBit 3.0</li><li>S9020 · LODEINFO</li><li>S1143 · LunarLoader</li><li>S9043 · Mini Shai-Hulud</li><li>S0637 · NativeZone</li><li>S9019 · PureCrypter</li><li>S1242 · Qilin</li><li>S1212 · RansomHub</li><li>S1130 · Raspberry Robin</li><li>C0047 · RedDelta Modified PlugX Infection Chain Operations</li><li>S1240 · RedLine Stealer</li><li>S1150 · ROADSWEEP</li><li>S9026 · ROAMINGHOUSE</li><li>S1210 · Sagerunex</li><li>S1178 · ShrinkLocker</li></ul><h3>缓解措施（1）</h3><ul><li>M1055 · 不予缓解</li></ul><h3>检测策略（4）</h3><ul><li>DET0562 · Multi-Platform Execution Guardrails Environmental Validation Detection Strategy</li><li>AN1552</li><li>AN1553</li><li>AN1554</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

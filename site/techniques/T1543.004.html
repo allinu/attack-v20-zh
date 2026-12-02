@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create or Modify System Process: Launch Daemon — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Create or Modify System Process: Launch Daemon</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Create or Modify System Process: Launch Daemon</h1>
+        <p class="subtitle"><span class="badge id">T1543.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1543.004</td></tr><tr><td>适用平台</td><td>macOS</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2020年1月17日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能创建或修改 Launch Daemon，作为持久化的一部分执行恶意载荷。Launch Daemon 是用于与 Launchd（macOS 使用的服务管理框架）交互的 plist 文件。Launch Daemon 需要提升权限才能安装，在系统上每个用户登录之前执行，并在后台运行而无需用户交互。在 macOS 初始化启动期间，launchd 进程从 /System/Library/LaunchDaemons/ 和 /Library/LaunchDaemons/ 中的 plist 文件加载按需启动系统级守护进程的参数。必需的 Launch Daemon 参数包括用于标识任务的 Label、提供可执行文件路径的 Program，以及指定任务何时运行的 RunAtLoad。Launch Daemon 通常用于提供对共享资源的访问、软件更新或执行自动化任务。攻击者可安装一个配置为在启动时执行的 Launch Daemon，方法是将 RunAtLoad 参数设置为 true，并将 Program 参数设置为恶意可执行文件路径。守护进程名称可通过使用相关操作系统或良性软件中的名称进行伪装（即伪装）。Launch Daemon 执行时，程序会继承管理员权限。此外，系统配置更改（例如安装第三方包管理软件）可能导致 usr/local/bin 等文件夹变为全局可写。因此，配置不当可能使攻击者能够修改当前 Launch Daemon plist 文件引用的可执行文件。</p>
+        
+        <h3>程序示例（12）</h3><ul><li>C0057 · 3CX Supply Chain Attack</li><li>S0584 · AppleJeus</li><li>G0082 · APT38</li><li>S0482 · Bundlore</li><li>S1105 · COATHANGER</li><li>S0497 · Dacls</li><li>S0690 · Green Lambert</li><li>S0451 · LoudMiner</li><li>S0352 · OSX_OCEANLOTUS.D</li><li>S1219 · REPTILE</li><li>S0595 · ThiefQuest</li><li>S0658 · XCSSET</li></ul><h3>缓解措施（2）</h3><ul><li>M1047 · 审计</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0401 · Detection Strategy for Launch Daemon Creation or Modification (macOS)</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

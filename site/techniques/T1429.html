@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音频捕获（Audio Capture） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">音频捕获</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>音频捕获</h1>
+        <p class="subtitle"><span class="badge id">T1429</span> 原名：Audio Capture
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1429</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>收集</td></tr><tr><td>适用平台</td><td>Android、iOS</td></tr><tr><td>版本</td><td>3.1</td></tr><tr><td>创建时间</td><td>2017年10月25日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可利用移动设备的标准操作系统 API 捕获音频以收集信息。攻击者可能针对的音频信息示例包括用户对话、周围环境、电话通话或其他敏感信息。Android 和 iOS 默认要求应用程序向用户请求设备麦克风访问权限。在 Android 设备上，应用程序必须持有 RECORD_AUDIO 权限才能访问麦克风，或持有 CAPTURE_AUDIO_OUTPUT 权限才能访问音频输出。由于 Android 默认不允许第三方应用程序持有 CAPTURE_AUDIO_OUTPUT 权限，只有特权应用程序（例如由 Google 或设备供应商分发的应用程序）才能访问音频输出。然而，攻击者可能在成功提升权限后获得此访问权限。有了 CAPTURE_AUDIO_OUTPUT 权限，攻击者可将 MediaRecorder.AudioSource.VOICE_CALL 常量传递给 MediaRecorder.setAudioOutput，从而捕获语音通话的上行和下行。在 iOS 设备上，应用程序必须在其 Info.plist 文件中包含 NSMicrophoneUsageDescription 键才能访问麦克风。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S1061 · AbstractEmu</li><li>S1095 · AhRat</li><li>S0292 · AndroRAT</li><li>S0422 · Anubis</li><li>S1079 · BOULDSPY</li><li>S0655 · BusyGasper</li><li>C0033 · C0033</li><li>S0529 · CarbonSteal</li><li>S0425 · Corona Updates</li><li>S1243 · DCHSpy</li><li>S0301 · Dendroid</li><li>S0505 · Desert Scorpion</li><li>S9005 · DocSwap</li><li>S0550 · DoubleAgent</li><li>S0320 · DroidJack</li><li>S1092 · Escobar</li><li>S0507 · eSurv</li><li>S0405 · Exodus</li><li>S1080 · Fakecalls</li><li>S0182 · FinFisher</li><li>S0408 · FlexiSpy</li><li>S0577 · FrozenCell</li><li>S1231 · GodFather</li><li>S0535 · Golden Cup</li><li>S0551 · GoldenEagle</li><li>S0421 · GolfSpy</li><li>S0544 · HenBox</li><li>S1128 · HilalRAT</li><li>S1077 · Hornbill</li><li>S9048 · KoSpy</li><li>S1185 · LightSpy</li><li>S0407 · Monokle</li><li>C0054 · Operation Triangulation</li><li>S0399 · Pallas</li><li>S0316 · Pegasus for Android</li><li>S0289 · Pegasus for iOS</li><li>S1126 · Phenakite</li><li>S1241 · RatMilad</li><li>S0295 · RCSAndroid</li><li>S0326 · RedDrop</li></ul><h3>缓解措施（2）</h3><ul><li>M1006 · 使用较新的操作系统版本</li><li>M1011 · 用户指南</li></ul><h3>检测策略（2）</h3><ul><li>DET0673 · Detection of Audio Capture</li><li>AN1773</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

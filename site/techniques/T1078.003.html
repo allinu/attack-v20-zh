@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Accounts: Local Accounts — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Valid Accounts: Local Accounts</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Valid Accounts: Local Accounts</h1>
+        <p class="subtitle"><span class="badge id">T1078.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1078.003</td></tr><tr><td>适用平台</td><td>容器、ESXi、Linux、网络设备、Windows、macOS</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年3月13日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能获取并滥用本地账户的凭据，作为获得初始访问、持久化、权限提升或防御规避的手段。本地账户是组织为单个系统或服务上的用户、远程支持、服务或管理而配置的账户。本地账户还可能被滥用于提升权限，并通过操作系统凭据转储收集凭据。密码重用可能允许在网络上的一组机器上滥用本地账户，以达到权限提升和横向移动的目的。</p>
+        
+        <h3>程序示例（24）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>C0062 · Anthropic AI-orchestrated Campaign</li><li>G0016 · APT29</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>S0154 · Cobalt Strike</li><li>S0367 · Emotet</li><li>G0051 · FIN10</li><li>G0046 · FIN7</li><li>G0125 · HAFNIUM</li><li>G0094 · Kimsuky</li><li>C0049 · Leviathan Australian Intrusions</li><li>S1202 · LockBit 3.0</li><li>G1059 · NIMBUS MANTICORE</li><li>S0368 · NotPetya</li><li>C0014 · Operation Wocao</li><li>G1040 · Play</li><li>G0056 · PROMETHIUM</li><li>G1041 · Sea Turtle</li><li>C0024 · SolarWinds Compromise</li><li>G0081 · Tropic Trooper</li><li>G0010 · Turla</li><li>S0221 · Umbreon</li><li>G1047 · Velvet Ant</li></ul><h3>缓解措施（4）</h3><ul><li>M1032 · 多因素认证（MFA）</li><li>M1027 · 密码策略</li><li>M1026 · 特权账户管理</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（3）</h3><ul><li>DET0407 · Detection of Local Account Abuse for Initial Access and Persistence</li><li>AN1138</li><li>AN1139</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

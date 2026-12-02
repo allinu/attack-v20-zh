@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Injection: Ptrace System Calls — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Process Injection: Ptrace System Calls</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Process Injection: Ptrace System Calls</h1>
+        <p class="subtitle"><span class="badge id">T1631.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1631.001</td></tr><tr><td>适用平台</td><td>Android、iOS</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2022年3月30日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过 ptrace（进程跟踪）系统调用向进程注入恶意代码，以规避基于进程的防御，并可能提升权限。Ptrace 系统调用注入是一种在另一个独立活动进程的地址空间中执行任意代码的方法。Ptrace 系统调用注入涉及附加到正在运行的进程并对其进行修改。ptrace 系统调用使调试进程能够观察和控制另一个进程（以及每一个单独的线程），包括更改内存和寄存器值。Ptrace 系统调用注入通常通过将任意代码写入正在运行的进程（例如使用 malloc）来实现，随后利用 PTRACE_SETREGS 将该内存地址设置到保存下一条待执行指令的寄存器中，以调用该代码。Ptrace 系统调用注入也可以使用 PTRACE_POKETEXT / PTRACE_POKEDATA 来完成，这些调用会将数据复制到目标进程内存中的特定地址（例如下一条指令的当前地址）。当目标是高权限进程时，Ptrace 系统调用注入可能无法实现；在某些系统上，对于非子进程也无法实现。在另一个进程的上下文中运行代码，可能允许访问该进程的内存、系统/网络资源，并可能获得提升的权限。通过 ptrace 系统调用注入执行还可能规避安全产品的检测，因为执行被掩盖在合法进程之下。</p>
+        
+        <h3>程序示例（3）</h3><ul><li>S0463 · INSOMNIA</li><li>S0424 · Triada</li><li>S0494 · Zen</li></ul><h3>检测策略（2）</h3><ul><li>DET0622 · Detection of Ptrace System Calls</li><li>AN1686</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masquerading: Match Legitimate Resource Name or Location — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Masquerading: Match Legitimate Resource Name or Location</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Masquerading: Match Legitimate Resource Name or Location</h1>
+        <p class="subtitle"><span class="badge id">T1036.005</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1036.005</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>容器、ESXi、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Vishwas Manral, McAfee; Yossi Weizman, Azure Defender Research Team</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2020年2月10日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在命名/放置合法文件、注册表项或其他资源时匹配或近似其名称或位置。这样做是为了规避防御和观察。这可以通过将可执行文件放在通常受信任的目录中（例如 System32 下）或赋予其合法受信任程序的名称（例如 svchost.exe）来完成。或者，Windows 注册表项可能被赋予与合法程序使用的项非常近似的名称。在容器化环境中，威胁行为者可能在受信任命名空间中创建资源，或创建与容器 pod 或集群命名约定匹配的资源。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0025 · 2016 Ukraine Electric Power Attack</li><li>C0063 · 2025 Poland Wiper Attacks</li><li>G0018 · admin@338</li><li>G1024 · Akira</li><li>S1074 · ANDROMEDA</li><li>S0622 · AppleSeed</li><li>G0099 · APT-C-36</li><li>G0006 · APT1</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>G0087 · APT39</li><li>G0096 · APT41</li><li>G1044 · APT42</li><li>G1023 · APT5</li><li>G0143 · Aquatic Panda</li><li>S9031 · AshTag</li><li>S0475 · BackConfig</li><li>G0135 · BackdoorDiplomacy</li><li>S0606 · Bad Rabbit</li><li>S0128 · BADNEWS</li><li>S0534 · Bazar</li><li>S0268 · Bisonal</li><li>S1070 · Black Basta</li><li>S0520 · BLINDINGCAN</li><li>G0108 · Blue Mockingbird</li><li>S9015 · BRICKSTORM</li><li>G0060 · BRONZE BUTLER</li><li>S1063 · Brute Ratel C4</li><li>S1039 · Bumblebee</li><li>S0482 · Bundlore</li><li>C0017 · C0017</li><li>C0018 · C0018</li><li>C0032 · C0032</li><li>S0274 · Calisto</li><li>S9042 · CanisterWorm</li><li>S1237 · CANONSTAGER</li><li>G0008 · Carbanak</li><li>S0484 · Carberp</li></ul><h3>缓解措施（3）</h3><ul><li>M1045 · 代码签名</li><li>M1038 · 执行防护</li><li>M1022 · 限制文件和目录权限</li></ul><h3>检测策略（5）</h3><ul><li>DET0347 · Detection Strategy for Masquerading via Legitimate Resource Name or Location</li><li>AN0984</li><li>AN0985</li><li>AN0986</li><li>AN0987</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

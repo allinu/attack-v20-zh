@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内部鱼叉式钓鱼（Internal Spearphishing） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">内部鱼叉式钓鱼</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>内部鱼叉式钓鱼</h1>
+        <p class="subtitle"><span class="badge id">T1534</span> 原名：Internal Spearphishing
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1534</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>横向移动</td></tr><tr><td>适用平台</td><td>Linux、办公套件、SaaS、Windows、macOS</td></tr><tr><td>贡献者</td><td>Swetha Prabakaran, Microsoft Threat Intelligence Center (MSTIC); Tim MalcomVetter</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2019年9月4日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">在已经获得对环境中账户或系统的访问后，攻击者可能使用内部鱼叉式钓鱼来获得对更多信息的访问，或攻陷同一组织内的其他用户。内部鱼叉式钓鱼是一种多阶段行动，首先通过控制用户设备或攻陷用户账户凭据来攻陷合法账户。随后，攻击者可能试图利用受信任的内部账户，增加诱使更多受害者上钩的可能性，通常会结合冒充。例如，攻击者可能利用鱼叉式钓鱼附件或鱼叉式钓鱼链接作为内部鱼叉式钓鱼的一部分，来投递载荷或重定向到外部站点，通过模仿登录界面的站点上的输入捕获来截获凭据。攻击者还可能利用 Microsoft Teams 等内部聊天应用传播恶意内容，或诱使用户尝试捕获敏感信息和/或凭据。</p>
+        
+        <h3>程序示例（9）</h3><ul><li>G0099 · APT-C-36</li><li>G0047 · Gamaredon Group</li><li>G1001 · HEXANE</li><li>G0094 · Kimsuky</li><li>G0065 · Leviathan</li><li>G0069 · MuddyWater</li><li>G1059 · NIMBUS MANTICORE</li><li>C0022 · Operation Dream Job</li><li>S9030 · SameCoin</li></ul><h3>检测策略（5）</h3><ul><li>DET0054 · Internal Spearphishing via Trusted Accounts</li><li>AN0148</li><li>AN0149</li><li>AN0150</li><li>AN0151</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

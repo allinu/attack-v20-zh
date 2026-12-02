@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Triggered Execution: Unix Shell Configuration Modification — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Event Triggered Execution: Unix Shell Configuration Modification</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Event Triggered Execution: Unix Shell Configuration Modification</h1>
+        <p class="subtitle"><span class="badge id">T1546.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1546.004</td></tr><tr><td>适用平台</td><td>Linux、macOS</td></tr><tr><td>贡献者</td><td>Robert Wilson; Tony Lambert, Red Canary</td></tr><tr><td>版本</td><td>2.2</td></tr><tr><td>创建时间</td><td>2020年1月24日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过执行由用户 shell 触发的恶意命令来建立持久化。用户 Unix Shell 会根据事件在会话的不同时间点执行多个配置脚本。例如，当用户打开命令行界面或远程登录（例如通过 SSH）时，会启动登录 shell。登录 shell 从系统（/etc）和用户主目录（~/）执行脚本以配置环境。系统上的所有登录 shell 在启动时都使用 /etc/profile。这些配置脚本以其目录的权限级别运行，常用于设置环境变量、创建别名和自定义用户环境。当 shell 退出或终止时，会执行其他 shell 脚本以确保 shell 正确退出。攻击者可能尝试通过向 shell 自动执行的脚本中插入命令来建立持久化。以 bash（大多数 GNU/Linux 系统的默认 shell）为例，攻击者可将启动恶意二进制文件的命令添加到 /etc/profile 和 /etc/profile.d 文件中。这些文件通常需要 root 权限才能修改，并且每次系统上任何 shell 启动时都会执行。对于用户级权限，攻击者可将恶意命令插入 ~/.bash_profile、~/.bash_login 或 ~/.profile，这些文件在用户打开命令行界面或远程连接时被加载。由于系统只执行按列出顺序第一个存在的文件，攻击者已使用 ~/.bash_profile 来确保执行。攻击者还利用了 ~/.bashrc 文件，如果远程建立连接或打开额外的交互式 shell（例如命令行界面中的新标签页），该文件也会被执行。某些恶意软件以程序终止为目标触发执行，攻击者可使用 ~/.bash_logout 文件在会话结束时执行恶意命令。对于 macOS，此技术的功能类似，但可能利用 zsh（macOS 10.15+ 的默认 shell）。当打开 Terminal.app 时，应用程序会启动 zsh 登录 shell 和 zsh 交互式 shell。登录 shell 使用 /etc/profile、/etc/zshenv、/etc/zprofile 和 /etc/zlogin 配置系统环境。随后，登录 shell 使用 ~/.zprofile 和 ~/.zlogin 配置用户环境。交互式 shell 使用 ~/.zshrc 配置用户环境。退出时，会执行 /etc/zlogout 和 ~/.zlogout。对于旧程序，macOS 在启动时执行 /etc/bashrc。</p>
+        
+        <h3>程序示例（7）</h3><ul><li>G1052 · Contagious Interview</li><li>S0690 · Green Lambert</li><li>S0362 · Linux Rabbit</li><li>S9014 · PHASEJAM</li><li>S1078 · RotaJakiro</li><li>C0045 · ShadowRay</li><li>S0658 · XCSSET</li></ul><h3>缓解措施（1）</h3><ul><li>M1022 · 限制文件和目录权限</li></ul><h3>检测策略（2）</h3><ul><li>DET0020 · Detect Shell Configuration Modification for Persistence via Event-Triggered Execution</li><li>AN0060</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

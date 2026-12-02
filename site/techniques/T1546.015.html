@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Triggered Execution: Component Object Model Hijacking — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Event Triggered Execution: Component Object Model Hijacking</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Event Triggered Execution: Component Object Model Hijacking</h1>
+        <p class="subtitle"><span class="badge id">T1546.015</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1546.015</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Elastic; ReliaQuest</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2020年3月16日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过执行由被劫持的组件对象模型（COM）对象引用触发的恶意内容来建立持久化。COM 是 Windows 中的一个系统，通过操作系统实现软件组件之间的交互。对各种 COM 对象的引用存储在注册表中。攻击者可利用 COM 系统插入恶意代码，通过劫持 COM 引用和关系代替合法软件执行，作为持久化手段。劫持 COM 对象需要更改注册表，以替换对合法系统组件的引用，这可能导致该组件在执行时无法工作。当该系统组件通过正常系统操作执行时，攻击者的代码将改为执行。攻击者可能劫持使用频率足够高以维持一致持久化水平、但不太可能破坏系统中明显功能的对象，以避免可能导致检测的系统不稳定。COM 劫持的一种变体涉及滥用类型库（TypeLibs），它提供有关 COM 对象的元数据，例如其接口和方法。攻击者可修改与 TypeLib 关联的注册表项，将合法 COM 对象功能重定向到恶意脚本或载荷。与使用本地 DLL 的传统 COM 劫持不同，此变体可利用「script:」名字对象执行托管在外部服务器上的远程脚本。此方法能够隐蔽执行代码，同时维持持久化，因为每当访问被劫持的 COM 对象时，远程载荷都会自动下载。</p>
+        
+        <h3>程序示例（12）</h3><ul><li>S0045 · ADVSTORESHELL</li><li>G0007 · APT28</li><li>S0127 · BBSRAT</li><li>S0126 · ComRAT</li><li>S0679 · Ferocious</li><li>S0044 · JHUHUGIT</li><li>S0356 · KONNI</li><li>S0256 · Mosquito</li><li>S1050 · PcShare</li><li>S0692 · SILENTTRINITY</li><li>S1064 · SVCReady</li><li>S0670 · WarzoneRAT</li></ul><h3>检测策略（1）</h3><ul><li>DET0481 · Windows COM Hijacking Detection via Registry and DLL Load Correlation</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

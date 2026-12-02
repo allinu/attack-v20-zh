@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disable or Modify Tools: Clear Windows Event Logs — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Disable or Modify Tools: Clear Windows Event Logs</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Disable or Modify Tools: Clear Windows Event Logs</h1>
+        <p class="subtitle"><span class="badge id">T1685.005</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1685.005</td></tr><tr><td>战术</td><td>防御损害</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Lucas Heiligenstein</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2026年4月14日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能清除 Windows 事件日志以隐藏入侵活动。Windows 事件日志是计算机告警和通知的记录。系统定义了三种事件来源：系统、应用程序和安全，并有五种事件类型：错误、警告、信息、成功审计和失败审计。拥有管理员权限时，可以使用以下实用程序命令清除事件日志：这些日志也可以通过其他机制清除，例如事件查看器图形界面或 PowerShell。例如，攻击者可能使用 PowerShell 命令 Remove-EventLog -LogName Security 删除安全事件日志，并在重启后禁用后续日志记录。注：在命令运行到重启之间，事件仍可能生成并记录在 .evtx 文件中。攻击者还可能尝试通过直接删除 C:\Windows\System32\winevt\logs\ 中存储的日志文件来清除日志。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S1133 · Apostle</li><li>G0007 · APT28</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>G0096 · APT41</li><li>G0143 · Aquatic Panda</li><li>S1068 · BlackCat</li><li>S0089 · BlackEnergy</li><li>G0114 · Chimera</li><li>G0035 · Dragonfly</li><li>S1159 · DUSTTRAP</li><li>G0053 · FIN5</li><li>G0061 · FIN8</li><li>S0182 · FinFisher</li><li>S0032 · gh0st RAT</li><li>G0125 · HAFNIUM</li><li>S0697 · HermeticWiper</li><li>S0698 · HermeticWizard</li><li>S0203 · Hydraq</li><li>G0119 · Indrik Spider</li><li>S0607 · KillDisk</li><li>S1199 · LockBit 2.0</li><li>S1202 · LockBit 3.0</li><li>S0532 · Lucifer</li><li>S1060 · Mafalda</li><li>S0688 · Meteor</li><li>G1054 · MirrorFace</li><li>S1135 · MultiLayer Wiper</li><li>S0368 · NotPetya</li><li>S0365 · Olympic Destroyer</li><li>C0060 · Operation AkaiRyū</li><li>C0014 · Operation Wocao</li><li>G1040 · Play</li><li>S0192 · Pupy</li><li>S1242 · Qilin</li><li>S1212 · RansomHub</li><li>S0253 · RunningRAT</li><li>S1178 · ShrinkLocker</li><li>S0242 · SynAck</li><li>S9051 · The Gentlemen Ransomware</li></ul><h3>缓解措施（3）</h3><ul><li>M1041 · 加密敏感信息</li><li>M1029 · 远程数据存储</li><li>M1022 · 限制文件和目录权限</li></ul><h3>检测策略（1）</h3><ul><li>DET0532 · Detection of Event Log Clearing on Windows via Behavioral Chain</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

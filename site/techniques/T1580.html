@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云基础设施发现（Cloud Infrastructure Discovery） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">云基础设施发现</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>云基础设施发现</h1>
+        <p class="subtitle"><span class="badge id">T1580</span> 原名：Cloud Infrastructure Discovery
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1580</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>IaaS</td></tr><tr><td>贡献者</td><td>Isif Ibrahima, Mandiant; Praetorian; Regina Elwell</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2020年8月20日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能尝试发现在基础设施即服务（IaaS）环境中可用的基础设施和资源。这包括计算服务资源（例如实例、虚拟机和快照），以及包括存储和数据库服务在内的其他服务的资源。云提供商提供 API 和通过 CLI 发出的命令等方法，以提供服务基础设施的信息。例如，AWS 在 Amazon EC2 API 中提供 DescribeInstances API，可返回账户中一个或多个实例的信息；ListBuckets API 返回请求经过身份验证的发送者拥有的所有存储桶的列表；HeadBucket API 用于确定存储桶是否存在以及请求发送者的访问权限；GetPublicAccessBlock API 用于检索存储桶的访问阻止配置。类似地，GCP 的 Cloud SDK CLI 提供 gcloud compute instances list 命令，列出项目中所有 Google Compute Engine 实例；Azure 的 CLI 命令 az vm list 列出虚拟机的详细信息。除 API 命令外，攻击者还可利用开源工具通过字典扫描发现云存储基础设施。攻击者可使用被攻陷用户的访问密钥枚举资源，以确定该用户可用的资源。发现这些可用资源可能帮助攻击者确定其在云环境中的下一步行动，例如建立持久化。攻击者还可能使用此信息更改配置，使存储桶可公开访问，从而无需身份验证即可访问数据。攻击者还可能使用 DescribeDBInstances 等基础设施发现 API，以确定数据库资源的大小、所有者、权限和网络 ACL。攻击者可使用此信息确定数据库的潜在价值，并发现访问它们的要求。与云服务发现不同，此技术侧重于发现所提供服务的组件，而非服务本身。</p>
+        
+        <h3>程序示例（6）</h3><ul><li>S1091 · Pacu</li><li>G1015 · Scattered Spider</li><li>G1057 · ShinyHunters</li><li>G1053 · Storm-0501</li><li>S9041 · TeamPCP Cloud Stealer</li><li>S9009 · TruffleHog</li></ul><h3>缓解措施（1）</h3><ul><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0169 · Detection Strategy for Cloud Infrastructure Discovery</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

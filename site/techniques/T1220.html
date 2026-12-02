@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XSL 脚本处理（XSL Script Processing） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">XSL 脚本处理</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>XSL 脚本处理</h1>
+        <p class="subtitle"><span class="badge id">T1220</span> 原名：XSL Script Processing
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1220</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Avneet Singh; Casey Smith; Praetorian</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2018年10月17日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过将脚本嵌入 XSL 文件来绕过应用程序控制并混淆代码执行。可扩展样式表语言（XSL）文件通常用于描述 XML 文件中数据的处理和呈现。为支持复杂操作，XSL 标准包含对多种语言嵌入脚本的支持。攻击者可能滥用此功能执行任意文件，同时可能绕过应用程序控制。与受信任的开发人员实用程序代理执行类似，Microsoft 命令行转换实用程序二进制文件（msxsl.exe）可被安装并用于执行嵌入在本地或远程（URL 引用）XSL 文件中的恶意 JavaScript。由于 msxsl.exe 并非默认安装，攻击者可能需要将其与投放的文件一起打包。Msxsl.exe 接受两个主要参数：XML 源文件和 XSL 样式表。由于 XSL 文件是有效的 XML，攻击者可对同一 XSL 文件调用两次。使用 msxsl.exe 时，攻击者还可能为 XML/XSL 文件指定任意文件扩展名。命令行示例：此技术的另一种变体称为「Squiblytwo」，涉及使用 Windows Management Instrumentation 调用 XSL 文件中的 JScript 或 VBScript。此技术也可执行本地/远程脚本，并与其对应的 Regsvr32 /「Squiblydoo」一样，利用受信任的内置 Windows 工具。攻击者可滥用 Windows Management Instrumentation 中的任何别名，只要使用 /FORMAT 开关即可。命令行示例：</p>
+        
+        <h3>程序示例（4）</h3><ul><li>S0373 · Astaroth</li><li>G0080 · Cobalt Group</li><li>G0126 · Higaisa</li><li>C0022 · Operation Dream Job</li></ul><h3>缓解措施（1）</h3><ul><li>M1038 · 执行防护</li></ul><h3>检测策略（1）</h3><ul><li>DET0205 · Detect XSL Script Abuse via msxsl and wmic</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

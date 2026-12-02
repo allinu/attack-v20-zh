@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统关闭/重启（System Shutdown/Reboot） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">系统关闭/重启</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>系统关闭/重启</h1>
+        <p class="subtitle"><span class="badge id">T1529</span> 原名：System Shutdown/Reboot
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1529</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>影响</td></tr><tr><td>适用平台</td><td>ESXi、Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Austin Clark, @c2defense; Hubert Mank; Janantha Marasinghe</td></tr><tr><td>版本</td><td>1.5</td></tr><tr><td>创建时间</td><td>2019年10月4日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能关闭/重启系统，以中断对那些系统的访问或 aid 助其销毁。操作系统可能包含用于发起机器或网络设备关闭/重启的命令。在某些情况下，这些命令还可用于通过网络设备 CLI（例如 reload）发起远程计算机或网络设备的关闭/重启。它们还可能包括通过管理程序/云控制台或命令行工具关闭/重启虚拟机。关闭或重启系统可能中断合法用户对计算机资源的访问，同时阻碍事件响应/恢复。攻击者还可能使用 Windows API 函数（例如 InitializeSystemShutdownExW 或 ExitWindowsEx）强制系统关闭或重启。或者，将 Windows API 函数 NtRaiseHardError 或 ZwRaiseHardError 的 ResponseOption 参数设置为 OptionShutdownSystem，可向系统发出「蓝屏死机」（BSOD）。为利用这些 API 函数，攻击者可能需要获得 SeShutdownPrivilege（例如通过访问令牌操纵）。在某些情况下，系统可能无法再次启动。攻击者可能在以其他方式影响系统（例如磁盘结构擦除或抑制系统恢复）后，尝试关闭/重启系统，以加速对系统可用性的预期影响。</p>
+        
+        <h3>程序示例（32）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>S1167 · AcidPour</li><li>S1125 · AcidRain</li><li>S1133 · Apostle</li><li>G0067 · APT37</li><li>G0082 · APT38</li><li>S1053 · AvosLocker</li><li>S1136 · BFG Agonizer</li><li>S1070 · Black Basta</li><li>S9042 · CanisterWorm</li><li>S1149 · CHIMNEYSWEEP</li><li>S1111 · DarkGate</li><li>S1033 · DCSrv</li><li>S9038 · DynoWiper</li><li>S0697 · HermeticWiper</li><li>S0607 · KillDisk</li><li>S1160 · Latrodectus</li><li>G0032 · Lazarus Group</li><li>S0372 · LockerGoga</li><li>S0582 · LookBack</li><li>S0449 · Maze</li><li>G1051 · Medusa Group</li><li>S1135 · MultiLayer Wiper</li><li>S0368 · NotPetya</li><li>S0365 · Olympic Destroyer</li><li>S1242 · Qilin</li><li>S0332 · Remcos</li><li>S0140 · Shamoon</li><li>S1178 · ShrinkLocker</li><li>S9051 · The Gentlemen Ransomware</li><li>S0689 · WhisperGate</li><li>S1207 · XLoader</li></ul><h3>检测策略（5）</h3><ul><li>DET0559 · Multi-Platform Shutdown or Reboot Detection via Execution and Host Status Events</li><li>AN1539</li><li>AN1540</li><li>AN1541</li><li>AN1542</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调试器规避（Debugger Evasion） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">调试器规避</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>调试器规避</h1>
+        <p class="subtitle"><span class="badge id">T1622</span> 原名：Debugger Evasion
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1622</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Joas Antonio dos Santos, @C0d3Cr4zy; TruKno</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2022年4月1日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能采用多种手段来检测并规避调试器。防御者通常使用调试器来跟踪和/或分析潜在恶意有效载荷的执行。调试器规避可能包括根据检查结果改变行为，这些检查用于识别表明存在调试环境的工件。与虚拟化/沙箱规避类似，如果攻击者检测到调试器，他们可能修改恶意软件，使其脱离受害者，或隐藏植入体的核心功能。在投放次要或附加有效载荷之前，他们也可能搜索调试器工件。具体检查会因目标和/或攻击者而异。在 Windows 上，这可能涉及调用原生 API 函数（例如 IsDebuggerPresent() 和 NtQueryInformationProcess()），或手动检查进程环境块（PEB）的 BeingDebugged 标志。在 Linux 上，这可能涉及查询 /proc/self/status 中的 TracerPID 字段，该字段指示进程是否正被动态分析工具跟踪。针对调试工件的其他检查还可能试图枚举硬件断点、中断汇编操作码、时间检查，或测量当前进程中是否引发异常（假设调试器存在时会「吞掉」或处理潜在错误）。恶意软件还可能利用结构化异常处理（SEH）来检测调试器：抛出一个异常，并检测进程是否被挂起。SEH 同时处理硬件和软件异常，提供对异常的控制，包括对调试的支持。如果存在调试器，程序的控制权将转移给调试器，代码执行将被挂起。如果不存在调试器，控制权将转移给 SEH 处理程序，该处理程序会自动处理异常，并允许程序继续执行。攻击者可能在自动发现过程中利用从这些调试器检查中获得的信息来塑造后续行为。还可以通过分离进程，或通过循环调用原生 API 函数（例如 OutputDebugStringW()）产生的消息向调试日志灌入无意义数据，来规避调试器。</p>
+        
+        <h3>程序示例（27）</h3><ul><li>S9027 · ANELLDR</li><li>S1087 · AsyncRAT</li><li>S1070 · Black Basta</li><li>S1039 · Bumblebee</li><li>S1111 · DarkGate</li><li>S1066 · DarkTortilla</li><li>S0694 · DRATzarus</li><li>S1160 · Latrodectus</li><li>S1202 · LockBit 3.0</li><li>S1213 · Lumma Stealer</li><li>S1060 · Mafalda</li><li>G0129 · Mustang Panda</li><li>C0022 · Operation Dream Job</li><li>S1145 · Pikabot</li><li>S0013 · PlugX</li><li>S1228 · PUBLOAD</li><li>S9019 · PureCrypter</li><li>S1130 · Raspberry Robin</li><li>S0240 · ROKRAT</li><li>S9037 · RustyWater</li><li>S1018 · Saint Bot</li><li>S1200 · StealBit</li><li>S1183 · StrelaStealer</li><li>S0595 · ThiefQuest</li><li>S1239 · TONESHELL</li><li>S9050 · Vidar</li><li>S1207 · XLoader</li></ul><h3>检测策略（3）</h3><ul><li>DET0371 · Detection Strategy for Debugger Evasion (T1622)</li><li>AN1046</li><li>AN1047</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command and Scripting Interpreter: Visual Basic — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Command and Scripting Interpreter: Visual Basic</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Command and Scripting Interpreter: Visual Basic</h1>
+        <p class="subtitle"><span class="badge id">T1059.005</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1059.005</td></tr><tr><td>战术</td><td>执行</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>版本</td><td>1.5</td></tr><tr><td>创建时间</td><td>2020年3月9日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用 Visual Basic（VB）进行执行。VB 是 Microsoft 创建的一种编程语言，与许多 Windows 技术具有互操作性，例如组件对象模型和通过 Windows API 的原生 API。虽然被标记为遗留技术且没有计划未来演进，但 VB 已集成并受 .NET Framework 和跨平台 .NET Core 支持。还创建了基于 VB 的派生语言，例如 Visual Basic for Applications（VBA）和 VBScript。VBA 是内置于 Microsoft Office 以及若干第三方应用程序中的事件驱动编程语言。VBA 使文档能够包含宏，用于自动化主机上的任务执行和其他功能。VBScript 是 Windows 主机上的默认脚本语言，也可用于代替提供给 Internet Explorer 的 HTML 应用程序（HTA）网页上的 JavaScript（不过大多数现代浏览器不附带 VBScript 支持）。攻击者可能使用 VB 有效载荷执行恶意命令。常见的恶意用法包括使用 VBScript 自动化行为执行，或将 VBA 内容嵌入鱼叉式钓鱼附件有效载荷（这也可能涉及 Mark-of-the-Web 绕过以启用执行）。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0028 · 2015 Ukraine Electric Power Attack</li><li>C0025 · 2016 Ukraine Electric Power Attack</li><li>G0099 · APT-C-36</li><li>G0050 · APT32</li><li>G0064 · APT33</li><li>G0067 · APT37</li><li>G0082 · APT38</li><li>G0087 · APT39</li><li>G1044 · APT42</li><li>S0373 · Astaroth</li><li>S0414 · BabyShark</li><li>S0475 · BackConfig</li><li>S0234 · Bandook</li><li>S0268 · Bisonal</li><li>G0060 · BRONZE BUTLER</li><li>S1039 · Bumblebee</li><li>C0011 · C0011</li><li>C0015 · C0015</li><li>S0631 · Chaes</li><li>S1149 · CHIMNEYSWEEP</li><li>G0080 · Cobalt Group</li><li>S0154 · Cobalt Strike</li><li>S0244 · Comnie</li><li>G0142 · Confucius</li><li>G1052 · Contagious Interview</li><li>S1014 · DanBot</li><li>S1111 · DarkGate</li><li>S0695 · Donut</li><li>G1006 · Earth Lusca</li><li>S0367 · Emotet</li><li>S0343 · Exaramel for Windows</li><li>S0679 · Ferocious</li><li>G1016 · FIN13</li><li>G0085 · FIN4</li><li>G0046 · FIN7</li><li>S0696 · Flagpro</li><li>C0001 · Frankenstein</li><li>C0007 · FunnyDream</li><li>G0047 · Gamaredon Group</li><li>S0477 · Goopy</li></ul><h3>缓解措施（5）</h3><ul><li>M1049 · 防病毒/反恶意软件</li><li>M1040 · 端点行为防护</li><li>M1042 · 禁用或移除功能或程序</li><li>M1038 · 执行防护</li><li>M1021 · 限制基于 Web 的内容</li></ul><h3>检测策略（3）</h3><ul><li>DET0076 · Behavioral Detection of Visual Basic Execution (VBS/VBA/VBScript)</li><li>AN0210</li><li>AN0211</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

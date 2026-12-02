@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>访问令牌操纵（Access Token Manipulation） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">访问令牌操纵</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>访问令牌操纵</h1>
+        <p class="subtitle"><span class="badge id">T1134</span> 原名：Access Token Manipulation
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1134</td></tr><tr><td>子技术</td><td>T1134.001 , T1134.002 , T1134.003 , T1134.004 , T1134.005</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Jared Atkinson, @jaredcatkinson; Robby Winchester, @robwinchester3; Tom Ueltschi @c_APT_ure; Travis Smith, Tripwire</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2017年12月14日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能修改访问令牌，以在不同的用户或系统安全上下文下运行，从而执行操作并绕过访问控制。Windows 使用访问令牌来确定正在运行的进程的所有权。用户可操纵访问令牌，使正在运行的进程看起来像是另一个进程的子进程，或属于启动该进程的用户以外的其他人。发生这种情况时，进程也会采用与新令牌关联的安全上下文。攻击者可使用内置的 Windows API 函数从现有进程复制访问令牌；这称为令牌窃取。这些令牌随后可应用于现有进程（即令牌模拟/窃取），或用于生成新进程（即使用令牌创建进程）。攻击者必须已处于特权用户上下文（即管理员）才能窃取令牌。然而，攻击者通常使用令牌窃取将其安全上下文从管理员级别提升到 SYSTEM 级别。如果账户在远程系统上具有适当权限，攻击者随后可使用令牌以该令牌对应的账户身份向远程系统进行身份验证。任何标准用户都可使用 runas 命令和 Windows API 函数创建模拟令牌；这不需要访问管理员账户。还存在其他机制（例如 Active Directory 字段）可用于修改访问令牌。</p>
+        
+        <h3>程序示例（23）</h3><ul><li>S0622 · AppleSeed</li><li>S1068 · BlackCat</li><li>G0108 · Blue Mockingbird</li><li>C0017 · C0017</li><li>S0625 · Cuba</li><li>S0038 · Duqu</li><li>S0363 · Empire</li><li>G0037 · FIN6</li><li>S0666 · Gelsemium</li><li>S0697 · HermeticWiper</li><li>S0203 · Hydraq</li><li>S0607 · KillDisk</li><li>G0030 · Lotus Blossom</li><li>S1060 · Mafalda</li><li>S0576 · MegaCortex</li><li>S0378 · PoshC2</li><li>S0194 · PowerSploit</li><li>S1242 · Qilin</li><li>S0446 · Ryuk</li><li>S1210 · Sagerunex</li><li>S0633 · Sliver</li><li>S0058 · SslMM</li><li>S0562 · SUNSPOT</li></ul><h3>缓解措施（2）</h3><ul><li>M1026 · 特权账户管理</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0283 · Behavior-chain detection for T1134 Access Token Manipulation on Windows</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

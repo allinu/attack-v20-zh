@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Triggered Execution: Application Shimming — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Event Triggered Execution: Application Shimming</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Event Triggered Execution: Application Shimming</h1>
+        <p class="subtitle"><span class="badge id">T1546.011</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1546.011</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2020年1月24日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过执行由应用程序 shim 触发的恶意内容来建立持久化和/或提升权限。Microsoft Windows 应用程序兼容性基础结构/框架（Application Shim）的创建目的是在操作系统代码库随时间变化时允许软件的向后兼容。例如，应用程序 shim 功能允许开发人员为针对 Windows XP 创建的应用程序应用修复（无需重写代码），使其能够在 Windows 10 上工作。在该框架内，创建 shim 以充当程序（或更具体地说是导入地址表）与 Windows 操作系统之间的缓冲区。当程序执行时，会引用 shim 缓存以确定该程序是否需要使用 shim 数据库（.sdb）。如果需要，shim 数据库会使用钩子按需重定向代码，以便与操作系统通信。默认 Windows 安装程序（sdbinst.exe）当前安装的所有 shim 列表保存在：自定义数据库存储在：为保证 shim 安全，Windows 将其设计为用户模式下运行，使其无法修改内核，且安装 shim 必须具有管理员权限。然而，某些 shim 可用于绕过用户账户控制（UAC 和 RedirectEXE）、向进程注入 DLL（InjectDLL）、禁用数据执行保护（DisableNX）和结构化异常处理（DisableSEH），以及拦截内存地址（GetProcAddress）。利用这些 shim 可能使攻击者能够执行多种恶意行为，例如提升权限、安装后门、禁用 Windows Defender 等防御。Shim 还可通过被受影响的程序持续调用来建立持久化。</p>
+        
+        <h3>程序示例（4）</h3><ul><li>G0046 · FIN7</li><li>S0517 · Pillowmint</li><li>S0461 · SDBbot</li><li>S0444 · ShimRat</li></ul><h3>缓解措施（2）</h3><ul><li>M1051 · 更新软件</li><li>M1052 · 用户账户控制（UAC）</li></ul><h3>检测策略（1）</h3><ul><li>DET0017</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

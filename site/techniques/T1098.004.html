@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Manipulation: SSH Authorized Keys — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Account Manipulation: SSH Authorized Keys</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Account Manipulation: SSH Authorized Keys</h1>
+        <p class="subtitle"><span class="badge id">T1098.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1098.004</td></tr><tr><td>适用平台</td><td>ESXi、IaaS、Linux、网络设备、macOS</td></tr><tr><td>贡献者</td><td>Arad Inbar, Fidelis Security; Austin Clark, @c2defense; Dror Alon, Palo Alto Networks; Or Kliger, Palo Alto Networks; Tony Lambert, Red Canary</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2020年6月24日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能修改 SSH authorized_keys 文件以在受害者主机上维持持久化。Linux 发行版、macOS 和 ESXi 管理程序通常使用基于密钥的认证来保护 SSH 会话的认证过程以进行远程管理。SSH 中的 authorized_keys 文件指定可用于登录为其配置该文件的用户账户的 SSH 密钥。该文件通常位于用户主目录下的 &lt;user-home&gt;/.ssh/authorized_keys（或在 ESXi 上为 /etc/ssh/keys-&lt;username&gt;/authorized_keys）。用户可以编辑系统的 SSH 配置文件，将 PubkeyAuthentication 和 RSAAuthentication 指令修改为值 yes，以确保启用公钥和 RSA 认证，以及将 PermitRootLogin 指令修改为值 yes 以启用通过 SSH 的 root 认证。SSH 配置文件通常位于 /etc/ssh/sshd_config 下。攻击者可能使用脚本或 shell 命令直接修改 SSH authorized_keys 文件，以添加他们自己提供的公钥。在云环境中，攻击者可能能够通过命令行界面或 REST API 修改特定虚拟机的 SSH authorized_keys 文件。例如，通过使用 Google Cloud CLI 的 add-metadata 命令，攻击者可以向用户账户添加 SSH 密钥。类似地，在 Azure 中，攻击者可能通过向 API 发出 PATCH 请求来更新虚拟机的 authorized_keys 文件。这确保拥有相应私钥的攻击者可以作为现有用户通过 SSH 登录。当虚拟机或实例与请求用户具有不同权限时，这也可能导致权限提升。在通过云 API 或命令行界面修改 authorized_keys 文件的情况下，如果攻击者向更高权限用户添加密钥，则可能在目标虚拟机上实现权限提升。SSH 密钥还可以添加到网络设备上的账户。</p>
+        
+        <h3>程序示例（8）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>S0482 · Bundlore</li><li>G1006 · Earth Lusca</li><li>C0061 · Operation Digital Eye</li><li>G1045 · Salt Typhoon</li><li>S0468 · Skidmap</li><li>G0139 · TeamTNT</li><li>S0658 · XCSSET</li></ul><h3>缓解措施（3）</h3><ul><li>M1042 · 禁用或移除功能或程序</li><li>M1022 · 限制文件和目录权限</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（5）</h3><ul><li>DET0126 · Detection Strategy for SSH Key Injection in Authorized Keys</li><li>AN0351</li><li>AN0352</li><li>AN0353</li><li>AN0354</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

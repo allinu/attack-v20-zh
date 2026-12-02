@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修改告警设置（Modify Alarm Settings） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">修改告警设置</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>修改告警设置</h1>
+        <p class="subtitle"><span class="badge id">T0838</span> 原名：Modify Alarm Settings
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T0838</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>抑制响应功能</td></tr><tr><td>适用平台</td><td>嵌入式、Linux、网络设备、Windows</td></tr><tr><td>版本</td><td>1.2</td></tr><tr><td>创建时间</td><td>2020年5月21日</td></tr><tr><td>最后修改时间</td><td>2026年10月13日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能修改警报设置，以防止可能告知操作员其存在的告警，或防止对危险和非预期场景的响应。报告消息是控制系统数据采集的标准组成部分。报告消息用于传输系统状态信息以及特定动作已发生的确认。这些消息为物理流程的管理提供关键信息，并使操作员、工程师和管理员了解系统设备和物理流程的状态。如果攻击者能够更改报告设置，某些事件可能被阻止上报。这类修改还可能阻止操作员或设备执行使系统保持安全状态的动作。如果关键报告消息无法触发这些动作，则可能发生影响。在 ICS 环境中，攻击者可能必须使用警报抑制，或应对多个警报和/或警报传播，以实现规避检测或阻止预期响应发生的特定目标。抑制方法通常依赖于修改警报设置，例如将内存中代码修改为固定值，或篡改汇编级指令代码。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>G1027 · CyberAv3ngers</li><li>C0020 · Maroochy Water Breach</li></ul><h3>缓解措施（7）</h3><ul><li>M0801 · 访问管理</li><li>M0800 · 授权强制</li><li>M0804 · 人工用户认证</li><li>M0807 · 网络允许列表</li><li>M0930 · 网络分段</li><li>M0813 · 软件过程与设备认证</li><li>M0918 · 用户账户管理</li></ul><h3>检测策略（4）</h3><ul><li>DET0777 · Detection of Modify Alarm Settings</li><li>AN2117</li><li>AN2211</li><li>AN2276</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

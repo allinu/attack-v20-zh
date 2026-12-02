@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反射式代码加载（Reflective Code Loading） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">反射式代码加载</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>反射式代码加载</h1>
+        <p class="subtitle"><span class="badge id">T1620</span> 原名：Reflective Code Loading
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1620</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Jiraput Thamsongkrah; Joas Antonio dos Santos, @C0d3Cr4zy, Inmetrics; João Paulo de A. Filho, @Hug1nN__; Lior Ribak, SentinelOne; Rex Guo, @Xiaofei_REX, Confluera; Shlomi Salem, SentinelOne</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2021年10月5日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能以反射方式将代码加载到进程中，以隐藏恶意有效载荷的执行。反射式加载涉及在进程内存中直接分配并执行有效载荷，而不是创建由磁盘文件路径支持的线程或进程（例如共享模块）。反射式加载的有效载荷可以是已编译的二进制文件、匿名文件（仅存在于 RAM 中），也可以只是无文件可执行代码的片段（例如位置无关的 shellcode）。例如，PowerShell 执行的 Assembly.Load() 方法可能被滥用于将原始代码加载到正在运行的进程中。反射式代码注入与进程注入非常相似，不同之处在于这里的「注入」是将代码加载到进程自身的内存中，而不是另一个进程的内存中。反射式加载可能规避基于进程的检测，因为任意代码的执行可能被掩盖在合法或良性进程之中。将有效载荷直接加载到内存中还可能避免在磁盘上创建文件或其他工件，同时使恶意软件能够将这些有效载荷保持加密（或以其他方式混淆）状态，直至执行。</p>
+        
+        <h3>程序示例（33）</h3><ul><li>C0057 · 3CX Supply Chain Attack</li><li>G0082 · APT38</li><li>S1081 · BADHATCH</li><li>S9011 · BRUSHFIRE</li><li>S1063 · Brute Ratel C4</li><li>S0154 · Cobalt Strike</li><li>S0625 · Cuba</li><li>S0695 · Donut</li><li>S0367 · Emotet</li><li>G0046 · FIN7</li><li>S0661 · FoggyWeb</li><li>S9033 · Fooder</li><li>G0047 · Gamaredon Group</li><li>S0666 · Gelsemium</li><li>S1022 · IceApple</li><li>G0094 · Kimsuky</li><li>G0032 · Lazarus Group</li><li>S0681 · Lizar</li><li>S0447 · Lokibot</li><li>S1213 · Lumma Stealer</li><li>S1143 · LunarLoader</li><li>S1059 · metaMain</li><li>S9032 · MuddyViper</li><li>S1145 · Pikabot</li><li>S0013 · PlugX</li><li>S0194 · PowerSploit</li><li>S1085 · Sardonic</li><li>C0058 · SharePoint ToolShell Exploitation</li><li>S0692 · SILENTTRINITY</li><li>S9001 · SystemBC</li><li>S0595 · ThiefQuest</li><li>S0022 · Uroburos</li><li>S0689 · WhisperGate</li></ul><h3>检测策略（3）</h3><ul><li>DET0300 · Detection Strategy for Reflective Code Loading</li><li>AN0839</li><li>AN0840</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

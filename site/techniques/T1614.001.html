@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Location Discovery: System Language Discovery — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">System Location Discovery: System Language Discovery</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>System Location Discovery: System Language Discovery</h1>
+        <p class="subtitle"><span class="badge id">T1614.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1614.001</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Harshal Tupsamudre, Qualys</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2021年8月18日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能尝试收集有关受害者系统语言的信息，以推断该主机的地理位置。这些信息可用于塑造后续行为，包括攻击者是否感染目标，和/或是否尝试特定行动。恶意软件开发者和操作者可能利用这一决策，以降低引起特定执法机构注意，或遭受其他实体起诉/审查的风险。攻击者可用于推断系统语言的数据来源有多种，例如系统默认值和键盘布局。具体检查会因目标和/或攻击者而异，但可能涉及查询注册表和调用原生 API 函数等行为。例如，在 Windows 系统上，攻击者可能尝试通过查询注册表项 HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Nls\Language，或解析 Windows API 函数 GetUserDefaultUILanguage、GetSystemDefaultUILanguage、GetKeyboardLayoutList 和 GetUserDefaultLangID 的输出，来推断系统语言。在 macOS 或 Linux 系统上，攻击者可能查询区域设置以检索 $LANG 环境变量的值。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0640 · Avaddon</li><li>S0534 · Bazar</li><li>G1043 · BlackByte</li><li>S1180 · BlackByte Ransomware</li><li>S9042 · CanisterWorm</li><li>S0611 · Clop</li><li>S0625 · Cuba</li><li>S1153 · Cuckoo Stealer</li><li>S0616 · DEATHRANSOM</li><li>S0547 · DropBook</li><li>S0696 · Flagpro</li><li>S9010 · GlassWorm</li><li>S1138 · Gootloader</li><li>S0632 · GrimAgent</li><li>S0483 · IcedID</li><li>G0004 · Ke3chang</li><li>S1199 · LockBit 2.0</li><li>S1202 · LockBit 3.0</li><li>S9020 · LODEINFO</li><li>G1026 · Malteiro</li><li>S0652 · MarkiRAT</li><li>S0449 · Maze</li><li>S9043 · Mini Shai-Hulud</li><li>G1054 · MirrorFace</li><li>S0083 · Misdat</li><li>S1122 · Mispadu</li><li>S0691 · Neoichor</li><li>C0061 · Operation Digital Eye</li><li>C0022 · Operation Dream Job</li><li>S1228 · PUBLOAD</li><li>S1240 · RedLine Stealer</li><li>S0496 · REvil</li><li>S0446 · Ryuk</li><li>S0085 · S-Type</li><li>S0546 · SharpStage</li><li>S0543 · Spark</li><li>S1200 · StealBit</li><li>G1053 · Storm-0501</li><li>S1183 · StrelaStealer</li><li>S0242 · SynAck</li></ul><h3>检测策略（3）</h3><ul><li>DET0565 · Detection Strategy for System Language Discovery</li><li>AN1562</li><li>AN1563</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

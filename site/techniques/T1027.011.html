@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscated Files or Information: Fileless Storage — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Obfuscated Files or Information: Fileless Storage</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Obfuscated Files or Information: Fileless Storage</h1>
+        <p class="subtitle"><span class="badge id">T1027.011</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1027.011</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows</td></tr><tr><td>贡献者</td><td>Christopher Peacock; Denise Tan; Mark Wee; Simona David; Vito Alfano, Group-IB; Xavier Rousseau</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2023年3月23日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能以无文件形式存储数据，以向防御隐藏恶意活动。无文件存储可以广义定义为文件以外的任何格式。Windows 系统中常见的非易失性无文件存储示例包括 Windows 注册表、事件日志或 WMI 存储库。Linux 系统上的共享内存目录（/dev/shm、/run/shm、/var/run 和 /var/lock）和网络设备上的易失性目录（/tmp 和 /volatile）也可视为无文件存储，因为写入这些目录的文件直接映射到 RAM 而不存储在磁盘上。与反射代码加载和进程注入等无文件内存行为类似，无文件数据存储可能不会被只能从磁盘存储访问特定文件格式的防病毒和其他端点安全工具检测到。利用无文件存储还可能使攻击者绕过 Linux 中只读文件系统提供的保护。攻击者可能使用无文件存储来隐藏各种类型的数据，包括有效载荷/shellcode（可能用作持久化的一部分）和尚未从受害者处外传的收集数据（例如本地数据暂存）。攻击者还经常在存储时加密、编码、拼接或以其他方式混淆这些无文件数据。某些形式的无文件存储活动可能间接在文件系统中创建工件，但采用集中且难以检查的格式，例如 WMI（例如 %SystemRoot%\System32\Wbem\Repository）或注册表（例如 %SystemRoot%\System32\Config）物理文件。</p>
+        
+        <h3>程序示例（31）</h3><ul><li>G0050 · APT32</li><li>S0631 · Chaes</li><li>S0023 · CHOPSTICK</li><li>S0126 · ComRAT</li><li>S0673 · DarkWatchman</li><li>S0343 · Exaramel for Windows</li><li>S0666 · Gelsemium</li><li>S0531 · Grandoreiro</li><li>S0256 · Mosquito</li><li>S0198 · NETWIRE</li><li>C0012 · Operation CuckooBees</li><li>S1145 · Pikabot</li><li>S0517 · Pillowmint</li><li>S0501 · PipeMon</li><li>S0518 · PolyglotDuke</li><li>S0650 · QakBot</li><li>C0055 · Quad7 Activity</li><li>S0269 · QUADAGENT</li><li>S0662 · RCSession</li><li>S0511 · RegDuke</li><li>S0496 · REvil</li><li>S0596 · ShadowPad</li><li>S0589 · Sibot</li><li>S0663 · SysUpdate</li><li>S0665 · ThreatNeedle</li><li>S0668 · TinyTurla</li><li>G0010 · Turla</li><li>S0263 · TYPEFRAME</li><li>S0022 · Uroburos</li><li>S0476 · Valak</li><li>S0180 · Volgmer</li></ul><h3>缓解措施（1）</h3><ul><li>M1047 · 审计</li></ul><h3>检测策略（2）</h3><ul><li>DET0344 · Detection Strategy for Fileless Storage via Registry, WMI, and Shared Memory</li><li>AN0974</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

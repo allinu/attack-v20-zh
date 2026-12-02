@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屏幕捕获（Screen Capture） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">屏幕捕获</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>屏幕捕获</h1>
+        <p class="subtitle"><span class="badge id">T1113</span> 原名：Screen Capture
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1113</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>收集</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能尝试截取桌面屏幕截图，以在行动过程中收集信息。屏幕捕获功能可能作为攻陷后操作中使用的远程访问工具的一项特性包含在内。通常也可以通过原生实用程序或 API 调用进行截图，例如 CopyFromScreen、xwd 或 screencapture。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>S0331 · Agent Tesla</li><li>S0622 · AppleSeed</li><li>G0007 · APT28</li><li>G0087 · APT39</li><li>G1044 · APT42</li><li>S0456 · Aria-body</li><li>S9031 · AshTag</li><li>S1087 · AsyncRAT</li><li>S0438 · Attor</li><li>S0344 · Azorult</li><li>S1081 · BADHATCH</li><li>S0128 · BADNEWS</li><li>S0337 · BadPatch</li><li>S0234 · Bandook</li><li>S0017 · BISCUIT</li><li>S0089 · BlackEnergy</li><li>S0657 · BLUELIGHT</li><li>G0060 · BRONZE BUTLER</li><li>S1063 · Brute Ratel C4</li><li>S0454 · Cadelspy</li><li>S0351 · Cannon</li><li>S0030 · Carbanak</li><li>S0484 · Carberp</li><li>S0348 · Cardinal RAT</li><li>S0261 · Catchamas</li><li>S0631 · Chaes</li><li>S0674 · CharmPower</li><li>S1149 · CHIMNEYSWEEP</li><li>S0023 · CHOPSTICK</li><li>S0667 · Chrommme</li><li>S0660 · Clambling</li><li>S0154 · Cobalt Strike</li><li>S0338 · Cobian RAT</li><li>S0591 · ConnectWise</li><li>S0050 · CosmicDuke</li><li>S0115 · Crimson</li><li>S0235 · CrossRAT</li><li>S1153 · Cuckoo Stealer</li><li>G0070 · Dark Caracal</li></ul><h3>检测策略（3）</h3><ul><li>DET0346 · Detect Screen Capture via Commands and API Calls</li><li>AN0981</li><li>AN0982</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伪装（Masquerading） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">伪装</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>伪装</h1>
+        <p class="subtitle"><span class="badge id">T1036</span> 原名：Masquerading
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1036</td></tr><tr><td>子技术</td><td>T1036.001 , T1036.002 , T1036.003 , T1036.004 , T1036.005 , T1036.006 , T1036.007 , T1036.008 , T1036.009 , T1036.010 , T1036.011 , T1036.012</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>容器、ESXi、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Bartosz Jerzman; David Lu, Tripwire; Elastic; Felipe Espósito, @Pr0teus; Menachem Goldstein; Nick Carr, Mandiant; Oleg Kolesnikov, Securonix</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能试图操纵其工件的特征，使其对用户和/或安全工具显得合法或良性。当对象（无论合法或恶意）的名称或位置被操纵或滥用以规避防御和观察时，就发生了伪装。这可能包括操纵文件元数据、诱骗用户误认文件类型，以及赋予合法的任务或服务名称。重命名可滥用的系统实用工具以规避安全监控也是伪装的一种形式。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>G1030 · Agrius</li><li>G1007 · Aoqin Dragon</li><li>S0622 · AppleSeed</li><li>G0007 · APT28</li><li>G0050 · APT32</li><li>C0046 · ArcaneDoor</li><li>S1246 · BeaverTail</li><li>S0268 · Bisonal</li><li>S0635 · BoomBox</li><li>G0060 · BRONZE BUTLER</li><li>C0015 · C0015</li><li>C0018 · C0018</li><li>G1052 · Contagious Interview</li><li>S0497 · Dacls</li><li>S1111 · DarkGate</li><li>S1066 · DarkTortilla</li><li>S0673 · DarkWatchman</li><li>S9038 · DynoWiper</li><li>G1003 · Ember Bear</li><li>S0634 · EnvyScout</li><li>G1016 · FIN13</li><li>S0696 · Flagpro</li><li>S0661 · FoggyWeb</li><li>S9010 · GlassWorm</li><li>C0035 · KV Botnet Activity</li><li>G0140 · LazyScripter</li><li>G0045 · menuPass</li><li>S1015 · Milan</li><li>S0637 · NativeZone</li><li>G0133 · Nomadic Octopus</li><li>S0368 · NotPetya</li><li>G0049 · OilRig</li><li>C0016 · Operation Dust Storm</li><li>C0006 · Operation Honeybee</li><li>G0068 · PLATINUM</li><li>S0453 · Pony</li><li>S1046 · PowGoop</li><li>S0565 · Raindrop</li><li>S0458 · Ramsay</li><li>S0662 · RCSession</li></ul><h3>缓解措施（8）</h3><ul><li>M1049 · 防病毒/反恶意软件</li><li>M1047 · 审计</li><li>M1040 · 端点行为防护</li><li>M1045 · 代码签名</li><li>M1038 · 执行防护</li><li>M1022 · 限制文件和目录权限</li><li>M1018 · 用户账户管理</li><li>M1017 · 用户培训</li></ul><h3>检测策略（5）</h3><ul><li>DET0127</li><li>AN0356</li><li>AN0357</li><li>AN0358</li><li>AN0359</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

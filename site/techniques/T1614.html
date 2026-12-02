@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统位置发现（System Location Discovery） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">系统位置发现</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>系统位置发现</h1>
+        <p class="subtitle"><span class="badge id">T1614</span> 原名：System Location Discovery
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1614</td></tr><tr><td>子技术</td><td>T1614.001</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>IaaS、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Hiroki Nagahama, NEC Corporation; Katie Nickels, Red Canary; Manikantan Srinivasan, NEC Corporation India; Pooja Natarajan, NEC Corporation India; Wes Hurd</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2021年4月1日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能收集信息，以尝试计算受害者主机的地理位置。攻击者可能在自动发现过程中使用系统位置发现获得的信息来塑造后续行为，包括是否完全感染目标，和/或是否尝试特定行动。攻击者可能通过各种系统检查来推断系统位置，例如时区、键盘布局和/或语言设置。Windows API 函数（例如 GetLocaleInfoW）也可用于确定主机的区域设置。在云环境中，还可以通过从实例访问实例元数据服务来发现该实例的可用区。攻击者还可能尝试利用 IP 地址推断受害者主机的位置，例如通过在线地理定位 IP 查询服务。</p>
+        
+        <h3>程序示例（28）</h3><ul><li>S1025 · Amadey</li><li>S9031 · AshTag</li><li>S0115 · Crimson</li><li>S1153 · Cuckoo Stealer</li><li>S1111 · DarkGate</li><li>S0673 · DarkWatchman</li><li>S9010 · GlassWorm</li><li>S1138 · Gootloader</li><li>S0632 · GrimAgent</li><li>S1249 · HexEval Loader</li><li>S1245 · InvisibleFerret</li><li>S9043 · Mini Shai-Hulud</li><li>S0013 · PlugX</li><li>S9019 · PureCrypter</li><li>S0262 · QuasarRAT</li><li>S1148 · Raccoon Stealer</li><li>S0481 · Ragnar Locker</li><li>S1240 · RedLine Stealer</li><li>S0332 · Remcos</li><li>S1018 · Saint Bot</li><li>S9030 · SameCoin</li><li>S0461 · SDBbot</li><li>G1008 · SideCopy</li><li>S1124 · SocGholish</li><li>S9034 · Tsundere Botnet</li><li>S9050 · Vidar</li><li>G1017 · Volt Typhoon</li><li>S1248 · XORIndex Loader</li></ul><h3>检测策略（4）</h3><ul><li>DET0043 · Detection Strategy for System Location Discovery</li><li>AN0120</li><li>AN0121</li><li>AN0122</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

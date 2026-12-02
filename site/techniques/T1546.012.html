@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Triggered Execution: Image File Execution Options Injection — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Event Triggered Execution: Image File Execution Options Injection</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Event Triggered Execution: Image File Execution Options Injection</h1>
+        <p class="subtitle"><span class="badge id">T1546.012</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1546.012</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Oddvar Moe, @oddvarmoe</td></tr><tr><td>版本</td><td>1.2</td></tr><tr><td>创建时间</td><td>2020年1月24日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过执行由映像文件执行选项（IFEO）调试器触发的恶意内容来建立持久化和/或提升权限。IFEO 使开发人员能够将调试器附加到应用程序。当进程创建时，应用程序 IFEO 中存在的调试器会前置到应用程序名称前，有效地在调试器下启动新进程（例如 C:\dbg\ntsd.exe -g notepad.exe）。IFEO 可直接通过注册表设置，或通过 GFlags 工具在全局标志中设置。IFEO 在注册表中表示为 HKLM\SOFTWARE{\Wow6432Node}\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\ 下的 Debugger 值，其中 &lt;executable&gt; 是附加调试器的二进制文件。IFEO 还可在指定程序静默退出时（即被自身或第二个非内核模式进程提前终止时）启用任意监控程序的启动。与调试器类似，静默退出监控可通过 GFlags 和/或直接修改 HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SilentProcessExit\ 中的 IFEO 和静默进程退出注册表值来启用。与辅助功能类似，在 Windows Vista 及更高版本以及 Windows Server 2008 及更高版本上，可修改注册表项，将「cmd.exe」或提供后门访问的其他程序配置为某个辅助程序（例如 utilman.exe）的「调试器」。修改注册表后，在登录屏幕上坐在键盘前或通过远程桌面协议连接时按下适当的组合键，将导致「调试器」程序以 SYSTEM 权限执行。与进程注入类似，这些值也可被滥用，通过使恶意可执行文件在计算机上独立进程的上下文中加载和运行来获得权限提升。安装 IFEO 机制还可通过持续触发调用提供持久化。恶意软件还可通过注册无效调试器来重定向并有效禁用各种系统和安全应用程序，从而利用 IFEO 削弱防御。</p>
+        
+        <h3>程序示例（3）</h3><ul><li>C0032 · C0032</li><li>S0461 · SDBbot</li><li>S0559 · SUNBURST</li></ul><h3>检测策略（1）</h3><ul><li>DET0422 · Detection Strategy for IFEO Injection on Windows</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

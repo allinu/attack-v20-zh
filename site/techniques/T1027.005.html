@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscated Files or Information: Indicator Removal from Tools — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Obfuscated Files or Information: Indicator Removal from Tools</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Obfuscated Files or Information: Indicator Removal from Tools</h1>
+        <p class="subtitle"><span class="badge id">T1027.005</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1027.005</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>版本</td><td>2.1</td></tr><tr><td>创建时间</td><td>2020年3月19日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">如果攻击者认为其恶意工具已被检测、隔离或以其他方式制止，他们可能会从工具中移除指标。他们可以通过移除指标来修改工具，并使用目标防御系统或可能使用类似系统的后续目标不再检测的更新版本。一个很好的例子是恶意软件通过文件签名被检测并被防病毒软件隔离。能够确定恶意软件因其文件签名而被隔离的攻击者，可以修改文件以明确规避该签名，然后重新使用该恶意软件。</p>
+        
+        <h3>程序示例（19）</h3><ul><li>G0022 · APT3</li><li>S0154 · Cobalt Strike</li><li>S0187 · Daserf</li><li>G0009 · Deep Panda</li><li>G0093 · GALLIUM</li><li>S0237 · GravityRAT</li><li>S0260 · InvisiMole</li><li>G0049 · OilRig</li><li>C0014 · Operation Wocao</li><li>G0040 · Patchwork</li><li>S0587 · Penquin</li><li>S0194 · PowerSploit</li><li>S0650 · QakBot</li><li>S0559 · SUNBURST</li><li>C0030 · Triton Safety Instrumented System Attack</li><li>G0010 · Turla</li><li>G1048 · UNC3886</li><li>S9050 · Vidar</li><li>S0579 · Waterbear</li></ul><h3>检测策略（3）</h3><ul><li>DET0189 · Detection Strategy for Indicator Removal from Tools - Post-AV Evasion Modification</li><li>AN0541</li><li>AN0542</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

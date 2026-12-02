@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abuse Elevation Control Mechanism: TCC Manipulation — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Abuse Elevation Control Mechanism: TCC Manipulation</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Abuse Elevation Control Mechanism: TCC Manipulation</h1>
+        <p class="subtitle"><span class="badge id">T1548.006</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1548.006</td></tr><tr><td>战术</td><td>权限提升</td></tr><tr><td>适用平台</td><td>macOS</td></tr><tr><td>贡献者</td><td>Csaba Fitzl @theevilbit of Kandji; Marina Liang; Wojciech Reguła @_r3ggi</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2024年3月21日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可操纵或滥用透明度、同意与控制（TCC）服务或数据库，为恶意可执行文件授予提升的权限。TCC 是 macOS 的隐私与安全控制机制，用于确定正在运行的进程是否有权访问受 TCC 保护的数据或服务，例如屏幕共享、摄像头、麦克风或完全磁盘访问（FDA）。当应用程序请求访问受 TCC 保护的数据或服务时，TCC 守护进程（tccd）会检查位于 /Library/Application Support/com.apple.TCC/TCC.db（以及 ~/ 下的对应文件）的 TCC 数据库，以及（如果连接到 MDM）一个覆盖文件，以查询现有权限。如果权限不存在，则会提示用户授予权限。一旦授予权限，数据库将存储应用程序的权限，除非重置，否则不会再次提示用户。例如，当 Web 浏览器请求访问用户的网络摄像头权限时，一旦授予，浏览器可能不会再次明确提示用户。攻击者可通过进程注入滥用先前被授予权限的应用程序，或使用另一应用程序执行恶意二进制文件，从而访问受 TCC 保护的受限数据或服务。例如，攻击者可使用 Finder（具有 FDA 权限的 macOS 原生应用）执行恶意 AppleScript。在 Finder App 下执行时，恶意 AppleScript 继承对系统上所有文件的访问权限，而无需用户提示。当系统完整性保护（SIP）被禁用时，TCC 保护也被禁用。对于未启用 SIP 的系统，攻击者可通过环境变量和 Launchctl 加载受攻击者控制的 TCC 数据库，操纵 TCC 数据库以向其恶意可执行文件添加权限。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>G0082 · APT38</li><li>S0658 · XCSSET</li></ul><h3>缓解措施（3）</h3><ul><li>M1047 · 审计</li><li>M1026 · 特权账户管理</li><li>M1022 · 限制文件和目录权限</li></ul><h3>检测策略（1）</h3><ul><li>DET0534 · TCC Database Manipulation via Launchctl and Unprotected SIP</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

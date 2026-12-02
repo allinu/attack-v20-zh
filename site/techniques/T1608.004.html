@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage Capabilities: Drive-by Target — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Stage Capabilities: Drive-by Target</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Stage Capabilities: Drive-by Target</h1>
+        <p class="subtitle"><span class="badge id">T1608.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1608.004</td></tr><tr><td>战术</td><td>资源开发</td></tr><tr><td>适用平台</td><td>PRE</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2021年3月17日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能准备操作环境，以感染在正常浏览过程中访问网站的终端系统。终端系统可能通过浏览攻击者控制的网站而被攻陷，如网页挂马攻陷。在这种情况下，通常以用户的 Web 浏览器为漏洞利用目标（一旦访问该网站，往往不需要任何额外的用户交互），但攻击者也可能建立用于非漏洞利用行为的网站，例如应用程序访问令牌。在实施网页挂马攻陷之前，攻击者必须暂存所需资源，以便向浏览攻击者控制网站的用户投递漏洞利用。网页挂马内容可以暂存在攻击者已获取（获取基础设施）或此前已攻陷（攻陷基础设施）的基础设施上。攻击者可能将恶意 Web 内容（例如 JavaScript）上传或注入网站。这可以通过多种方式完成，包括：除了暂存用于利用用户 Web 浏览器的内容外，攻击者还可能暂存脚本内容，以对用户的浏览器进行画像（如收集受害者主机信息），确保在尝试漏洞利用之前确认其存在漏洞。被攻击者攻陷并用于暂存网页挂马的网站，可能是特定群体访问的网站，例如政府、特定行业或地区，其目标是基于共同兴趣攻陷特定用户或一组用户。这类定向活动称为战略性网站攻陷或水坑攻击。攻击者可能在获取基础设施（域名）期间购买与合法域名相似的域名（例如：同形字符、名称仿冒、不同顶级域名等），以帮助实施网页挂马攻陷。</p>
+        
+        <h3>程序示例（9）</h3><ul><li>G0050 · APT32</li><li>C0010 · C0010</li><li>G1012 · CURIUM</li><li>G0035 · Dragonfly</li><li>G0046 · FIN7</li><li>G1014 · LuminousMoth</li><li>G1020 · Mustard Tempest</li><li>G0027 · Threat Group-3390</li><li>G0134 · Transparent Tribe</li></ul><h3>缓解措施（1）</h3><ul><li>M1056 · 攻陷前</li></ul><h3>检测策略（1）</h3><ul><li>DET0825 · Detection of Drive-by Target</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

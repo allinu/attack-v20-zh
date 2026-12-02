@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钓鱼（Phishing） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">钓鱼</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>钓鱼</h1>
+        <p class="subtitle"><span class="badge id">T1566</span> 原名：Phishing
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1566</td></tr><tr><td>子技术</td><td>T1566.001 , T1566.002 , T1566.003 , T1566.004</td></tr><tr><td>战术</td><td>初始访问</td></tr><tr><td>适用平台</td><td>身份提供程序、Linux、办公套件、SaaS、Windows、macOS</td></tr><tr><td>贡献者</td><td>Liora Itkin; Liran Ravich, CardinalOps; Ohad Zaidenberg, @ohad_mz; Philip Winther; Scott Cook, Capital One</td></tr><tr><td>版本</td><td>2.8</td></tr><tr><td>创建时间</td><td>2020年3月2日</td></tr><tr><td>最后修改时间</td><td>2026年9月18日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可发送钓鱼消息以获得对受害者系统的访问。所有形式的钓鱼都是通过电子方式传递的社会工程。钓鱼可以是定向的，称为鱼叉式钓鱼。在鱼叉式钓鱼中，攻击者以特定个人、公司或行业为目标。更一般地，攻击者可进行非定向钓鱼，例如在大规模恶意软件垃圾邮件活动中。攻击者可向受害者发送包含恶意附件或链接的电子邮件，通常在受害者系统上执行恶意代码。钓鱼也可通过第三方服务（例如社交媒体平台）进行，或通过日历邀请投递。钓鱼还可能涉及社会工程技术，例如冒充受信任来源，以及规避技术，例如从被滥用于发送消息的被攻陷账户中移除或操纵电子邮件或元数据/标头（例如电子邮件隐藏规则）。另一种实现方式是对发件人身份进行电子邮件欺骗，这既可欺骗人类接收者，也可欺骗自动化安全工具；或者将预期目标作为参与者加入包含恶意文件或链接的现有邮件线程（即「线程劫持」）。受害者还可能收到钓鱼消息，指示他们拨打某个电话号码，随后被引导访问恶意 URL、下载恶意软件，或在其计算机上安装攻击者可访问的远程管理工具（即用户执行）。</p>
+        
+        <h3>程序示例（11）</h3><ul><li>G1049 · AppleJeus</li><li>G0001 · Axiom</li><li>G0115 · GOLD SOUTHFIELD</li><li>S0009 · Hikit</li><li>G1032 · INC Ransom</li><li>S1139 · INC Ransomware</li><li>G0094 · Kimsuky</li><li>G0069 · MuddyWater</li><li>S1073 · Royal</li><li>G1041 · Sea Turtle</li><li>G1055 · VOID MANTICORE</li></ul><h3>缓解措施（6）</h3><ul><li>M1049 · 防病毒/反恶意软件</li><li>M1047 · 审计</li><li>M1031 · 网络入侵防护</li><li>M1021 · 限制基于 Web 的内容</li><li>M1054 · 软件配置</li><li>M1017 · 用户培训</li></ul><h3>检测策略（6）</h3><ul><li>DET0070 · Detection Strategy for Phishing across platforms.</li><li>AN0189</li><li>AN0190</li><li>AN0191</li><li>AN0192</li><li>AN0193</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

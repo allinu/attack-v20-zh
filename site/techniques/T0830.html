@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中间人攻击（Adversary-in-the-Middle）（Adversary-in-the-Middle） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">中间人攻击（Adversary-in-the-Middle）</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>中间人攻击（Adversary-in-the-Middle）</h1>
+        <p class="subtitle"><span class="badge id">T0830</span> 原名：Adversary-in-the-Middle
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T0830</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>收集</td></tr><tr><td>适用平台</td><td>嵌入式、Linux、网络设备、Windows</td></tr><tr><td>贡献者</td><td>Conrad Layne - GE Digital</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年5月21日</td></tr><tr><td>最后修改时间</td><td>2026年10月13日</td></tr></table>
+        
+        <p class="tech-desc">具有特权网络访问权限的攻击者可能试图使用攻击者中间人（AiTM）攻击实时修改网络流量。这类攻击使攻击者能够拦截发往或来自网络上特定设备的流量。如果 AiTM 攻击建立成功，攻击者就有能力阻止、记录、修改流量或向通信流中注入流量。有多种方式可实现这种攻击，其中最常见的是地址解析协议（ARP）投毒和使用代理。AiTM 攻击可能使攻击者执行以下攻击：阻止报告消息、伪造报告消息、修改参数、未授权命令消息。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>C0030 · Triton Safety Instrumented System Attack</li><li>S1010 · VPNFilter</li></ul><h3>缓解措施（8）</h3><ul><li>M0947 · 审计</li><li>M0802 · 通信真实性</li><li>M0942 · 禁用或移除功能或程序</li><li>M0931 · 网络入侵防护</li><li>M0930 · 网络分段</li><li>M0810 · 带外通信通道</li><li>M0813 · 软件过程与设备认证</li><li>M0814 · 静态网络配置</li></ul><h3>检测策略（4）</h3><ul><li>DET0764 · Detection of Adversary-in-the-Middle</li><li>AN2115</li><li>AN2176</li><li>AN2238</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain or Tenant Policy Modification: Group Policy Modification — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Domain or Tenant Policy Modification: Group Policy Modification</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Domain or Tenant Policy Modification: Group Policy Modification</h1>
+        <p class="subtitle"><span class="badge id">T1484.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1484.001</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Itamar Mizrahi, Cymptom; Tristan Bennett, Seamless Intelligence</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年12月28日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能修改组策略对象（GPO），以破坏域的预期自由访问控制，通常目的是在域上提升权限。组策略允许在 Active Directory（AD）中集中管理用户和计算机设置。GPO 是由存储在可预测网络路径 \&lt;DOMAIN&gt;\SYSVOL\&lt;DOMAIN&gt;\Policies\ 中的文件组成的组策略设置容器。与 AD 中的其他对象一样，GPO 具有与之关联的访问控制。默认情况下，域中的所有用户账户都有读取 GPO 的权限。可以将 GPO 访问控制权限（例如写入访问）委派给域中的特定用户或组。恶意 GPO 修改可用于实现许多其他恶意行为，例如计划任务/作业、禁用或修改工具、流入工具转移、创建账户、服务执行等。由于 GPO 可控制 AD 环境中的许多用户和计算机设置，此类 GPO 滥用可能导致大量潜在攻击。例如，可利用公开可用的脚本（如 New-GPOImmediateTask），通过修改 GPO 设置（本例中为修改 &lt;GPO_PATH&gt;\Machine\Preferences\ScheduledTasks\ScheduledTasks.xml）自动创建恶意计划任务/作业。在某些情况下，攻击者可能修改特定用户权限（如 SeEnableDelegationPrivilege），在 &lt;GPO_PATH&gt;\MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf 中设置，以实现隐蔽的 AD 后门并完全控制域，因为受攻击者控制的用户账户随后将能够修改 GPO。</p>
+        
+        <h3>程序示例（17）</h3><ul><li>C0034 · 2022 Ukraine Electric Power Attack</li><li>C0063 · 2025 Poland Wiper Attacks</li><li>G0096 · APT41</li><li>G1021 · Cinnamon Tempest</li><li>S0554 · Egregor</li><li>S0363 · Empire</li><li>S0697 · HermeticWiper</li><li>G0119 · Indrik Spider</li><li>S1199 · LockBit 2.0</li><li>S1202 · LockBit 3.0</li><li>S0688 · Meteor</li><li>S1058 · Prestige</li><li>S1242 · Qilin</li><li>C0058 · SharePoint ToolShell Exploitation</li><li>G1053 · Storm-0501</li><li>S9051 · The Gentlemen Ransomware</li><li>G1055 · VOID MANTICORE</li></ul><h3>缓解措施（2）</h3><ul><li>M1047 · 审计</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0305 · Detection of Group Policy Modifications via AD Object Changes and File Activity</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

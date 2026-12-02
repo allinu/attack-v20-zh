@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay</h1>
+        <p class="subtitle"><span class="badge id">T1557.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1557.001</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Andrew Allen, @whitehat_zero; Arad Inbar; Eric Kuehn, Secure Ideas; Matthew Demaske, Adaptforward</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月11日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">通过响应 LLMNR/NBT-NS/mDNS 网络流量，攻击者可 spoof 名称解析的权威来源，以强制与受攻击者控制的系统通信。此活动可用于收集或中继身份验证材料。链路本地多播名称解析（LLMNR）和 NetBIOS 名称服务（NBT-NS）是 Microsoft Windows 组件，作为主机标识的替代方法。LLMNR 基于域名系统（DNS）格式，允许同一本地链路上的主机为其他主机执行名称解析。NBT-NS 通过 NetBIOS 名称识别本地网络上的系统。多播域名系统（mDNS）是一种零配置服务，用于将主机名解析为以「.local」为顶级域的 IP 地址。MDNS 基于域名系统（DNS）格式，允许同一网段上的主机使用多播为其他主机执行名称解析。攻击者可通过响应 LLMNR（UDP 5355）/NBT-NS（UDP 137）/mDNS（UDP 5353）流量，假装知道所请求主机的身份，来 spoof 受害者网络上的名称解析权威来源，有效地毒化该服务，使受害者与受攻击者控制的系统通信。如果请求的主机属于需要识别/身份验证的资源，用户名和 NTLMv2 哈希将随后被发送到受攻击者控制的系统。攻击者随后可通过监控端口流量的工具或通过网络嗅探收集在线路上发送的哈希信息，并通过暴力破解离线破解哈希以获得明文密码。在某些情况下，当攻击者有权访问位于系统之间身份验证路径上的系统，或使用凭据的自动扫描尝试向受攻击者控制的系统进行身份验证时，NTLMv1/v2 哈希可被拦截并中继，以对目标系统访问和执行代码。中继步骤可与毒化同时发生，但也可能独立于毒化。此外，攻击者可将 NTLMv1/v2 哈希封装到各种其他协议（例如 LDAP、MSSQL 和 HTTP）中，以使用有效的 NTLM 响应扩展和使用多个服务。可使用多种工具来毒化本地网络内的名称服务，例如 NBNSpoof、Metasploit 和 Responder。</p>
+        
+        <h3>程序示例（7）</h3><ul><li>S0363 · Empire</li><li>S0357 · Impacket</li><li>G0032 · Lazarus Group</li><li>S0378 · PoshC2</li><li>S0192 · Pupy</li><li>S0174 · Responder</li><li>G0102 · Wizard Spider</li></ul><h3>缓解措施（4）</h3><ul><li>M1042 · 禁用或移除功能或程序</li><li>M1037 · 过滤网络流量</li><li>M1031 · 网络入侵防护</li><li>M1030 · 网络分段</li></ul><h3>检测策略（1）</h3><ul><li>DET0462 · Detect LLMNR/NBT-NS Poisoning and SMB Relay on Windows</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

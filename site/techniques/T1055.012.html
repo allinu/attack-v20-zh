@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Injection: Process Hollowing — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Process Injection: Process Hollowing</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Process Injection: Process Hollowing</h1>
+        <p class="subtitle"><span class="badge id">T1055.012</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1055.012</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年1月14日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能将恶意代码注入挂起且被掏空的进程，以规避基于进程的防御。进程空心化是在另一个活动进程的地址空间内执行任意代码的方法。进程空心化通常通过创建处于挂起状态的进程，然后取消映射/掏空其内存，随后可以用恶意代码替换它来执行。可以使用 CreateProcess 等原生 Windows API 调用创建受害者进程，其中包含挂起进程主线程标志。此时可以在写入之前使用 ZwUnmapViewOfSection 或 NtUnmapViewOfSection 等 API 调用取消映射进程，重新对齐到注入的代码，然后通过 VirtualAllocEx、WriteProcessMemory、SetThreadContext，然后 ResumeThread 依次恢复。这与线程本地存储非常相似，但创建新进程而非针对现有进程。此行为可能不会导致提升权限，因为注入的进程是从注入进程派生（因此继承其安全上下文）的。然而，通过进程空心化执行也可能规避安全产品的检测，因为执行被掩盖在合法进程之下。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0331 · Agent Tesla</li><li>G0099 · APT-C-36</li><li>S0373 · Astaroth</li><li>S0344 · Azorult</li><li>S0128 · BADNEWS</li><li>S0234 · Bandook</li><li>S0534 · Bazar</li><li>S0127 · BBSRAT</li><li>G1043 · BlackByte</li><li>S9016 · Caminho</li><li>S0660 · Clambling</li><li>S0154 · Cobalt Strike</li><li>S1111 · DarkGate</li><li>S0354 · Denis</li><li>S0567 · Dtrack</li><li>S0038 · Duqu</li><li>S0367 · Emotet</li><li>S1138 · Gootloader</li><li>G0078 · Gorgon Group</li><li>S9018 · HeartCrypt</li><li>S0483 · IcedID</li><li>S0189 · ISMInjector</li><li>G0094 · Kimsuky</li><li>S0447 · Lokibot</li><li>S1213 · Lumma Stealer</li><li>G0045 · menuPass</li><li>S0198 · NETWIRE</li><li>S0229 · Orz</li><li>G0040 · Patchwork</li><li>S0650 · QakBot</li><li>S1130 · Raspberry Robin</li><li>S0662 · RCSession</li><li>S1018 · Saint Bot</li><li>S0226 · Smoke Loader</li><li>S1086 · Snip3</li><li>G1018 · TA2541</li><li>G0027 · Threat Group-3390</li><li>S9012 · TRAILBLAZE</li><li>S0266 · TrickBot</li><li>S0386 · Ursnif</li></ul><h3>缓解措施（1）</h3><ul><li>M1040 · 端点行为防护</li></ul><h3>检测策略（1）</h3><ul><li>DET0382 · Detection Strategy for Process Hollowing on Windows</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

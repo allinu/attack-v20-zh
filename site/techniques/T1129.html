@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共享模块（Shared Modules） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">共享模块</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>共享模块</h1>
+        <p class="subtitle"><span class="badge id">T1129</span> 原名：Shared Modules
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1129</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>执行</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Stefan Kanthak</td></tr><tr><td>版本</td><td>2.3</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过加载共享模块来执行恶意载荷。共享模块是被加载到进程中的可执行文件，用于提供对可重用代码的访问，例如特定的自定义函数或调用操作系统 API 函数（即原生 API）。攻击者可能利用此功能作为在受害系统上执行任意载荷的方式。例如，攻击者可将其恶意软件的功能模块化到共享对象中，这些共享对象执行各种功能，如管理 C2 网络通信或在目标上执行特定操作。Linux 和 macOS 的模块加载器可从任意本地路径加载并执行共享对象。此功能位于 dlfcn.h 中的 dlopen 和 dlsym 等函数内。尽管 macOS 可以执行 .so 文件，但常见做法是使用 .dylib 文件。Windows 模块加载器可被指示从任意本地路径和任意通用命名约定（UNC）网络路径加载 DLL。此功能位于 NTDLL.dll 中，属于 Windows 原生 API 的一部分，在运行时由 LoadLibrary 等函数调用。</p>
+        
+        <h3>程序示例（23）</h3><ul><li>S0373 · Astaroth</li><li>S0438 · Attor</li><li>S0520 · BLINDINGCAN</li><li>S0415 · BOOSTWRITE</li><li>S1039 · Bumblebee</li><li>S0673 · DarkWatchman</li><li>S0567 · Dtrack</li><li>S0377 · Ebury</li><li>S0661 · FoggyWeb</li><li>S0032 · gh0st RAT</li><li>S0203 · Hydraq</li><li>S0607 · KillDisk</li><li>S1185 · LightSpy</li><li>S0455 · Metamorfo</li><li>G0129 · Mustang Panda</li><li>S0352 · OSX_OCEANLOTUS.D</li><li>S0501 · PipeMon</li><li>S0196 · PUNCHBUGGY</li><li>S1078 · RotaJakiro</li><li>S0603 · Stuxnet</li><li>S0467 · TajMahal</li><li>S1154 · VersaMem</li><li>S9050 · Vidar</li></ul><h3>缓解措施（1）</h3><ul><li>M1038 · 执行防护</li></ul><h3>检测策略（3）</h3><ul><li>DET0018 · Behavior-chain, platform-aware detection strategy for T1129 Shared Modules</li><li>AN0053</li><li>AN0054</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

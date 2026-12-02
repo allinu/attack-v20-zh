@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利用远程服务（Exploitation of Remote Services） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">利用远程服务</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>利用远程服务</h1>
+        <p class="subtitle"><span class="badge id">T1210</span> 原名：Exploitation of Remote Services
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1210</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>横向移动</td></tr><tr><td>适用平台</td><td>ESXi、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>ExtraHop</td></tr><tr><td>版本</td><td>1.2</td></tr><tr><td>创建时间</td><td>2018年4月18日</td></tr><tr><td>最后修改时间</td><td>2026年8月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能利用远程服务，在网络内部获得对内部系统的未授权访问。软件漏洞的利用发生在攻击者利用程序、服务或操作系统软件或内核本身中的编程错误来执行受攻击者控制的代码时。攻陷后利用远程服务的一个常见目标是进行横向移动，以获得对远程系统的访问。攻击者可能需要确定远程系统是否处于易受攻击状态，这可通过网络服务发现或其他发现方法完成，寻找网络中可能部署的常见易受攻击软件、可能表明漏洞的某些补丁缺失，或可能用于检测或遏制远程利用的安全软件。服务器可能是横向移动利用的高价值目标，但如果端点系统提供优势或访问更多资源，它们也可能面临风险。SMB 和 RDP 等常见服务以及内部网络中可能使用的应用程序（如 MySQL 和 Web 服务器服务）中存在若干已知漏洞。此外，VMware vCenter 安装中曾出现许多漏洞，可能使威胁行为者从被攻陷的 vCenter 服务器横向移动到虚拟机甚至 ESXi 管理程序。根据易受攻击远程服务的权限级别，攻击者还可能因横向移动利用而实现权限提升利用。</p>
+        
+        <h3>程序示例（26）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>G0007 · APT28</li><li>S0606 · Bad Rabbit</li><li>S0608 · Conficker</li><li>G0035 · Dragonfly</li><li>G1006 · Earth Lusca</li><li>G1003 · Ember Bear</li><li>S0367 · Emotet</li><li>S0363 · Empire</li><li>G0046 · FIN7</li><li>S0143 · Flame</li><li>G0117 · Fox Kitten</li><li>S0260 · InvisiMole</li><li>S0532 · Lucifer</li><li>G0045 · menuPass</li><li>G0069 · MuddyWater</li><li>S0368 · NotPetya</li><li>S0378 · PoshC2</li><li>S0650 · QakBot</li><li>G1057 · ShinyHunters</li><li>S0603 · Stuxnet</li><li>G0027 · Threat Group-3390</li><li>G0131 · Tonto Team</li><li>S0266 · TrickBot</li><li>S0366 · WannaCry</li><li>G0102 · Wizard Spider</li></ul><h3>缓解措施（8）</h3><ul><li>M1048 · 应用程序隔离与沙箱</li><li>M1042 · 禁用或移除功能或程序</li><li>M1050 · 漏洞利用防护</li><li>M1030 · 网络分段</li><li>M1026 · 特权账户管理</li><li>M1019 · 威胁情报计划</li><li>M1051 · 更新软件</li><li>M1016 · 漏洞扫描</li></ul><h3>检测策略（4）</h3><ul><li>DET0118 · Exploitation of Remote Services – multi-platform lateral movement detection</li><li>AN0328</li><li>AN0329</li><li>AN0330</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

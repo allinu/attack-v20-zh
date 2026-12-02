@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsecured Credentials: Shell History — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Unsecured Credentials: Shell History</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Unsecured Credentials: Shell History</h1>
+        <p class="subtitle"><span class="badge id">T1552.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1552.003</td></tr><tr><td>战术</td><td>凭据访问</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Avioo360; Raja Singh (raja-singh-r3v-sh3ll)</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月4日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在被攻陷系统上搜索命令历史，以查找不安全存储的凭据。在 Linux 和 macOS 系统上，Bash 和 Zsh 等 shell 通过「history」实用程序跟踪用户在命令行上键入的命令。一旦用户注销，历史记录将被刷新到用户的历史文件中。对于每个用户，此文件位于相同位置：例如 ~/.bash_history 或 ~/.zsh_history。通常，这些文件跟踪用户最近的 1000 条命令。在 Windows 上，PowerShell 既有在会话结束后被清除的命令历史，也有包含所有会话中使用命令的持久历史。持久历史的默认位置位于 %userprofile%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt，但也可使用 Get-History 访问命令历史。Windows 上的命令提示符（CMD）没有持久历史。用户经常在命令行上键入用户名和密码作为程序参数，这些参数在注销时保存到该文件中。攻击者可通过在文件中查找潜在凭据来滥用这一点。</p>
+        
+        <h3>程序示例（5）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>G0082 · APT38</li><li>S9045 · BACKUPOSINT v9.0 APEX PREDATOR</li><li>S0599 · Kinsing</li><li>S9041 · TeamPCP Cloud Stealer</li></ul><h3>缓解措施（1）</h3><ul><li>M1028 · 操作系统配置</li></ul><h3>检测策略（2）</h3><ul><li>DET0385 · Detect Access and Parsing of .bash_history Files for Credential Harvesting</li><li>AN1086</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

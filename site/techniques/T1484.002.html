@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain or Tenant Policy Modification: Trust Modification — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Domain or Tenant Policy Modification: Trust Modification</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Domain or Tenant Policy Modification: Trust Modification</h1>
+        <p class="subtitle"><span class="badge id">T1484.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1484.002</td></tr><tr><td>适用平台</td><td>身份提供程序、Windows</td></tr><tr><td>贡献者</td><td>Blake Strom, Microsoft 365 Defender; Obsidian Security; Praetorian</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2020年12月28日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能添加新的域信任、修改现有域信任的属性，或以其他方式更改域和租户之间信任关系的配置，以规避防御和/或提升权限。信任详细信息（例如用户身份是否联合）允许身份验证和授权属性在域或租户之间应用，以访问共享资源。这些信任对象可能包括应用于服务器、令牌和域的账户、凭据及其他身份验证材料。操纵这些信任可能使攻击者能够通过修改设置以添加他们控制的对象来提升权限和/或规避防御。例如，在 Microsoft Active Directory（AD）环境中，这可用于伪造 SAML 令牌，而无需攻陷签名证书来伪造新凭据。相反，攻击者可操纵域信任以添加自己的签名证书。攻击者还可使用 Active Directory 联合服务（AD FS）将 AD 域转换为联合域，这可能实现恶意信任修改，例如更改声明颁发规则，以将任何有效凭据集作为指定用户登录。攻击者还可能向身份租户（如 Okta 或 AWS IAM Identity Center）添加新的联合身份提供者，使攻击者能够以该租户的任何用户身份进行身份验证。这可能使威胁行为者获得对利用该身份租户的各种基于云的服务的广泛访问。例如，在 AWS 环境中，为 AWS 组织创建新身份提供者的攻击者将能够联合进入该 AWS 组织的所有成员账户，而无需为每个成员账户创建身份。</p>
+        
+        <h3>程序示例（4）</h3><ul><li>S0677 · AADInternals</li><li>G1015 · Scattered Spider</li><li>C0024 · SolarWinds Compromise</li><li>G1053 · Storm-0501</li></ul><h3>缓解措施（2）</h3><ul><li>M1026 · 特权账户管理</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（2）</h3><ul><li>DET0458 · Detection of Trust Relationship Modifications in Domain or Tenant Policies</li><li>AN1260</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

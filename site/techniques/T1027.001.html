@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscated Files or Information: Binary Padding — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Obfuscated Files or Information: Binary Padding</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Obfuscated Files or Information: Binary Padding</h1>
+        <p class="subtitle"><span class="badge id">T1027.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1027.001</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Martin Jirkal, ESET</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月5日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用二进制填充添加垃圾数据并更改恶意软件在磁盘上的表示。这可以在不影响二进制文件功能或行为的情况下完成，但可以将二进制文件的大小增加到超出某些安全工具因文件大小限制而能够处理的范围。二进制填充有效地更改了文件的校验和，也可用于规避基于哈希的阻止列表和静态防病毒签名。使用的填充通常由生成垃圾数据的函数产生，然后附加到恶意软件的末尾或应用到其节区。增加文件大小可能会降低某些未设计或未配置为扫描大文件的工具和检测能力的有效性。这也可能降低被收集用于分析的可能性。公共文件扫描服务（如 VirusTotal）限制了可分析上传文件的最大大小。</p>
+        
+        <h3>程序示例（31）</h3><ul><li>G1024 · Akira</li><li>G0016 · APT29</li><li>S0268 · Bisonal</li><li>S1070 · Black Basta</li><li>G0060 · BRONZE BUTLER</li><li>S9016 · Caminho</li><li>S1149 · CHIMNEYSWEEP</li><li>S0244 · Comnie</li><li>S0614 · CostaBricks</li><li>S0082 · Emissary</li><li>S0367 · Emotet</li><li>S0477 · Goopy</li><li>S0531 · Grandoreiro</li><li>S0632 · GrimAgent</li><li>S9018 · HeartCrypt</li><li>G0126 · Higaisa</li><li>S0528 · Javali</li><li>G0094 · Kimsuky</li><li>S0236 · Kwampirs</li><li>S1160 · Latrodectus</li><li>G0065 · Leviathan</li><li>S1185 · LightSpy</li><li>G0002 · Moafee</li><li>G0040 · Patchwork</li><li>S0013 · PlugX</li><li>S0650 · QakBot</li><li>S0433 · Rifdoor</li><li>S1086 · Snip3</li><li>S0586 · TAINTEDSCRIBE</li><li>S1239 · TONESHELL</li><li>S9050 · Vidar</li></ul><h3>检测策略（3）</h3><ul><li>DET0553 · Detection Strategy for Obfuscated Files or Information: Binary Padding</li><li>AN1529</li><li>AN1530</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

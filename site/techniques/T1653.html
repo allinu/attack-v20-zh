@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电源设置（Power Settings） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">电源设置</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>电源设置</h1>
+        <p class="subtitle"><span class="badge id">T1653</span> 原名：Power Settings
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1653</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>持久化</td></tr><tr><td>适用平台</td><td>Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Juan Tapiador; Menachem Goldstein</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2023年6月5日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能削弱系统休眠、重启或关机的能力，以延长对受感染机器的访问。当计算机进入休眠状态时，部分或全部软件和硬件可能停止运行，从而中断恶意活动。攻击者可能滥用系统实用程序和配置设置，通过阻止机器进入可能终止恶意活动的状态（例如待机）来维持访问。例如，powercfg 控制 Windows 系统上所有可配置的电源系统设置，可被滥用于防止受感染主机锁定或关机。攻击者还可能延长系统锁屏超时设置。其他相关设置（例如磁盘和休眠超时）也可能被类似滥用，使受感染机器即使在无用户活动时也保持运行。由于意识到某些恶意软件无法在系统重启后存活，攻击者可能彻底删除用于调用系统关机或重启的文件。</p>
+        
+        <h3>程序示例（3）</h3><ul><li>C0046 · ArcaneDoor</li><li>S1186 · Line Dancer</li><li>S1188 · Line Runner</li></ul><h3>缓解措施（1）</h3><ul><li>M1047 · 审计</li></ul><h3>检测策略（3）</h3><ul><li>DET0417 · Detection Strategy for Power Settings Abuse</li><li>AN1175</li><li>AN1176</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

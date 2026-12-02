@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create or Modify System Process: Windows Service — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Create or Modify System Process: Windows Service</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Create or Modify System Process: Windows Service</h1>
+        <p class="subtitle"><span class="badge id">T1543.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1543.003</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Akshat Pradhan, Qualys; Matthew Demaske, Adaptforward; Mayuresh Dani, Qualys; Pedro Harrison; Wietze Beukema @Wietze; Wirapong Petshagun</td></tr><tr><td>版本</td><td>1.6</td></tr><tr><td>创建时间</td><td>2020年1月17日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能创建或修改 Windows 服务，作为持久化的一部分重复执行恶意载荷。当 Windows 启动时，它会启动称为服务的程序或应用程序，以执行后台系统功能。Windows 服务配置信息（包括服务可执行文件或恢复程序/命令的文件路径）存储在 Windows 注册表中。攻击者可安装新服务或修改现有服务，使其在启动时执行，以在系统上持久化。服务配置可使用系统实用程序（例如 sc.exe）、直接修改注册表或直接与 Windows API 交互来设置或修改。攻击者还可能使用服务安装和执行恶意驱动程序。例如，在将驱动程序文件（例如 .sys）投放到磁盘后，可通过 CreateServiceW() 等原生 API 函数（或手动通过 ZwLoadDriver() 和 ZwSetValueKey() 等函数）加载和注册载荷，通过创建所需的服务注册表值（即修改注册表），或使用 PnPUtil.exe 等命令行实用程序。攻击者可利用这些驱动程序作为 Rootkit，以隐藏系统上恶意活动的存在。攻击者还可能将已签名但存在漏洞的驱动程序加载到被攻陷机器上（称为「自带易受攻击驱动程序」（BYOVD）），作为权限提升利用的一部分。服务可使用管理员权限创建，但以 SYSTEM 权限执行，因此攻击者也可使用服务提升权限。攻击者还可能通过服务执行直接启动服务。为使检测分析更具挑战性，恶意服务还可结合伪装任务或服务（例如使用与合法操作系统或良性软件组件相关的服务和/或载荷名称）。攻击者还可能创建「隐藏」服务（即隐藏痕迹），例如使用 sc sdset 命令通过服务描述符定义语言（SDDL）设置服务权限。这可使 Windows 服务对 Get-Service、sc query 和 services.exe 等标准服务枚举方法不可见。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0025 · 2016 Ukraine Electric Power Attack</li><li>G1030 · Agrius</li><li>S0504 · Anchor</li><li>S0584 · AppleJeus</li><li>G0073 · APT19</li><li>G0022 · APT3</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>G0096 · APT41</li><li>C0040 · APT41 DUST</li><li>G0143 · Aquatic Panda</li><li>S0438 · Attor</li><li>S0347 · AuditCred</li><li>S0239 · Bankshot</li><li>S0127 · BBSRAT</li><li>S0268 · Bisonal</li><li>S0570 · BitPaymer</li><li>S1070 · Black Basta</li><li>G1043 · BlackByte</li><li>S0089 · BlackEnergy</li><li>G0108 · Blue Mockingbird</li><li>S1226 · BOOKWORM</li><li>S0204 · Briba</li><li>G0008 · Carbanak</li><li>S0335 · Carbon</li><li>S0261 · Catchamas</li><li>G1021 · Cinnamon Tempest</li><li>S0660 · Clambling</li><li>G0080 · Cobalt Group</li><li>S0154 · Cobalt Strike</li><li>S0608 · Conficker</li><li>S1235 · CorKLOG</li><li>S0050 · CosmicDuke</li><li>S0046 · CozyCar</li><li>S0625 · Cuba</li><li>G0105 · DarkVishnya</li><li>S1033 · DCSrv</li><li>S0567 · Dtrack</li><li>S0038 · Duqu</li><li>S1158 · DUSTPAN</li></ul><h3>缓解措施（5）</h3><ul><li>M1047 · 审计</li><li>M1040 · 端点行为防护</li><li>M1045 · 代码签名</li><li>M1028 · 操作系统配置</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0552 · Detection of Windows Service Creation or Modification</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

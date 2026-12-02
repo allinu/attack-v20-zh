@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据销毁（Data Destruction） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">数据销毁</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>数据销毁</h1>
+        <p class="subtitle"><span class="badge id">T1485</span> 原名：Data Destruction
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1485</td></tr><tr><td>子技术</td><td>T1485.001</td></tr><tr><td>战术</td><td>影响</td></tr><tr><td>适用平台</td><td>容器、ESXi、IaaS、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Brent Murphy, Elastic; David French, Elastic; Joey Lei; Prasad Somasamudram, McAfee; Sekhar Sarukkai, McAfee; Syed Ummar Farooqh, McAfee; Varonis Threat Labs</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2019年3月14日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能破坏特定系统上的数据和文件，或在网络上大量破坏数据和文件，以中断对系统、服务和网络资源的可用性。数据破坏很可能通过覆盖本地和远程驱动器上的文件或数据，使存储的数据无法通过取证技术恢复。常见的操作系统文件删除命令（如 del 和 rm）通常只移除文件指针，而不擦除文件内容本身，使文件可通过适当的取证方法恢复。此行为不同于磁盘内容擦除和磁盘结构擦除，因为破坏的是单个文件，而非存储磁盘的某个部分或磁盘的逻辑结构。攻击者可能尝试用随机生成的数据覆盖文件和目录，使其不可恢复。在某些情况下，政治导向的图像文件已被用于覆盖数据。为了在以网络范围可用性中断为目标的行动中最大化对目标组织的影响，专为破坏数据设计的恶意软件可能具有类蠕虫特性，通过利用有效账户、操作系统凭据转储和 SMB/Windows 管理共享等其他技术通过网络传播。在云环境中，攻击者可能利用访问权限删除云存储对象、机器镜像、数据库实例和其他对运营至关重要的基础设施，以损害组织或其客户。类似地，他们可能从本地虚拟化环境中删除虚拟机。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0034 · 2022 Ukraine Electric Power Attack</li><li>C0063 · 2025 Poland Wiper Attacks</li><li>S1167 · AcidPour</li><li>S1125 · AcidRain</li><li>S1133 · Apostle</li><li>G0082 · APT38</li><li>S0089 · BlackEnergy</li><li>S0693 · CaddyWiper</li><li>S9042 · CanisterWorm</li><li>S1134 · DEADWOOD</li><li>S0659 · Diavol</li><li>S9038 · DynoWiper</li><li>S0697 · HermeticWiper</li><li>S0604 · Industroyer</li><li>S0265 · Kazuar</li><li>S0607 · KillDisk</li><li>G1004 · LAPSUS$</li><li>G0032 · Lazarus Group</li><li>S9039 · LazyWiper</li><li>S0688 · Meteor</li><li>S9043 · Mini Shai-Hulud</li><li>S1135 · MultiLayer Wiper</li><li>S0365 · Olympic Destroyer</li><li>S0139 · PowerDuke</li><li>S0238 · Proxysvc</li><li>S0364 · RawDisk</li><li>S0496 · REvil</li><li>S9030 · SameCoin</li><li>G0034 · Sandworm Team</li><li>S0195 · SDelete</li><li>S9008 · Shai-Hulud</li><li>S0140 · Shamoon</li><li>G1057 · ShinyHunters</li><li>S1178 · ShrinkLocker</li><li>S0380 · StoneDrill</li><li>G1053 · Storm-0501</li><li>G1056 · TeamPCP</li><li>G1055 · VOID MANTICORE</li><li>S0689 · WhisperGate</li><li>S0341 · Xbash</li></ul><h3>缓解措施（3）</h3><ul><li>M1053 · 数据备份</li><li>M1032 · 多因素认证（MFA）</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（6）</h3><ul><li>DET0146 · Detection of Data Destruction Across Platforms via Mass Overwrite and Deletion Patterns</li><li>AN0412</li><li>AN0413</li><li>AN0414</li><li>AN0415</li><li>AN0416</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

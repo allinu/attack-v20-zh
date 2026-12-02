@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing: Spearphishing Attachment — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Phishing: Spearphishing Attachment</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Phishing: Spearphishing Attachment</h1>
+        <p class="subtitle"><span class="badge id">T1566.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1566.001</td></tr><tr><td>战术</td><td>初始访问</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Philip Winther</td></tr><tr><td>版本</td><td>2.2</td></tr><tr><td>创建时间</td><td>2020年3月2日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可发送带有恶意附件的鱼叉式钓鱼电子邮件，试图获得对受害者系统的访问。鱼叉式钓鱼附件是鱼叉式钓鱼的一种特定变体。鱼叉式钓鱼附件与其他形式的鱼叉式钓鱼不同，因为它使用附加到电子邮件的恶意软件。所有形式的鱼叉式钓鱼都是针对特定个人、公司或行业的电子传递社会工程。在此场景中，攻击者将文件附加到鱼叉式钓鱼电子邮件，通常依赖用户执行来获得执行。鱼叉式钓鱼还可能涉及社会工程技术，例如冒充受信任来源。附件有多种选择，例如 Microsoft Office 文档、可执行文件、PDF 或压缩文件。打开附件（并可能点击越过防护）后，攻击者的载荷利用漏洞或直接在用户系统上执行。鱼叉式钓鱼电子邮件的正文通常试图给出应打开文件的合理理由，并可能说明如何绕过系统保护才能这样做。电子邮件还可能包含有关如何解密附件的说明，例如 zip 文件密码，以规避电子邮件边界防御。攻击者经常操纵文件扩展名和图标，使附加的可执行文件看起来像文档文件，或使利用某个应用程序的文件看起来像另一个应用程序的文件。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0028 · 2015 Ukraine Electric Power Attack</li><li>G0018 · admin@338</li><li>S0331 · Agent Tesla</li><li>G0130 · Ajax Security Team</li><li>G0138 · Andariel</li><li>S0622 · AppleSeed</li><li>G0099 · APT-C-36</li><li>G0006 · APT1</li><li>G0005 · APT12</li><li>G0073 · APT19</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>G0013 · APT30</li><li>G0050 · APT32</li><li>G0064 · APT33</li><li>G0067 · APT37</li><li>G0082 · APT38</li><li>G0087 · APT39</li><li>G0096 · APT41</li><li>S0373 · Astaroth</li><li>S1087 · AsyncRAT</li><li>S0642 · BADFLICK</li><li>S0234 · Bandook</li><li>S0268 · Bisonal</li><li>G1002 · BITTER</li><li>G0098 · BlackTech</li><li>S0520 · BLINDINGCAN</li><li>G0060 · BRONZE BUTLER</li><li>S1039 · Bumblebee</li><li>C0011 · C0011</li><li>C0015 · C0015</li><li>S0631 · Chaes</li><li>S0660 · Clambling</li><li>G0080 · Cobalt Group</li><li>G0142 · Confucius</li><li>G1012 · CURIUM</li><li>S1014 · DanBot</li><li>S1111 · DarkGate</li><li>G0012 · Darkhotel</li><li>G0079 · DarkHydrus</li></ul><h3>缓解措施（7）</h3><ul><li>M1049 · 防病毒/反恶意软件</li><li>M1047 · 审计</li><li>M1031 · 网络入侵防护</li><li>M1021 · 限制基于 Web 的内容</li><li>M1054 · 软件配置</li><li>M1018 · 用户账户管理</li><li>M1017 · 用户培训</li></ul><h3>检测策略（3）</h3><ul><li>DET0236 · Detection Strategy for Spearphishing Attachment across OS Platforms</li><li>AN0656</li><li>AN0657</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

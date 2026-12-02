@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscated Files or Information: Invisible Unicode — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Obfuscated Files or Information: Invisible Unicode</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Obfuscated Files or Information: Invisible Unicode</h1>
+        <p class="subtitle"><span class="badge id">T1027.018</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1027.018</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Menachem Goldstein; Rich Rafferty (NR Labs)</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2026年4月22日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用不可见或非打印的 Unicode 字符，在文件、脚本或文本中隐藏恶意内容。通过插入不可见渲染的字符，攻击者可以隐藏数据、更改内容的解释方式，或使恶意代码看起来像良性文本或空白。攻击者可能使用二进制、Base64 或自定义方案对这些恶意有效载荷进行编码，以通过 JavaScript Proxy 陷阱、eval() 或其他动态执行方法等脚本功能在运行时重建。这种技术使攻击者能够通过将恶意编码内容隐藏在无害文本中来规避目视检查和基本静态分析。Unicode 是一种标准化字符编码模型，为跨书写系统的每个字符分配唯一的数值（称为码位），从而实现跨平台、应用程序和语言的一致文本表示。码位表示为 U+ 后跟十六进制值，可以使用 UTF-8 或 UTF-16 等格式编码。攻击者可能滥用 Unicode 中不可见渲染但仍占用字节的有效码位，例如零宽空格、变体选择符或双向格式控制符，来隐藏恶意有效载荷。攻击者还可能利用私人使用区（PUA）字符，这是保留用于自定义分配的一系列码位。未被字体或应用程序定义的 PUA 字符通常呈现为空白。Unicode 字符还可用于支持其他技术，例如网络钓鱼、从右到左覆盖或用户执行。例如，某些攻击者可能在电子邮件或文档中嵌入使用不可见 Unicode 字符的人工智能（AI）提示注入，使其在由 AI 系统处理时看起来是良性的。</p>
+        
+        <h3>程序示例（1）</h3><ul><li>S9010 · GlassWorm</li></ul><h3>检测策略（3）</h3><ul><li>DET0920 · Detection Strategy for Invisible Unicode</li><li>AN2064</li><li>AN2065</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

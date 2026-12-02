@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络嗅探（Network Sniffing） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">网络嗅探</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>网络嗅探</h1>
+        <p class="subtitle"><span class="badge id">T1040</span> 原名：Network Sniffing
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1040</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>适用平台</td><td>IaaS、Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Austin Clark, @c2defense; Eliraz Levi, Hunters; Itamar Mizrahi, Cymptom; Oleg Kolesnikov, Securonix; Tiago Faria, 3CORESec</td></tr><tr><td>版本</td><td>1.7</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能被动嗅探网络流量，以捕获有关环境的信息，包括通过网络传递的认证材料。网络嗅探是指使用系统上的网络接口监控或捕获通过有线或无线连接发送的信息。攻击者可能将网络接口置于混杂模式，以被动访问网络上传输中的数据，或使用 span 端口捕获更大量的数据。通过这种技术捕获的数据可能包括用户凭据，特别是那些通过不安全、未加密协议发送的凭据。名称服务解析投毒技术，例如名称解析投毒和 SMB 中继，也可用于通过将流量重定向到攻击者来捕获网站、代理和内部系统的凭据。网络嗅探可能揭示配置细节，例如运行服务、版本号和后续横向移动和/或隐蔽活动所需的其他网络特征（例如 IP 地址、主机名、VLAN ID）。攻击者很可能还会在攻击者中间人（AiTM）期间利用网络嗅探来被动获取更多关于环境的知识。在基于云的环境中，攻击者可能仍能够使用流量镜像服务从虚拟机嗅探网络流量。例如，AWS 流量镜像、GCP 数据包镜像和 Azure vTap 允许用户定义要从中收集流量的指定实例以及要将收集的流量发送到的指定目标。通常，这些流量中的大部分将是明文，因为在负载均衡器级别使用 TLS 终止以减少加密和解密流量的压力。然后攻击者可以使用数据外传技术（例如将数据传输到云账户）来访问嗅探到的流量。在网络设备上，攻击者可能使用 monitor capture 等网络设备命令行界面命令执行网络捕获。</p>
+        
+        <h3>程序示例（28）</h3><ul><li>C0028 · 2015 Ukraine Electric Power Attack</li><li>G0007 · APT28</li><li>G0064 · APT33</li><li>C0046 · ArcaneDoor</li><li>S1224 · CASTLETAP</li><li>S1204 · cd00r</li><li>G0105 · DarkVishnya</li><li>S0367 · Emotet</li><li>S0363 · Empire</li><li>S0661 · FoggyWeb</li><li>S0357 · Impacket</li><li>S1203 · J-magic</li><li>S1206 · JumbledPath</li><li>G0094 · Kimsuky</li><li>S1186 · Line Dancer</li><li>S0443 · MESSAGETAP</li><li>S0590 · NBTscan</li><li>S0587 · Penquin</li><li>S0378 · PoshC2</li><li>C0056 · RedPenguin</li><li>S0019 · Regin</li><li>S0174 · Responder</li><li>G1045 · Salt Typhoon</li><li>G0034 · Sandworm Team</li><li>S9024 · SPAWNCHIMERA</li><li>G1048 · UNC3886</li><li>G1047 · Velvet Ant</li><li>S1154 · VersaMem</li></ul><h3>缓解措施（4）</h3><ul><li>M1041 · 加密敏感信息</li><li>M1032 · 多因素认证（MFA）</li><li>M1030 · 网络分段</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（5）</h3><ul><li>DET0314 · Detection Strategy for Network Sniffing Across Platforms</li><li>AN0876</li><li>AN0877</li><li>AN0878</li><li>AN0879</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Token Manipulation: Token Impersonation/Theft — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Access Token Manipulation: Token Impersonation/Theft</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Access Token Manipulation: Token Impersonation/Theft</h1>
+        <p class="subtitle"><span class="badge id">T1134.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1134.001</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Jonny Johnson</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月18日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能复制并模拟另一个用户的现有令牌以提升权限并绕过访问控制。例如，攻击者可使用 DuplicateToken 或 DuplicateTokenEx 复制现有令牌。随后，该令牌可与 ImpersonateLoggedOnUser 一起使用，使调用线程模拟已登录用户的安全上下文；或与 SetThreadToken 一起使用，将模拟令牌分配给某个线程。当攻击者有特定的现有进程需要分配复制的令牌时，可执行令牌模拟/窃取。例如，当目标用户在系统上具有非网络登录会话时，这可能很有用。当攻击者希望使用复制的令牌创建新进程而非附加到现有进程时，他们可另外使用 CreateProcessWithTokenW 或 CreateProcessAsUserW 来使用令牌创建进程。令牌模拟/窃取也不同于创建并模拟令牌，因为前者指复制现有令牌，而非创建新令牌。</p>
+        
+        <h3>程序示例（21）</h3><ul><li>G0007 · APT28</li><li>S0456 · Aria-body</li><li>S1081 · BADHATCH</li><li>S0570 · BitPaymer</li><li>S0154 · Cobalt Strike</li><li>S9057 · CRASHPAD</li><li>S0367 · Emotet</li><li>G0061 · FIN8</li><li>S0182 · FinFisher</li><li>S9033 · Fooder</li><li>S1229 · Havoc</li><li>C0038 · HomeLand Justice</li><li>S9036 · LP-Notes</li><li>S0439 · Okrum</li><li>S0192 · Pupy</li><li>S0496 · REvil</li><li>S0140 · Shamoon</li><li>S0692 · SILENTTRINITY</li><li>S0623 · Siloscape</li><li>S0603 · Stuxnet</li><li>S1011 · Tarrask</li></ul><h3>缓解措施（2）</h3><ul><li>M1026 · 特权账户管理</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0482</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

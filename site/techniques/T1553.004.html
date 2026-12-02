@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subvert Trust Controls: Install Root Certificate — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Subvert Trust Controls: Install Root Certificate</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Subvert Trust Controls: Install Root Certificate</h1>
+        <p class="subtitle"><span class="badge id">T1553.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1553.004</td></tr><tr><td>战术</td><td>防御损害</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Itzik Kotler, SafeBreach; Matt Graeber, @mattifestation, SpecterOps; Red Canary; Travis Smith, Tripwire</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月21日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在被攻陷系统上安装根证书，以避免在连接到受攻击者控制的 Web 服务器时出现警告。根证书在公钥密码学中用于标识根证书颁发机构（CA）。安装根证书后，系统或应用程序将信任根证书信任链中由该根证书签名的证书。证书通常用于在 Web 浏览器内建立安全的 TLS/SSL 通信。当用户尝试浏览呈现不受信任证书的网站时，将显示错误消息以警告用户安全风险。根据安全设置，浏览器可能不允许用户与该网站建立连接。在被攻陷系统上安装根证书将为攻击者提供一种降低该系统安全性的方法。攻击者已使用此技术，在被攻陷系统通过 HTTPS 连接到受攻击者控制、伪装合法网站以收集登录凭据的 Web 服务器时，避免向用户弹出的安全警告。非典型的根证书也曾由制造商或在软件供应链中预装到系统上，并与恶意软件/广告软件结合使用，提供中间人能力以拦截通过安全 TLS/SSL 通信传输的信息。根证书（及其关联的链）也可被克隆并重新安装。克隆的证书链将携带来源的许多相同元数据特征，可用于签署恶意代码，随后可能绕过用于阻止执行和/或发现持久化痕迹的签名验证工具（例如 Sysinternals、防病毒软件等）。在 macOS 上，Ay MaMi 恶意软件使用 /usr/bin/security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain /path/to/malicious/cert 将恶意证书作为受信任根证书安装到系统钥匙串中。</p>
+        
+        <h3>程序示例（5）</h3><ul><li>S0160 · certutil</li><li>S0281 · Dok</li><li>S9003 · evilginx2</li><li>S0009 · Hikit</li><li>S0148 · RTM</li></ul><h3>缓解措施（2）</h3><ul><li>M1028 · 操作系统配置</li><li>M1054 · 软件配置</li></ul><h3>检测策略（3）</h3><ul><li>DET0056 · Detection Strategy for Subvert Trust Controls via Install Root Certificate.</li><li>AN0154</li><li>AN0155</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

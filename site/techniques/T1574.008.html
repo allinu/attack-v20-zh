@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijack Execution Flow: Path Interception by Search Order Hijacking — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Hijack Execution Flow: Path Interception by Search Order Hijacking</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Hijack Execution Flow: Path Interception by Search Order Hijacking</h1>
+        <p class="subtitle"><span class="badge id">T1574.008</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1574.008</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Stefan Kanthak</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年3月13日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可通过劫持用于加载其他程序的搜索顺序来执行自己的恶意载荷。由于某些程序不使用完整路径调用其他程序，攻击者可将自己的文件放在调用程序所在的目录中，导致操作系统应调用程序的要求启动其恶意软件。当攻击者滥用 Windows 搜索未提供路径的程序时，就会发生搜索顺序劫持。与 DLL 搜索顺序劫持不同，搜索顺序因用于执行程序的方法而异。但是，Windows 通常在搜索 Windows 系统目录之前先搜索启动程序所在的目录。发现易受搜索顺序劫持的程序（即未指定可执行文件 path 的程序）的攻击者可利用此漏洞，创建一个以未正确指定的程序命名的程序，并将其放在启动程序的目录中。例如，「example.exe」使用命令行参数 net user 运行「cmd.exe」。攻击者可在 example.exe 同一目录中放置名为「net.exe」的程序，将运行「net.exe」而非 Windows 系统实用程序 net。此外，如果攻击者在与「net.exe」相同的目录中放置名为「net.com」的程序，则 cmd.exe /C net user 将执行「net.com」而非「net.exe」，原因是 PATHEXT 下定义的扩展名执行顺序。搜索顺序劫持也是劫持 DLL 加载的常见做法，并在 DLL 中介绍。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>S0363 · Empire</li><li>S0194 · PowerSploit</li></ul><h3>缓解措施（3）</h3><ul><li>M1047 · 审计</li><li>M1038 · 执行防护</li><li>M1022 · 限制文件和目录权限</li></ul><h3>检测策略（1）</h3><ul><li>DET0564</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

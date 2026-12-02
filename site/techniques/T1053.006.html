@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduled Task/Job: Systemd Timers — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Scheduled Task/Job: Systemd Timers</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Scheduled Task/Job: Systemd Timers</h1>
+        <p class="subtitle"><span class="badge id">T1053.006</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1053.006</td></tr><tr><td>适用平台</td><td>Linux</td></tr><tr><td>贡献者</td><td>SarathKumar Rajendran, Trimble Inc</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2020年10月12日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用 systemd 计时器执行任务调度，以实现恶意代码的初始或周期性执行。Systemd 计时器是文件扩展名为 .timer 的单元文件，用于控制服务。计时器可以设置为在日历事件时运行，或在相对于起点的时间段后运行。它们可用作 Linux 环境中 Cron 的替代方案。Systemd 计时器可以通过 systemctl 命令行实用工具远程激活，该工具通过 SSH 运行。每个 .timer 文件必须有一个同名的对应 .service 文件，例如 example.timer 和 example.service。.service 文件是由 systemd 系统和服务管理器管理的 Systemd 服务单元文件。特权计时器写入 /etc/systemd/system/ 和 /usr/lib/systemd/system，而用户级计时器写入 ~/.config/systemd/user/。攻击者可能使用 systemd 计时器在系统启动时或按计划执行恶意代码以实现持久化。使用特权路径安装的计时器可用于维持 root 级持久化。攻击者还可能安装用户级计时器以实现用户级持久化。</p>
+        
+        <h3>程序示例（3）</h3><ul><li>G0082 · APT38</li><li>S9042 · CanisterWorm</li><li>S9043 · Mini Shai-Hulud</li></ul><h3>缓解措施（3）</h3><ul><li>M1026 · 特权账户管理</li><li>M1022 · 限制文件和目录权限</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0231 · Behavioral Detection of Systemd Timer Abuse for Scheduled Execution</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

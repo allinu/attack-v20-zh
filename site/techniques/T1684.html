@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社会工程（Social Engineering） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">社会工程</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>社会工程</h1>
+        <p class="subtitle"><span class="badge id">T1684</span> 原名：Social Engineering
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1684</td></tr><tr><td>子技术</td><td>T1684.001 , T1684.002</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、办公套件、SaaS、Windows、macOS</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2026年4月14日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用社会工程技术影响用户采取行动，这些行动会导致未经授权的访问、变更批准、敏感信息泄露，或执行攻击者提供的指令（即引入恶意有效载荷或软件），同时尽量减少技术痕迹。攻击者可能跨多个渠道利用建立信任的方法（例如高管、供应商或帮助台场景，包括 AI 支持的语音交互），促使用户授权执行密码重置、MFA 变更、财务审批或敏感信息泄露等操作。攻击者还可能利用常见的业务通信和工作流程，例如电子邮件、协作平台、语音通信、招聘流程、帮助台交互和 SaaS 同意机制，使恶意请求看起来例行且合法。此外，攻击者曾通过提及当前事件说服受害者采取行动，利用与工作角色或组织使命相关的主题。例如，攻击者可能使用恐吓手段（即威胁不配合将产生后果）或以其他方式激起受害者的情绪，从而制造采取行动的紧迫感。该技术可能包括钓鱼和鱼叉式钓鱼语音等常见社会工程模式，这些模式通常辅以令人信服且有针对性的叙事。</p>
+        
+        <h3>程序示例（1）</h3><ul><li>G1057 · ShinyHunters</li></ul><h3>缓解措施（3）</h3><ul><li>M1036 · 账户使用策略</li><li>M1047 · 审计</li><li>M1017 · 用户培训</li></ul><h3>检测策略（5）</h3><ul><li>DET0899 · Detect Social Engineering</li><li>AN2035</li><li>AN2034</li><li>AN2033</li><li>AN2036</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

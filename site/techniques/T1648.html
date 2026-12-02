@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无服务器执行（Serverless Execution） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">无服务器执行</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>无服务器执行</h1>
+        <p class="subtitle"><span class="badge id">T1648</span> 原名：Serverless Execution
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1648</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>执行</td></tr><tr><td>适用平台</td><td>IaaS、办公套件、SaaS</td></tr><tr><td>贡献者</td><td>Alex Soler, AttackIQ; Cisco; OWN; Oleg Kolesnikov, Securonix; Praetorian; Shailesh Tiwary (Indian Army); Varonis Threat Labs; Vectra AI</td></tr><tr><td>版本</td><td>1.2</td></tr><tr><td>创建时间</td><td>2022年5月27日</td></tr><tr><td>最后修改时间</td><td>2025年4月15日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用无服务器计算、集成和自动化服务，在云环境中执行任意代码。许多云提供商提供多种无服务器资源，包括计算引擎、应用集成服务和 Web 服务器。攻击者可以以多种方式滥用这些资源，作为执行任意命令的手段。例如，攻击者可以使用无服务器函数执行恶意代码，例如加密货币挖矿恶意软件（资源劫持）。攻击者还可能创建能够进一步攻陷云环境的函数。例如，攻击者可以使用 AWS 中的 IAM:PassRole 权限或 Google Cloud 中的 iam.serviceAccounts.actAs 权限，为无服务器云函数添加附加云角色，随后该函数可能能够执行原始用户无法执行的操作。无服务器函数还可以响应云事件而被调用（事件触发执行），从而可能随时间实现持续执行。例如，在 AWS 环境中，攻击者可以创建一个 Lambda 函数，自动向用户添加附加云凭据，并创建相应的 CloudWatch 事件规则，以便在新用户创建时调用该函数。这在许多基于云的办公应用套件中同样可能。例如，在 Microsoft 365 环境中，攻击者可以创建 Power Automate 工作流，转发用户收到的所有电子邮件，或在用户被授予访问 SharePoint 文档的权限时创建匿名共享链接。在 Google Workspace 环境中，他们可能改为创建 Apps Script，在用户打开文件时外传用户数据。</p>
+        
+        <h3>程序示例（1）</h3><ul><li>S1091 · Pacu</li></ul><h3>缓解措施（2）</h3><ul><li>M1036 · 账户使用策略</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（3）</h3><ul><li>DET0374 · Detection Strategy for Serverless Execution (T1648)</li><li>AN1054</li><li>AN1055</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Alternate Authentication Material: Pass the Hash — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Use Alternate Authentication Material: Pass the Hash</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Use Alternate Authentication Material: Pass the Hash</h1>
+        <p class="subtitle"><span class="badge id">T1550.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1550.002</td></tr><tr><td>战术</td><td>横向移动</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Blake Strom, Microsoft 365 Defender; Travis Smith, Tripwire</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年1月30日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可使用「哈希传递」（pass the hash） technique，利用窃取的密码哈希在环境中横向移动，绕过正常的系统访问控制。哈希传递（PtH）是一种在无需访问用户明文密码的情况下以用户身份进行身份验证的方法。此方法绕过了需要明文密码的标准身份验证步骤，直接进入身份验证中使用密码哈希的部分。执行 PtH 时，使用凭据访问技术捕获所用账户的有效密码哈希。捕获的哈希与 PtH 一起使用，以该用户身份进行身份验证。一旦通过身份验证，PtH 可用于在本地或远程系统上执行操作。攻击者还可能使用窃取的密码哈希进行「越哈希传递」（overpass the hash）。与 PtH 类似，这涉及使用密码哈希以用户身份进行身份验证，但还使用该密码哈希创建有效的 Kerberos 票据。随后，该票据可用于执行票据传递攻击。</p>
+        
+        <h3>程序示例（22）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>G0006 · APT1</li><li>G0007 · APT28</li><li>G0050 · APT32</li><li>G0096 · APT41</li><li>G0143 · Aquatic Panda</li><li>S1081 · BADHATCH</li><li>G0114 · Chimera</li><li>S0154 · Cobalt Strike</li><li>S0488 · CrackMapExec</li><li>G1003 · Ember Bear</li><li>S0363 · Empire</li><li>G1016 · FIN13</li><li>G0093 · GALLIUM</li><li>S0376 · HOPLIGHT</li><li>G0094 · Kimsuky</li><li>S0002 · Mimikatz</li><li>C0002 · Night Dragon</li><li>C0061 · Operation Digital Eye</li><li>S0122 · Pass-The-Hash Toolkit</li><li>S0378 · PoshC2</li><li>G0102 · Wizard Spider</li></ul><h3>缓解措施（4）</h3><ul><li>M1026 · 特权账户管理</li><li>M1051 · 更新软件</li><li>M1052 · 用户账户控制（UAC）</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（1）</h3><ul><li>DET0409 · Detection Strategy for T1550.002 - Pass the Hash (Windows)</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

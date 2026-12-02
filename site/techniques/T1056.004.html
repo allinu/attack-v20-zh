@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input Capture: Credential API Hooking — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Input Capture: Credential API Hooking</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Input Capture: Credential API Hooking</h1>
+        <p class="subtitle"><span class="badge id">T1056.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1056.004</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>版本</td><td>1.2</td></tr><tr><td>创建时间</td><td>2020年2月11日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能钩取 Windows 应用程序编程接口（API）函数和 Linux 系统函数以收集用户凭据。恶意钩取机制可能捕获包含揭示用户认证凭据参数的 API 或函数调用。与键盘记录不同，此技术专门关注包含揭示用户凭据参数的 API 函数。在 Windows 中，钩取涉及重定向对这些函数的调用，可以通过以下方式实现：在 Linux 和 macOS 中，攻击者可能通过 LD_PRELOAD（Linux）或 DYLD_INSERT_LIBRARIES（macOS）环境变量钩取系统函数，这使共享库能够加载到程序的地址空间。例如，攻击者可能通过钩取 SSH 或 SCP 利用的 libc read 函数来捕获凭据。</p>
+        
+        <h3>程序示例（12）</h3><ul><li>S0484 · Carberp</li><li>S0363 · Empire</li><li>S0182 · FinFisher</li><li>S0353 · NOKKI</li><li>G0068 · PLATINUM</li><li>S0416 · RDFSNIFFER</li><li>S0266 · TrickBot</li><li>S0386 · Ursnif</li><li>S1154 · VersaMem</li><li>S0251 · Zebrocy</li><li>S0330 · Zeus Panda</li><li>S0412 · ZxShell</li></ul><h3>检测策略（3）</h3><ul><li>DET0139 · Detection of Credential Harvesting via API Hooking</li><li>AN0390</li><li>AN0391</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统所有者/用户发现（System Owner/User Discovery） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">系统所有者/用户发现</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>系统所有者/用户发现</h1>
+        <p class="subtitle"><span class="badge id">T1033</span> 原名：System Owner/User Discovery
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1033</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Austin Clark, @c2defense</td></tr><tr><td>版本</td><td>1.6</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能试图识别主要用户、当前登录用户、通常使用某系统的用户群，或用户是否正在主动使用该系统。例如，他们可能通过检索账户用户名或使用操作系统凭据转储来做到这一点。这些信息可以使用其他发现技术以多种不同方式收集，因为用户和用户名详细信息遍布整个系统，包括运行进程的所有权、文件/目录所有权、会话信息和系统日志。攻击者可能在自动发现期间使用来自系统所有者/用户发现的信息来调整后续行为，包括攻击者是否完全感染目标和/或尝试特定操作。各种实用工具和命令都可获取此信息，包括 whoami。在 macOS 和 Linux 中，当前登录用户可通过 w 和 who 识别。在 macOS 上，dscl . list /Users 与 grep -v &#x27;_&#x27; 命令也可用于枚举用户账户。环境变量（例如 %USERNAME% 和 $USER）也可用于访问此信息。在网络设备上，show users 和 show ssh 等网络设备命令行界面命令可用于显示当前登录设备的用户。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S1028 · Action RAT</li><li>S0331 · Agent Tesla</li><li>S0092 · Agent.btz</li><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>S1025 · Amadey</li><li>G0073 · APT19</li><li>G0022 · APT3</li><li>G0050 · APT32</li><li>G0067 · APT37</li><li>G0082 · APT38</li><li>G0087 · APT39</li><li>G0096 · APT41</li><li>G0143 · Aquatic Panda</li><li>S0456 · Aria-body</li><li>S1087 · AsyncRAT</li><li>S1029 · AuTo Stealer</li><li>S0344 · Azorult</li><li>S0414 · BabyShark</li><li>S0093 · Backdoor.Oldrea</li><li>S1081 · BADHATCH</li><li>S0534 · Bazar</li><li>S0017 · BISCUIT</li><li>S1068 · BlackCat</li><li>S0521 · BloodHound</li><li>S0657 · BLUELIGHT</li><li>S0486 · Bonadan</li><li>S1226 · BOOKWORM</li><li>S0635 · BoomBox</li><li>S1039 · Bumblebee</li><li>C0017 · C0017</li><li>C0018 · C0018</li><li>S9042 · CanisterWorm</li><li>S0351 · Cannon</li><li>S0348 · Cardinal RAT</li><li>S0572 · Caterpillar WebShell</li><li>S0631 · Chaes</li><li>G0114 · Chimera</li><li>S1149 · CHIMNEYSWEEP</li><li>S0667 · Chrommme</li><li>S0660 · Clambling</li></ul><h3>检测策略（4）</h3><ul><li>DET0093 · Behavioral Detection of User Discovery via Local and Remote Enumeration</li><li>AN0255</li><li>AN0256</li><li>AN0257</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

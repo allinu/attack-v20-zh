@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应用窗口发现（Application Window Discovery） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">应用窗口发现</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>应用窗口发现</h1>
+        <p class="subtitle"><span class="badge id">T1010</span> 原名：Application Window Discovery
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1010</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能试图获取打开的应用程序窗口的列表。窗口列表可以传达有关系统使用方式的信息。例如，有关应用程序窗口的信息可用于识别要收集的潜在数据，以及识别要规避的安全工具（安全软件发现）。攻击者通常滥用系统功能进行此类枚举。例如，他们可能通过命令和脚本解释器命令和原生 API 函数等原生系统功能收集信息。</p>
+        
+        <h3>程序示例（37）</h3><ul><li>S0456 · Aria-body</li><li>S0438 · Attor</li><li>S0454 · Cadelspy</li><li>S0261 · Catchamas</li><li>S1111 · DarkGate</li><li>S0673 · DarkWatchman</li><li>S0038 · Duqu</li><li>S1159 · DUSTTRAP</li><li>S0696 · Flagpro</li><li>S1044 · FunnyDream</li><li>S0531 · Grandoreiro</li><li>G1001 · HEXANE</li><li>S0431 · HotCroissant</li><li>S0260 · InvisiMole</li><li>S0265 · Kazuar</li><li>G0032 · Lazarus Group</li><li>S0409 · Machete</li><li>S0455 · Metamorfo</li><li>S0033 · NetTraveler</li><li>S0198 · NETWIRE</li><li>S1090 · NightClub</li><li>S0385 · njRAT</li><li>S1233 · PAKLOG</li><li>S0435 · PLEAD</li><li>S0012 · PoisonIvy</li><li>S0139 · PowerDuke</li><li>S0650 · QakBot</li><li>S0262 · QuasarRAT</li><li>S0332 · Remcos</li><li>S0375 · Remexi</li><li>S0240 · ROKRAT</li><li>S0692 · SILENTTRINITY</li><li>S0157 · SOUNDBITE</li><li>S1239 · TONESHELL</li><li>S0094 · Trojan.Karagany</li><li>G1017 · Volt Typhoon</li><li>S0219 · WINERACK</li></ul><h3>检测策略（3）</h3><ul><li>DET0097 · Detection of Application Window Enumeration via API or Scripting</li><li>AN0272</li><li>AN0273</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

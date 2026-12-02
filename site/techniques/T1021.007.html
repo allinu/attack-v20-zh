@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Services: Cloud Services — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Remote Services: Cloud Services</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Remote Services: Cloud Services</h1>
+        <p class="subtitle"><span class="badge id">T1021.007</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1021.007</td></tr><tr><td>战术</td><td>横向移动</td></tr><tr><td>适用平台</td><td>IaaS、身份提供程序、办公套件、SaaS</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2023年2月21日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能使用与本地用户身份同步或联合的有效账户，登录被攻陷环境中可访问的云服务。然后攻击者可以以登录用户身份执行管理操作或访问云托管资源。许多企业将集中管理的用户身份联合到云服务，允许用户使用其域凭据登录以访问云控制平面。类似地，攻击者可以通过 Web 控制台或云命令行界面（CLI）（例如云 API）连接到可用的云服务，使用诸如用于 Azure PowerShell 的 Connect-AZAccount、用于 Microsoft Graph PowerShell 的 Connect-MgGraph 以及用于 Google Cloud CLI 的 gcloud auth login 等命令。在某些情况下，攻击者可能能够通过应用程序访问令牌而非用户名和密码对这些服务进行认证。</p>
+        
+        <h3>程序示例（5）</h3><ul><li>G0016 · APT29</li><li>C0027 · C0027</li><li>S9043 · Mini Shai-Hulud</li><li>G1015 · Scattered Spider</li><li>G1053 · Storm-0501</li></ul><h3>缓解措施（2）</h3><ul><li>M1032 · 多因素认证（MFA）</li><li>M1026 · 特权账户管理</li></ul><h3>检测策略（4）</h3><ul><li>DET0008 · Behavioral Detection of Remote Cloud Logins via Valid Accounts</li><li>AN0018</li><li>AN0019</li><li>AN0020</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

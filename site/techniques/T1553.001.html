@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subvert Trust Controls: Gatekeeper Bypass — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Subvert Trust Controls: Gatekeeper Bypass</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Subvert Trust Controls: Gatekeeper Bypass</h1>
+        <p class="subtitle"><span class="badge id">T1553.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1553.001</td></tr><tr><td>战术</td><td>防御损害</td></tr><tr><td>适用平台</td><td>macOS</td></tr><tr><td>贡献者</td><td>Brandon Dalton @PartyD0lphin; Swasti Bhushan Deb, IBM India Pvt. Ltd.</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月5日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能修改文件属性并破坏 Gatekeeper 功能，以规避用户提示并执行不受信任的程序。Gatekeeper 是一组技术，作为 Apple 安全模型的一层，确保只有受信任的应用程序才能在主机上执行。Gatekeeper 建立在雪豹（10.6，2009）中的文件隔离之上，并已发展包含代码签名、安全策略合规性、公证等内容。Gatekeeper 还将首次运行的应用程序与重新打开的应用程序区别对待。基于一个选择加入系统，当文件被下载时，执行下载的应用程序可在文件上设置一个名为 com.apple.quarantine 的扩展属性（xattr）（也称为隔离标志）。Launch Services 以暂停状态打开应用程序。对于设置了隔离标志的首次运行应用程序，Gatekeeper 执行以下功能：检查扩展属性——Gatekeeper 检查隔离标志，然后向用户提供警报提示，允许或拒绝执行。检查系统策略——Gatekeeper 检查系统安全策略，允许执行仅从 App Store 下载的应用，或从 App Store 和已识别开发者下载的应用。代码签名——Gatekeeper 检查来自 Apple Developer ID 的有效代码签名。公证——使用 api.apple-cloudkit.com API，Gatekeeper 联系 Apple 服务器以验证或拉取公证票据，并确保票据未被撤销。用户可以覆盖公证，这将导致执行「未授权应用」的提示，且安全策略将被修改。攻击者可通过逻辑错误（例如利用漏洞实现隐蔽）、未检查的文件类型和外部库，破坏 Gatekeeper 检查中的一项或多项安全控制。例如，在 macOS 13 Ventura 之前，代码签名和公证检查仅在首次启动时进行，使攻击者能够将恶意可执行文件写入先前打开的应用程序，以绕过 Gatekeeper 安全检查。从 USB 闪存驱动器、光盘、外部硬盘、通过本地网络共享的驱动器或使用 curl 命令加载到系统上的应用程序和文件可能不会设置隔离标志。此外，可通过网页挂载攻陷避免设置隔离标志。</p>
+        
+        <h3>程序示例（6）</h3><ul><li>S0369 · CoinTicker</li><li>S1153 · Cuckoo Stealer</li><li>S1016 · MacMa</li><li>S0402 · OSX/Shlayer</li><li>S0352 · OSX_OCEANLOTUS.D</li><li>S0658 · XCSSET</li></ul><h3>缓解措施（1）</h3><ul><li>M1038 · 执行防护</li></ul><h3>检测策略（1）</h3><ul><li>DET0288 · Detect Gatekeeper Bypass via Quarantine Flag and Trust Control Manipulation</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

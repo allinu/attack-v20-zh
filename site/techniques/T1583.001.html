@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acquire Infrastructure: Domains — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Acquire Infrastructure: Domains</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Acquire Infrastructure: Domains</h1>
+        <p class="subtitle"><span class="badge id">T1583.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1583.001</td></tr><tr><td>战术</td><td>资源开发</td></tr><tr><td>适用平台</td><td>PRE</td></tr><tr><td>贡献者</td><td>Deloitte Threat Library Team; Menachem Goldstein; Nikola Kovac; Oleg Kolesnikov, Securonix; Vinayak Wadhwa, Lucideus; Wes Hurd</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2020年9月30日</td></tr><tr><td>最后修改时间</td><td>2026年9月18日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可获取可在定向攻击中使用的域名。域名是用于表示一个或多个 IP 地址的人类可读名称。它们可以购买，在某些情况下也可免费获取。攻击者可将获取的域名用于各种目的，包括钓鱼、网页挂载攻陷和命令与控制。攻击者可选择与合法域名相似的域名，包括使用同形异义字或使用不同的顶级域（TLD）。域名抢注可用于帮助通过网页挂载攻陷投递载荷。攻击者还可使用国际化域名（IDN）和不同字符集（例如西里尔字母、希腊字母等）执行「IDN 同形异义攻击」，创建视觉上相似的仿冒域名，用于向受害者机器投递恶意软件。还可动态生成不同的 URI/URL，以向受害者独特地提供恶意内容（包括一次性、单次使用的域名）。攻击者还可能获取并重新利用过期域名，这些域名可能已基于现有声誉/历史被防御者列入允许列表/信任。每个域名注册商维护一个公开可见的数据库，显示每个注册域名的联系信息。私有 WHOIS 服务显示替代信息，例如其自己的公司数据，而非域名所有者。攻击者可使用此类私有 WHOIS 服务隐藏有关所购域名所有者的信息。攻击者还可通过使用不同的注册信息以及在不同域名注册商处购买域名，进一步干扰对其基础设施的跟踪工作。除合法购买域名外，攻击者还可在被攻陷环境中注册新域名。例如，在 AWS 环境中，攻击者可利用 Route53 域名服务注册域名，并创建指向威胁行为者选择资源的托管区域。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>G0099 · APT-C-36</li><li>G0006 · APT1</li><li>G0007 · APT28</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>G1044 · APT42</li><li>G1002 · BITTER</li><li>C0010 · C0010</li><li>C0011 · C0011</li><li>C0021 · C0021</li><li>C0026 · C0026</li><li>G1052 · Contagious Interview</li><li>C0004 · CostaRicto</li><li>G1012 · CURIUM</li><li>S1111 · DarkGate</li><li>G0035 · Dragonfly</li><li>G1006 · Earth Lusca</li><li>G1011 · EXOTIC LILY</li><li>G0137 · Ferocious Kitten</li><li>G0046 · FIN7</li><li>C0007 · FunnyDream</li><li>G0047 · Gamaredon Group</li><li>G1001 · HEXANE</li><li>C0043 · Indian Critical Infrastructure Intrusions</li><li>G0136 · IndigoZebra</li><li>G0094 · Kimsuky</li><li>G0032 · Lazarus Group</li><li>G0140 · LazyScripter</li><li>G0065 · Leviathan</li><li>G0059 · Magic Hound</li><li>G0045 · menuPass</li><li>G1036 · Moonstone Sleet</li><li>G0069 · MuddyWater</li><li>G0129 · Mustang Panda</li><li>G1059 · NIMBUS MANTICORE</li><li>G0049 · OilRig</li><li>C0022 · Operation Dream Job</li><li>C0016 · Operation Dust Storm</li><li>C0023 · Operation Ghost</li><li>C0006 · Operation Honeybee</li></ul><h3>缓解措施（1）</h3><ul><li>M1056 · 攻陷前</li></ul><h3>检测策略（1）</h3><ul><li>DET0892 · Detection of Domains</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

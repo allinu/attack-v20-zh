@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obfuscated Files or Information: Dynamic API Resolution — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Obfuscated Files or Information: Dynamic API Resolution</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Obfuscated Files or Information: Dynamic API Resolution</h1>
+        <p class="subtitle"><span class="badge id">T1027.007</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1027.007</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2022年8月22日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能对其恶意软件调用的 API 函数进行混淆，然后动态解析，以隐藏恶意功能并阻碍防御分析。恶意软件通常使用操作系统提供的各种原生 API 函数来执行各种任务，例如涉及进程、文件和其他系统工件的任务。恶意软件调用的 API 函数可能会在有效载荷文件中留下字符串等静态痕迹。防御分析人员还可能通过导入地址表（IAT）或其他帮助将调用代码动态链接到提供功能的共享模块的结构，发现二进制文件可能执行哪些函数。为了规避静态或其他防御分析，攻击者可能使用动态 API 解析来隐藏恶意软件特征和功能。与软件加壳类似，动态 API 解析可能会更改文件签名，并混淆恶意 API 函数调用，直到它们在运行时被解析和调用。可以使用各种方法来混淆恶意软件对 API 函数的调用。例如，函数名哈希通常存储在恶意软件中代替文字字符串。恶意软件可以使用这些哈希（或其他标识符）通过 GetProcAddress() 和 LoadLibrary() 等函数手动重现链接和加载过程。这些哈希/标识符还可以使用加密或其他字符串操作技巧进一步混淆（在执行期间需要各种形式的反混淆/解码文件或信息）。</p>
+        
+        <h3>程序示例（21）</h3><ul><li>S1053 · AvosLocker</li><li>S0534 · Bazar</li><li>S1063 · Brute Ratel C4</li><li>S1237 · CANONSTAGER</li><li>S1149 · CHIMNEYSWEEP</li><li>S1236 · CLAIMLOADER</li><li>S9065 · DCSYNCER.SLICK</li><li>S9023 · HiddenFace</li><li>S9007 · HTTPTroy</li><li>G0094 · Kimsuky</li><li>S1160 · Latrodectus</li><li>G0032 · Lazarus Group</li><li>S9020 · LODEINFO</li><li>S9036 · LP-Notes</li><li>G0129 · Mustang Panda</li><li>S0013 · PlugX</li><li>S0147 · Pteranodon</li><li>S1148 · Raccoon Stealer</li><li>S1099 · Samurai</li><li>S1232 · SplatDropper</li><li>S1239 · TONESHELL</li></ul><h3>检测策略（1）</h3><ul><li>DET0091 · Detection Strategy for Dynamic API Resolution via Hash-Based Function Lookups</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

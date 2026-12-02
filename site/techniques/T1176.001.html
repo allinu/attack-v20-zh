@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Extensions: Browser Extensions — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Software Extensions: Browser Extensions</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Software Extensions: Browser Extensions</h1>
+        <p class="subtitle"><span class="badge id">T1176.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1176.001</td></tr><tr><td>战术</td><td>持久化</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Gordon Long, LegioX/Zoom, asaurusrex</td></tr><tr><td>版本</td><td>1.1</td></tr><tr><td>创建时间</td><td>2025年3月30日</td></tr><tr><td>最后修改时间</td><td>2025年9月22日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用互联网浏览器扩展，建立对受害者系统的持久访问。浏览器扩展或插件是小型程序，可为互联网浏览器添加功能并定制其各个方面。它们可通过本地文件或自定义 URL 直接安装，也可通过浏览器应用商店（用户可在其中浏览、安装和管理特定 Web 浏览器的扩展的官方在线平台）安装。扩展通常继承浏览器先前授予的权限。恶意扩展可通过伪装成合法扩展的恶意应用商店下载、社会工程，或由已攻陷系统的攻击者安装到浏览器中。浏览器应用商店的安全性可能有限，因此恶意扩展绕过自动扫描器可能并不困难。根据浏览器的不同，攻击者还可能操纵扩展的更新 URL，从受攻击者控制的服务器安装更新，或操纵移动配置文件以静默安装其他扩展。攻击者可能滥用基于 Chromium 的浏览器加载扩展的方式，通过修改或替换 Preferences 和/或 Secure Preferences 文件来静默安装恶意扩展。当浏览器未运行时，攻击者可更改这些文件，确保扩展被加载、获得所需权限，并将在浏览器会话中持续存在。此方法不需要用户同意，扩展会从磁盘或浏览器的受信任存储中静默加载。在 macOS 11 之前，攻击者可通过命令行使用 profiles 工具安装恶意 .mobileconfig 文件来静默安装浏览器扩展。在 macOS 11 及更高版本中，profiles 工具不再能安装配置配置文件；但 .mobileconfig 文件可在用户交互下被放置并安装。扩展安装后，可在后台浏览网站、窃取用户输入浏览器的所有信息（包括凭据），并可用作 RAT 的安装程序以实现持久化。也有僵尸网络通过恶意 Chrome 扩展使用持久后门进行命令与控制的实例。攻击者还可能使用浏览器扩展修改浏览器权限和组件、隐私设置及其他安全控制，以实现隐蔽。</p>
+        
+        <h3>程序示例（7）</h3><ul><li>S0482 · Bundlore</li><li>S0531 · Grandoreiro</li><li>G0094 · Kimsuky</li><li>S1213 · Lumma Stealer</li><li>S1122 · Mispadu</li><li>S0402 · OSX/Shlayer</li><li>S1201 · TRANSLATEXT</li></ul><h3>缓解措施（5）</h3><ul><li>M1047 · 审计</li><li>M1038 · 执行防护</li><li>M1033 · 限制软件安装</li><li>M1051 · 更新软件</li><li>M1017 · 用户培训</li></ul><h3>检测策略（3）</h3><ul><li>DET0044 · Detecting Malicious Browser Extensions Across Platforms</li><li>AN0124</li><li>AN0125</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

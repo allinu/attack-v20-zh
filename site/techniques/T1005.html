@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>来自本地系统的数据（Data from Local System） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">来自本地系统的数据</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>来自本地系统的数据</h1>
+        <p class="subtitle"><span class="badge id">T1005</span> 原名：Data from Local System
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1005</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>收集</td></tr><tr><td>适用平台</td><td>ESXi、Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Austin Clark, @c2defense; Liran Ravich, CardinalOps; William Cain</td></tr><tr><td>版本</td><td>1.8</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在数据外传之前搜索本地系统源（如文件系统、配置文件、本地数据库、虚拟机文件或进程内存），以查找关注文件和敏感数据。攻击者可能使用命令和脚本解释器（如 cmd）以及网络设备命令行界面来执行此操作，它们具有与文件系统交互以收集信息的功能。攻击者还可能在本地系统上使用自动收集。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S1028 · Action RAT</li><li>G1030 · Agrius</li><li>S1025 · Amadey</li><li>G0138 · Andariel</li><li>C0062 · Anthropic AI-orchestrated Campaign</li><li>S0622 · AppleSeed</li><li>G0006 · APT1</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>G0022 · APT3</li><li>G0067 · APT37</li><li>G0082 · APT38</li><li>G0087 · APT39</li><li>G0096 · APT41</li><li>G0143 · Aquatic Panda</li><li>S1029 · AuTo Stealer</li><li>G0001 · Axiom</li><li>S0642 · BADFLICK</li><li>S0128 · BADNEWS</li><li>S0337 · BadPatch</li><li>S0234 · Bandook</li><li>S0239 · Bankshot</li><li>S0534 · Bazar</li><li>S1246 · BeaverTail</li><li>S0268 · Bisonal</li><li>S0564 · BlackMould</li><li>S0520 · BLINDINGCAN</li><li>S0651 · BoxCaon</li><li>S9015 · BRICKSTORM</li><li>G0060 · BRONZE BUTLER</li><li>S1063 · Brute Ratel C4</li><li>S1039 · Bumblebee</li><li>C0015 · C0015</li><li>C0017 · C0017</li><li>C0026 · C0026</li><li>S0274 · Calisto</li><li>S1224 · CASTLETAP</li><li>S0572 · Caterpillar WebShell</li><li>S1043 · ccf32</li><li>S0674 · CharmPower</li></ul><h3>缓解措施（1）</h3><ul><li>M1057 · 数据防泄漏（DLP）</li></ul><h3>检测策略（5）</h3><ul><li>DET0380 · Detection of Local Data Collection Prior to Exfiltration</li><li>AN1071</li><li>AN1072</li><li>AN1073</li><li>AN1074</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

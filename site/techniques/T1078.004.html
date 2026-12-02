@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Accounts: Cloud Accounts — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Valid Accounts: Cloud Accounts</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Valid Accounts: Cloud Accounts</h1>
+        <p class="subtitle"><span class="badge id">T1078.004</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1078.004</td></tr><tr><td>适用平台</td><td>IaaS、身份提供程序、办公套件、SaaS</td></tr><tr><td>贡献者</td><td>Alon Klayman, Hunters Security; Arun Seelagan, CISA; Eliraz Levi, Hunters Security; Jon Sternstein, Stern Security</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年3月13日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">云环境中的有效账户可能允许攻击者执行操作以实现初始访问、持久化、权限提升或防御规避。云账户是组织为云服务提供商或 SaaS 应用内的用户、远程支持、服务或资源管理而创建和配置的账户。云账户可以仅存在于云端；或者，它们可能通过与 Windows Active Directory 等其他身份源同步或联合，在本地系统和云之间混合加入。服务或用户账户可能通过暴力破解、网络钓鱼或各种其他方式成为攻击者的目标，以获得对环境的访问。联合或同步的账户可能是攻击者影响本地系统和云环境的途径——例如，通过利用共享凭据登录远程服务。高权限云账户，无论是联合、同步还是仅云端的，也可能通过利用基于 SaaS 的软件部署工具在混合加入的设备上运行命令，来跳转到本地环境。攻击者可能在被攻陷的云账户上创建长期存在的额外云凭据，以在环境中维持持久化。此类凭据还可用于绕过多因素认证等安全控制。云账户还可能能够通过在环境内通过各种方式承担临时提升的云访问权限或其他权限。角色分配或角色承担策略中的错误配置可能允许攻击者使用这些机制来利用超出账户预期范围的权限。此类权限过高的账户可用于通过云 API 或其他方法从在线存储账户和数据库收集敏感数据。例如，在 Azure 环境中，攻击者可能以 Azure 托管标识为目标。</p>
+        
+        <h3>程序示例（23）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>G0064 · APT33</li><li>G0082 · APT38</li><li>G1023 · APT5</li><li>C0027 · C0027</li><li>G0125 · HAFNIUM</li><li>G0004 · Ke3chang</li><li>G1004 · LAPSUS$</li><li>S9043 · Mini Shai-Hulud</li><li>G1059 · NIMBUS MANTICORE</li><li>S1091 · Pacu</li><li>S0683 · Peirates</li><li>S0684 · ROADTools</li><li>G1015 · Scattered Spider</li><li>S9008 · Shai-Hulud</li><li>G1057 · ShinyHunters</li><li>C0024 · SolarWinds Compromise</li><li>G1053 · Storm-0501</li><li>G1056 · TeamPCP</li><li>S9009 · TruffleHog</li><li>G1055 · VOID MANTICORE</li></ul><h3>缓解措施（7）</h3><ul><li>M1036 · 账户使用策略</li><li>M1015 · Active Directory 配置</li><li>M1032 · 多因素认证（MFA）</li><li>M1027 · 密码策略</li><li>M1026 · 特权账户管理</li><li>M1018 · 用户账户管理</li><li>M1017 · 用户培训</li></ul><h3>检测策略（4）</h3><ul><li>DET0546 · Detection of Abused or Compromised Cloud Accounts for Access and Persistence</li><li>AN1504</li><li>AN1505</li><li>AN1506</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

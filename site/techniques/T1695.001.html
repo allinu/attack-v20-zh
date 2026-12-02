@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Communications: Serial COM — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Block Communications: Serial COM</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Block Communications: Serial COM</h1>
+        <p class="subtitle"><span class="badge id">T1695.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1695.001</td></tr><tr><td>战术</td><td>抑制响应功能</td></tr><tr><td>适用平台</td><td>嵌入式、Linux、网络设备、Windows</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2026年4月20日</td></tr><tr><td>最后修改时间</td><td>2026年10月13日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能阻止对串行 COM 的访问，以防止指令或配置到达目标设备。串行通信端口（COM）允许与控制系统设备通信。设备可以通过此类串行 COM 接收命令和配置消息，也使用串行 COM 发送命令和报告消息。阻断设备串行 COM 还可能阻断命令消息和报告消息。串行转以太网转换器通常连接到串行 COM，以促进串行设备与以太网设备之间的通信。阻断串行 COM 的一种方法是与转换器的以太网侧建立并持续保持一个 TCP 会话。串行转以太网转换器可能开放若干端口以支持多路通信。例如，如果有三个可用的串行 COM——1、2 和 3——转换器可能监听对应端口 20001、20002 和 20003。如果通过其中一个端口建立 TCP/IP 连接并保持打开，则该端口将无法供另一方使用。攻击者实现这一点的一种方式是使用以下命令，通过 Telnet 在串行端口 1 上与位于 10.0.0.1 的串行转以太网转换器发起 TCP 会话：telnet 10.0.0.1 20001。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>C0028 · 2015 Ukraine Electric Power Attack</li><li>S0604 · Industroyer</li></ul><h3>缓解措施（3）</h3><ul><li>M0807 · 网络允许列表</li><li>M0930 · 网络分段</li><li>M0810 · 带外通信通道</li></ul><h3>检测策略（4）</h3><ul><li>DET0797 · Detection of Block Serial COM</li><li>AN2119</li><li>AN2200</li><li>AN2280</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

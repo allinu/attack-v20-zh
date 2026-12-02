@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtualization/Sandbox Evasion: Time Based Checks — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Virtualization/Sandbox Evasion: Time Based Checks</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Virtualization/Sandbox Evasion: Time Based Checks</h1>
+        <p class="subtitle"><span class="badge id">T1497.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1497.003</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Deloitte Threat Library Team; Jeff Felling, Red Canary; Jorge Orchilles, SCYTHE; Ruben Dodge, @shotgunner101</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2020年3月6日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能采用各种基于时间的方法来检测虚拟化及分析环境，特别是那些试图操纵时间机制以模拟更长时间流逝的环境。这可能包括枚举基于时间的属性，例如运行时间或系统时钟。攻击者可使用 GetTickCount 和 GetSystemTimeAsFileTime 等调用，以确定自己是否在虚拟机或沙箱中运行，也可能通过在睡眠函数执行前后采样并计算环境时间戳的预期值，来识别沙箱加速时间的行为。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0584 · AppleJeus</li><li>S0642 · BADFLICK</li><li>S0534 · Bazar</li><li>S0574 · BendyBear</li><li>S0268 · Bisonal</li><li>S1063 · Brute Ratel C4</li><li>S1039 · Bumblebee</li><li>S9042 · CanisterWorm</li><li>S0660 · Clambling</li><li>S0611 · Clop</li><li>S0115 · Crimson</li><li>S1066 · DarkTortilla</li><li>S0694 · DRATzarus</li><li>S0554 · Egregor</li><li>S0396 · EvilBunny</li><li>S9003 · evilginx2</li><li>S0512 · FatDuke</li><li>S0493 · GoldenSpy</li><li>S0588 · GoldMax</li><li>S1138 · Gootloader</li><li>S0632 · GrimAgent</li><li>S0561 · GuLoader</li><li>S1229 · Havoc</li><li>S0697 · HermeticWiper</li><li>S9023 · HiddenFace</li><li>S1132 · IPsec Helper</li><li>S0513 · LiteDuke</li><li>S0447 · Lokibot</li><li>S1141 · LunarWeb</li><li>S1059 · metaMain</li><li>S0439 · Okrum</li><li>C0022 · Operation Dream Job</li><li>S0626 · P8RAT</li><li>S0453 · Pony</li><li>S0650 · QakBot</li><li>S0565 · Raindrop</li><li>S1212 · RansomHub</li><li>S1018 · Saint Bot</li><li>S1086 · Snip3</li><li>S0627 · SodaMaster</li></ul><h3>检测策略（3）</h3><ul><li>DET0141 · Detect Time-Based Evasion via Sleep, Timer Loops, and Delayed Execution</li><li>AN0397</li><li>AN0398</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

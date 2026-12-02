@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命令与控制（Command and Control） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../../css/bootstrap.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link active" href="../../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link" href="../../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../../index.html">首页</a><a class="nav-link" href="../../matrices/index.html">矩阵</a><a class="nav-link active" href="../../tactics/index.html">战术</a><a class="nav-link" href="../../techniques/index.html">技术</a><a class="nav-link" href="../../mitigations/index.html">缓解措施</a><a class="nav-link" href="../../datasources/index.html">数据源</a><a class="nav-link" href="../../datacomponents/index.html">数据组件</a><a class="nav-link" href="../../assets/index.html">资产</a><a class="nav-link" href="../../groups/index.html">群组</a><a class="nav-link" href="../../software/index.html">软件</a><a class="nav-link" href="../../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="../index.html">战术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">命令与控制</li></ol></nav>
+    <main class="main">
+<div class="card">
+            <h1>命令与控制</h1>
+            <p class="subtitle"><span class="badge id">TA0037</span> 原名：Command and Control · 领域：移动（Mobile）</p>
+            <p>攻击者正试图与被攻陷的设备通信以控制它们。命令与控制战术表示攻击者如何与他们在目标网络内控制的系统进行通信。根据系统配置和网络拓扑，攻击者可以通过多种方式建立命令与控制，其隐蔽程度各不相同。由于攻击者在网络层面可用的变化范围很广，仅使用最常见的因素来描述命令与控制之间的差异。在所记录的方法中仍有大量具体技术，这很大程度上是因为定义新协议以及使用现有的合法协议和网络服务进行通信非常容易。由此产生的分类应有助于传达这样的概念：在没有先验知识的情况下，通过命令与控制协议检测入侵从长远来看是一项困难的任务。攻击者在网络层面规避防御的主要限制是测试和部署工具以快速更改其协议、对现有防御技术的了解，以及访问合法 Web 服务——这些服务在适当使用时使其工具难以与良性流量区分。此外，在移动环境中，移动设备经常连接到企业控制之外的网络，例如蜂窝网络或公共 Wi-Fi 网络。攻击者可能试图通过在这些网络上通信来规避检测，甚至可能使用非互联网协议机制，例如短消息服务（SMS）。然而，蜂窝网络通常有数据上限和/或额外数据费用，这可能增加攻击者通信被检测的可能性。</p>
+            </div>
+            <div class="card"><h2>相关技术（17）</h2><ul><li><a href="../../techniques/T1437.001.html">Application Layer Protocol: Web Protocols</a> <span class="badge id">T1437.001</span></li><li><a href="../../techniques/T1637.001.html">Dynamic Resolution: Domain Generation Algorithms</a> <span class="badge id">T1637.001</span></li><li><a href="../../techniques/T1521.002.html">Encrypted Channel: Asymmetric Cryptography</a> <span class="badge id">T1521.002</span></li><li><a href="../../techniques/T1521.003.html">Encrypted Channel: SSL Pinning</a> <span class="badge id">T1521.003</span></li><li><a href="../../techniques/T1521.001.html">Encrypted Channel: Symmetric Cryptography</a> <span class="badge id">T1521.001</span></li><li><a href="../../techniques/T1481.002.html">Web Service: Bidirectional Communication</a> <span class="badge id">T1481.002</span></li><li><a href="../../techniques/T1481.001.html">Web Service: Dead Drop Resolver</a> <span class="badge id">T1481.001</span></li><li><a href="../../techniques/T1481.003.html">Web Service: One-Way Communication</a> <span class="badge id">T1481.003</span></li><li><a href="../../techniques/T1481.html">Web 服务</a> <span class="badge id">T1481</span></li><li><a href="../../techniques/T1544.html">入侵工具传输</a> <span class="badge id">T1544</span></li><li><a href="../../techniques/T1521.html">加密通道</a> <span class="badge id">T1521</span></li><li><a href="../../techniques/T1637.html">动态解析</a> <span class="badge id">T1637</span></li><li><a href="../../techniques/T1644.html">带外数据</a> <span class="badge id">T1644</span></li><li><a href="../../techniques/T1437.html">应用层协议</a> <span class="badge id">T1437</span></li><li><a href="../../techniques/T1616.html">调用控制</a> <span class="badge id">T1616</span></li><li><a href="../../techniques/T1663.html">远程访问软件</a> <span class="badge id">T1663</span></li><li><a href="../../techniques/T1509.html">非标准端口</a> <span class="badge id">T1509</span></li></ul></div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

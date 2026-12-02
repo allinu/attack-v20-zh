@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滥用辅助功能（Abuse Accessibility Features） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">滥用辅助功能</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>滥用辅助功能</h1>
+        <p class="subtitle"><span class="badge id">T1453</span> 原名：Abuse Accessibility Features
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1453</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>适用平台</td><td>Android</td></tr><tr><td>贡献者</td><td>Liran Ravich, CardinalOps; Lukáš Štefanko, ESET</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2017年10月25日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用 Android 设备中的辅助功能来窃取敏感数据，并将恶意软件传播到其他设备。Android 中的辅助功能旨在帮助残障用户执行各种任务，例如使用操作块控制灯泡，以及更改设备的用户界面，例如更改字体大小、调整对比度或颜色。攻击者滥用辅助功能的一个例子是覆盖一个模仿合法登录屏幕的 HTML 对象。用户在该覆盖的 HTML 对象中输入凭据，随后凭据被发送给攻击者。另一个例子是恶意辅助功能充当键盘记录器。键盘记录器监控 EditText 字段的变化并将其发送给攻击者。这种攻击方法也已在键盘记录中描述；而滥用辅助功能则捕获对辅助功能的整体滥用。</p>
+        
+        <h3>程序示例（8）</h3><ul><li>S0422 · Anubis</li><li>S1083 · Chameleon</li><li>S1225 · CherryBlos</li><li>S9004 · Crocodilus</li><li>S9005 · DocSwap</li><li>S1067 · FluBot</li><li>S1231 · GodFather</li><li>S9006 · VajraSpy</li></ul><h3>缓解措施（1）</h3><ul><li>M1011 · 用户指南</li></ul><h3>检测策略（1）</h3><ul><li>DET0697 · Detection of Abuse Accessibility Features</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

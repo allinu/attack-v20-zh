@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据备份（Data Backup） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link active" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link" href="../techniques/index.html">技术</a><a class="nav-link active" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">缓解措施</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">数据备份</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>数据备份</h1>
+        <p class="subtitle"><span class="badge id">M1053</span> 原名：Data Backup</p>
+        <p>数据备份涉及获取并安全存储来自最终用户系统和关键服务器的数据备份。它确保在系统被攻陷、勒索软件攻击或其他中断发生时数据仍然可用。备份过程应包括加固备份系统、实施安全存储解决方案，并使备份与企业网络隔离，以防止在真实事件期间被攻陷。此缓解措施可通过以下措施实施：定期备份计划：使用场景：确保关键数据及时且一致地备份。实施方式：为所有关键服务器和系统安排每日增量备份和每周完整备份。不可变备份：使用场景：保护备份免遭修改或删除，即使攻击者也无法做到。实施方式：对备份使用一次写入多次读取（WORM）存储，防止勒索软件加密或删除备份文件。备份加密：使用场景：在传输和存储期间保护数据完整性和机密性。实施方式：在将备份存储到本地、云端或远程位置之前，使用强加密协议（例如 AES-256）对其进行加密。异地备份存储：使用场景：确保物理灾难或现场入侵期间的数据可用性。实施方式：使用基于云的解决方案（如 AWS S3、Azure Backup）或物理异地存储来维护关键数据的副本。备份测试：使用场景：验证备份完整性并确保可恢复性。实施方式：定期测试数据恢复过程，确保备份未损坏且可快速恢复。</p>
+        
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

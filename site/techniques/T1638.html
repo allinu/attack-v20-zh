@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中间人攻击（Adversary-in-the-Middle）（Adversary-in-the-Middle） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">中间人攻击（Adversary-in-the-Middle）</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>中间人攻击（Adversary-in-the-Middle）</h1>
+        <p class="subtitle"><span class="badge id">T1638</span> 原名：Adversary-in-the-Middle
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1638</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>收集</td></tr><tr><td>适用平台</td><td>Android、iOS</td></tr><tr><td>版本</td><td>2.2</td></tr><tr><td>创建时间</td><td>2022年4月5日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能试图将自己置于两台或多台联网设备之间，以支持传输中数据操纵或端点拒绝服务等后续行为。中间人攻击可以通过多种机制实现。例如，恶意应用可以将自身注册为 VPN 客户端，从而有效地将设备流量重定向到攻击者控制的资源。在 Android 和 iOS 上，注册为 VPN 客户端都需要用户同意；此外，iOS 设备还需要 Apple 授予的特殊授权。或者，具有提权权限的恶意应用可以利用这些权限获得对网络流量的访问权限。具体到 Android 设备，磁盘内攻击者是一种中间人攻击类型，攻击者监控并操纵应用与外部存储之间交换的数据。为实现这一点，恶意应用首先请求访问设备上的多媒体文件（READ_EXTERNAL STORAGE 和 WRITE_EXTERNAL_STORAGE），随后该应用读取设备上的数据和/或向设备写入恶意软件。虽然这种访问请求很常见，但当被恶意使用时，攻击者可能因滥用该权限而访问文件和其他敏感数据。已有多款应用被证明易受此类攻击；然而，对权限和输入验证的严格审查可以缓解该攻击。在移动设备之外，攻击者可能通过使用伪基站或 Wi-Fi 接入点来捕获流量。这些设备使攻击者能够在网络流量离开设备后、流向目的地的过程中对其进行捕获。在本地网络中，攻击者可以使用企业级技术，例如 ARP 缓存投毒或 DHCP 欺骗。如果应用对其网络流量进行了适当加密，则根据捕获位置的不同，攻击者可能无法访问敏感数据。例如，正确实现 Apple 的应用传输安全（ATS）和 Android 的网络安全配置（NSC）可以防止敏感数据泄露。</p>
+        
+        <h3>程序示例（3）</h3><ul><li>S0288 · KeyRaider</li><li>S0407 · Monokle</li><li>S1062 · S.O.V.A.</li></ul><h3>缓解措施（2）</h3><ul><li>M1009 · 加密网络流量</li><li>M1006 · 使用较新的操作系统版本</li></ul><h3>检测策略（2）</h3><ul><li>DET0623 · Detection of Adversary-in-the-Middle</li><li>AN1688</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

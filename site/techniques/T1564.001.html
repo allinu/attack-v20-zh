@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide Artifacts: Hidden Files and Directories — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Hide Artifacts: Hidden Files and Directories</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Hide Artifacts: Hidden Files and Directories</h1>
+        <p class="subtitle"><span class="badge id">T1564.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1564.001</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Gr@ve_Rose (tcpdump101.com on bsky)</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年2月26日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可将文件和目录设置为隐藏，以规避检测机制。为防止普通用户意外更改系统上的特殊文件，大多数操作系统都有「隐藏」文件的概念。当用户使用 GUI 浏览文件系统或在命令行上使用普通命令时，这些文件不会显示。用户必须通过一系列图形用户界面（GUI）提示或命令行开关（Windows 上的 dir /a，Linux 和 macOS 上的 ls –a）明确要求显示隐藏文件。在 Linux 和 Mac 上，用户只需在文件或文件夹名称的第一个字符放置「.」，即可将特定文件标记为隐藏。以句点「.」开头的文件和文件夹默认在 Finder 应用程序和标准命令行实用程序（如「ls」）中隐藏。用户必须专门更改设置才能查看这些文件。macOS 上的文件还可标记 UF_HIDDEN 标志，防止其在 Finder.app 中可见，但仍允许在 Terminal.app 中看到。在 Windows 上，用户可使用 attrib.exe 二进制文件将特定文件标记为隐藏。许多应用程序创建这些隐藏文件和文件夹来存储信息，以免杂乱用户的工作区。例如，SSH 实用程序创建一个隐藏的 .ssh 文件夹，其中包含用户的已知主机和密钥。此外，攻击者可能以允许文件被隐藏的方式命名文件，例如仅将文件命名为「空格」字符。攻击者可利用这一点在系统任何位置隐藏文件和文件夹，并规避不包含隐藏文件调查的典型用户或系统分析。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0331 · Agent Tesla</li><li>S0584 · AppleJeus</li><li>G0007 · APT28</li><li>G0050 · APT32</li><li>S0438 · Attor</li><li>S1176 · attrib</li><li>S0475 · BackConfig</li><li>S0274 · Calisto</li><li>S0484 · Carberp</li><li>S1043 · ccf32</li><li>S1236 · CLAIMLOADER</li><li>S0660 · Clambling</li><li>S1105 · COATHANGER</li><li>S0369 · CoinTicker</li><li>S1153 · Cuckoo Stealer</li><li>S0497 · Dacls</li><li>S1111 · DarkGate</li><li>S0634 · EnvyScout</li><li>S0569 · Explosive</li><li>G1016 · FIN13</li><li>G0046 · FIN7</li><li>S0277 · FruitFly</li><li>G0125 · HAFNIUM</li><li>S1230 · HIUPAN</li><li>S0278 · iKitten</li><li>S0434 · Imminent Monitor</li><li>S0260 · InvisiMole</li><li>S0015 · Ixeshe</li><li>S0162 · Komplex</li><li>G0032 · Lazarus Group</li><li>S0447 · Lokibot</li><li>S0451 · LoudMiner</li><li>G1014 · LuminousMoth</li><li>S0409 · Machete</li><li>S0282 · MacSpy</li><li>S0339 · Micropsia</li><li>G0129 · Mustang Panda</li><li>S0198 · NETWIRE</li><li>S0439 · Okrum</li><li>S0402 · OSX/Shlayer</li></ul><h3>检测策略（3）</h3><ul><li>DET0032 · Detection Strategy for Hidden Files and Directories</li><li>AN0092</li><li>AN0093</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

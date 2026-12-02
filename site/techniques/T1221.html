@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模板注入（Template Injection） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">模板注入</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>模板注入</h1>
+        <p class="subtitle"><span class="badge id">T1221</span> 原名：Template Injection
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1221</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>贡献者</td><td>Brian Wiltse @evalstrings; Michael Raggi @aRtAGGI; Patrick Campbell, @pjcampbe11</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2018年10月17日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在用户文档模板中创建或修改引用，以隐藏恶意代码或强制身份验证尝试。例如，Microsoft 的 Office Open XML（OOXML）规范定义了一种基于 XML 的 Office 文档格式（.docx、.xlsx、.pptx），以取代旧的二进制格式（.doc、.xls、.ppt）。OOXML 文件是打包在一起的 ZIP 存档，由各种 XML 文件组成，这些文件称为部件，包含共同定义文档如何呈现的属性。部件内的属性可能引用通过在线 URL 访问的共享公共资源。例如，模板属性可能引用一个文件，作为预格式化的文档蓝图，在文档加载时获取。攻击者可能滥用这些模板，初步隐藏要通过用户文档执行的恶意代码。注入到文档中的模板引用可能使恶意载荷在文档加载时被获取并执行。这些文档可通过钓鱼和/或污染共享内容等其他技术投递，并可能规避静态检测，因为在恶意载荷被获取之前不存在典型指标（VBA 宏、脚本等）。已有实际案例显示模板注入被用于加载包含漏洞利用的恶意代码。攻击者还可能修改 .rtf 文件中的 *\template 控制字，以类似方式隐藏并下载恶意代码。这个合法的控制字值本意是模板文件资源的文件目标，在打开 .rtf 文件时检索和加载。然而，攻击者可能更改现有 .rtf 文件的字节，插入模板控制字字段，以包含恶意载荷的 URL 资源。此技术还可能通过注入 SMB/HTTPS（或其他提示凭据的）URL 并触发身份验证尝试来实现强制身份验证。</p>
+        
+        <h3>程序示例（12）</h3><ul><li>G0007 · APT28</li><li>S0631 · Chaes</li><li>G0142 · Confucius</li><li>G0079 · DarkHydrus</li><li>G0035 · Dragonfly</li><li>C0001 · Frankenstein</li><li>G0047 · Gamaredon Group</li><li>G0100 · Inception</li><li>G1054 · MirrorFace</li><li>C0022 · Operation Dream Job</li><li>G0081 · Tropic Trooper</li><li>S0670 · WarzoneRAT</li></ul><h3>缓解措施（4）</h3><ul><li>M1049 · 防病毒/反恶意软件</li><li>M1042 · 禁用或移除功能或程序</li><li>M1031 · 网络入侵防护</li><li>M1017 · 用户培训</li></ul><h3>检测策略（1）</h3><ul><li>DET0566 · Template Injection Detection - Windows</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

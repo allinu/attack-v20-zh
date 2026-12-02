@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Alternate Authentication Material: Application Access Token — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Use Alternate Authentication Material: Application Access Token</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Use Alternate Authentication Material: Application Access Token</h1>
+        <p class="subtitle"><span class="badge id">T1550.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1550.001</td></tr><tr><td>战术</td><td>横向移动</td></tr><tr><td>适用平台</td><td>容器、IaaS、身份提供程序、办公套件、SaaS</td></tr><tr><td>贡献者</td><td>Blake Strom, Microsoft Threat Intelligence; Dylan Silva, AWS Security; Ian Davila, Tidal Cyber; Jack Burns, HubSpot; Jeff Sakowicz, Microsoft Identity Developer Platform Services (IDPM Services); Mark Wee; Pawel Partyka, Microsoft Threat Intelligence; Saisha Agrawal, Microsoft Threat Intelligent Center (MSTIC); Shailesh Tiwary (Indian Army)</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年1月30日</td></tr><tr><td>最后修改时间</td><td>2026年11月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可使用窃取的应用程序访问令牌绕过典型身份验证过程，访问远程系统上的受限账户、信息或服务。这些令牌通常从用户或服务处窃取，用于代替登录凭据。应用程序访问令牌用于代表用户或服务发出授权的 API 请求，通常用于访问云、基于容器的应用程序和软件即服务（SaaS）中的资源。OAuth 是一种常用框架，向用户颁发令牌以访问系统。这些框架协同使用以验证用户并确定允许用户执行哪些操作。一旦身份确立，令牌便允许授权操作，而无需传递用户的实际凭据。因此，令牌被攻陷可能使攻击者通过恶意应用程序获得对其他站点资源的访问。例如，对于基于云的电子邮件服务，一旦 OAuth 访问令牌被授予恶意应用程序，如果授予了支持后台访问的「刷新」令牌，它可能获得对用户账户功能的长期访问。有了 OAuth 访问令牌，攻击者可使用用户授予的 REST API 执行电子邮件搜索和联系人枚举等功能。被攻陷的访问令牌可用作攻陷其他服务的初始步骤。例如，如果令牌授予对受害者主电子邮件的访问，攻击者可能通过触发忘记密码例程，将访问扩展到目标订阅的所有其他服务。在 AWS 和 GCP 环境中，攻击者可触发请求以另一用户账户权限获取短期访问令牌。随后，攻击者可使用该令牌请求数据或执行原账户无法执行的操作。如果此功能的权限配置错误——例如允许所有用户为特定账户请求令牌——攻击者可能获得对云账户的初始访问或提升其权限。通过令牌的直接 API 访问抵消了第二身份验证因素的有效性，并可能不受更改密码等直观对策的影响。例如，在 AWS 环境中，攻陷了用户 AWS API 凭据的攻击者可能使用 sts:GetFederationToken API 调用创建联合用户会话，该会话与原始用户具有相同权限，但即使原始用户凭据被停用也可能持续存在。此外，通过 API 通道的访问滥用即使从服务提供商端也可能难以检测，因为该访问仍可能与合法工作流高度吻合。</p>
+        
+        <h3>程序示例（11）</h3><ul><li>G0007 · APT28</li><li>S9042 · CanisterWorm</li><li>S1023 · CreepyDrive</li><li>G0125 · HAFNIUM</li><li>S9044 · Kali365</li><li>S9043 · Mini Shai-Hulud</li><li>S0683 · Peirates</li><li>S9008 · Shai-Hulud</li><li>G1057 · ShinyHunters</li><li>C0024 · SolarWinds Compromise</li><li>G1056 · TeamPCP</li></ul><h3>缓解措施（5）</h3><ul><li>M1036 · 账户使用策略</li><li>M1013 · 应用程序开发者指南</li><li>M1047 · 审计</li><li>M1041 · 加密敏感信息</li><li>M1021 · 限制基于 Web 的内容</li></ul><h3>检测策略（5）</h3><ul><li>DET0185</li><li>AN0527</li><li>AN0528</li><li>AN0529</li><li>AN0530</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

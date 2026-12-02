@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtualization/Sandbox Evasion: System Checks — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Virtualization/Sandbox Evasion: System Checks</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Virtualization/Sandbox Evasion: System Checks</h1>
+        <p class="subtitle"><span class="badge id">T1497.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1497.001</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Deloitte Threat Library Team; Kostya Vasilkov</td></tr><tr><td>版本</td><td>3.0</td></tr><tr><td>创建时间</td><td>2020年3月6日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能采用各种系统检查来检测和规避虚拟化及分析环境。这可能包括根据对表明存在虚拟机环境（VME）或沙箱的痕迹检查结果来改变行为。如果攻击者检测到 VME，他们可能改变恶意软件以脱离受害者，或隐藏植入体的核心功能。他们还可能在下放二级或额外载荷之前搜索 VME 痕迹。攻击者可能在自动发现期间使用从虚拟化/沙箱规避中获得的信息来塑造后续行为。具体检查因目标和/或攻击者而异，但可能涉及 Windows Management Instrumentation、PowerShell、系统信息发现和查询注册表等行为，以获取系统信息并搜索 VME 痕迹。攻击者可能在内存、进程、文件系统、硬件和/或注册表中搜索 VME 痕迹。攻击者可使用脚本将这些检查自动化为一个脚本，然后在程序确定系统为虚拟环境时退出。检查可能包括通用系统属性，例如主机/域名和网络流量样本。攻击者还可能检查网络适配器地址、CPU 核心数以及可用内存/驱动器大小。执行后，恶意软件还可能使用文件和目录发现，检查自身是否保存在具有意外甚至与分析相关的命名痕迹（如 malware、sample 或 hash）的文件夹或文件中。其他常见检查可能枚举这些应用程序特有的正在运行的服务、系统上的已安装程序、制造商/产品字段中与虚拟机应用相关的字符串，以及 VME 特有的硬件/处理器指令。在 VMWare 等应用程序中，攻击者还可使用特殊 I/O 端口发送命令并接收输出。硬件检查（例如风扇、温度和音频设备的存在）也可用于收集可指示虚拟环境的证据。攻击者还可能查询这些设备的特定读数。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0373 · Astaroth</li><li>S1087 · AsyncRAT</li><li>S0438 · Attor</li><li>S0337 · BadPatch</li><li>S1070 · Black Basta</li><li>S1180 · BlackByte Ransomware</li><li>S0657 · BLUELIGHT</li><li>S1039 · Bumblebee</li><li>S0527 · CSPY Downloader</li><li>S1111 · DarkGate</li><li>G0012 · Darkhotel</li><li>S1066 · DarkTortilla</li><li>S0354 · Denis</li><li>S1159 · DUSTTRAP</li><li>S0024 · Dyre</li><li>S0396 · EvilBunny</li><li>G0120 · Evilnum</li><li>S1179 · Exbyte</li><li>S0679 · Ferocious</li><li>S0182 · FinFisher</li><li>C0001 · Frankenstein</li><li>G0047 · Gamaredon Group</li><li>S0588 · GoldMax</li><li>S0531 · Grandoreiro</li><li>S0237 · GravityRAT</li><li>S0561 · GuLoader</li><li>S9018 · HeartCrypt</li><li>S0260 · InvisiMole</li><li>G0094 · Kimsuky</li><li>S1160 · Latrodectus</li><li>S0532 · Lucifer</li><li>S1213 · Lumma Stealer</li><li>S1048 · macOS.OSAMiner</li><li>S0576 · MegaCortex</li><li>S9043 · Mini Shai-Hulud</li><li>S9060 · MiniBus</li><li>S1122 · Mispadu</li><li>S0637 · NativeZone</li><li>S1147 · Nightdoor</li><li>S0644 · ObliqueRAT</li></ul><h3>检测策略（3）</h3><ul><li>DET0168 · Virtualization/Sandbox Evasion via System Checks across Windows, Linux, macOS</li><li>AN0479</li><li>AN0480</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

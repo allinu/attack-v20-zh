@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Triggered Execution: Python Startup Hooks — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Event Triggered Execution: Python Startup Hooks</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Event Triggered Execution: Python Startup Hooks</h1>
+        <p class="subtitle"><span class="badge id">T1546.018</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1546.018</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Pyae Heinn Kyaw, CSIRT @ Salesforce; Ruben Groenewoud (@RFGroenewoud)</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2025年5月22日</td></tr><tr><td>最后修改时间</td><td>2025年10月21日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能利用 Python 的启动机制（包括路径配置（.pth）文件以及 sitecustomize.py 或 usercustomize.py 模块）来实现持久化。这些文件在 Python 解释器初始化期间自动处理，允许在每次调用 Python 时执行任意代码。路径配置文件旨在通过 import 语句扩展 Python 的模块搜索路径。如果 .pth 文件放置在 Python 的 site-packages 或 dist-packages 目录中，任何以 import 开头的行都会在 Python 调用时自动执行。类似地，如果 sitecustomize.py 或 usercustomize.py 存在于 Python 路径中，这些文件将在解释器启动时被导入，其中的任何代码都将执行。攻击者可滥用这些机制，在 Python 被广泛使用（例如在生产环境中用于自动化或脚本编写）的系统上建立持久化。</p>
+        
+        <h3>程序示例（2）</h3><ul><li>S9043 · Mini Shai-Hulud</li><li>S9041 · TeamPCP Cloud Stealer</li></ul><h3>检测策略（1）</h3><ul><li>DET0258 · Linux Python Startup Hook Persistence via .pth and Customize Files (T1546.018)</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

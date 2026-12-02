@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduled Task/Job: Cron — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Scheduled Task/Job: Cron</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Scheduled Task/Job: Cron</h1>
+        <p class="subtitle"><span class="badge id">T1053.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1053.003</td></tr><tr><td>适用平台</td><td>ESXi、Linux、macOS</td></tr><tr><td>版本</td><td>1.3</td></tr><tr><td>创建时间</td><td>2019年12月3日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能滥用 cron 实用工具执行任务调度，以实现恶意代码的初始或周期性执行。cron 实用工具是类 Unix 操作系统中基于时间的作业调度程序。crontab 文件包含要运行的 cron 条目计划和执行指定时间。任何 crontab 文件都存储在操作系统特定的文件路径中。攻击者可能在 Linux 或 Unix 环境中使用 cron 在系统启动时或按计划执行程序以实现持久化。在 ESXi 环境中，cron 作业必须直接通过 crontab 文件创建（例如 /var/spool/cron/crontabs/root）。</p>
+        
+        <h3>程序示例（19）</h3><ul><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>S0504 · Anchor</li><li>G0082 · APT38</li><li>G1023 · APT5</li><li>S9045 · BACKUPOSINT v9.0 APEX PREDATOR</li><li>S0401 · Exaramel for Linux</li><li>S0588 · GoldMax</li><li>S1198 · Gomir</li><li>S0163 · Janicab</li><li>S0599 · Kinsing</li><li>S0198 · NETWIRE</li><li>S1107 · NKAbuse</li><li>C0048 · Operation MidnightEclipse</li><li>S0587 · Penquin</li><li>G0106 · Rocke</li><li>S0468 · Skidmap</li><li>S0374 · SpeakUp</li><li>S9051 · The Gentlemen Ransomware</li><li>S0341 · Xbash</li></ul><h3>缓解措施（2）</h3><ul><li>M1047 · 审计</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（3）</h3><ul><li>DET0290 · Cross-Platform Detection of Cron Job Abuse for Persistence and Execution</li><li>AN0806</li><li>AN0807</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

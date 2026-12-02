@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通过替代协议外传（Exfiltration Over Alternative Protocol） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">通过替代协议外传</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>通过替代协议外传</h1>
+        <p class="subtitle"><span class="badge id">T1048</span> 原名：Exfiltration Over Alternative Protocol
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1048</td></tr><tr><td>子技术</td><td>T1048.001 , T1048.002 , T1048.003</td></tr><tr><td>战术</td><td>外传</td></tr><tr><td>适用平台</td><td>ESXi、IaaS、Linux、网络设备、办公套件、SaaS、Windows、macOS</td></tr><tr><td>贡献者</td><td>Alfredo Abarca; William Cain</td></tr><tr><td>版本</td><td>1.6</td></tr><tr><td>创建时间</td><td>2017年5月31日</td></tr><tr><td>最后修改时间</td><td>2026年9月3日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能通过使用与现有命令与控制渠道不同的协议外传数据来窃取数据。数据也可能被发送到主命令与控制服务器之外的备用网络位置。备用协议包括 FTP、SMTP、HTTP/S、DNS、SMB 或任何未用作主命令与控制渠道的其他网络协议。攻击者还可能选择加密和/或混淆这些备用渠道。通过替代协议外传可以使用各种常见操作系统实用工具完成，例如 Net /SMB 或 FTP。在 macOS 和 Linux 上，可使用 curl 调用 HTTP/S 或 FTP/S 等协议从系统外传数据。许多 IaaS 和 SaaS 平台（例如 Microsoft Exchange、Microsoft SharePoint、GitHub 和 AWS S3）支持通过 Web 控制台或云 API 直接下载文件、电子邮件、源代码和其他敏感信息。</p>
+        
+        <h3>程序示例（9）</h3><ul><li>S0677 · AADInternals</li><li>S0482 · Bundlore</li><li>S0631 · Chaes</li><li>S0503 · FrameworkPOS</li><li>S0203 · Hydraq</li><li>S0641 · Kobalos</li><li>G1040 · Play</li><li>S0428 · PoetRAT</li><li>G0139 · TeamTNT</li></ul><h3>缓解措施（6）</h3><ul><li>M1057 · 数据防泄漏（DLP）</li><li>M1037 · 过滤网络流量</li><li>M1031 · 网络入侵防护</li><li>M1030 · 网络分段</li><li>M1022 · 限制文件和目录权限</li><li>M1018 · 用户账户管理</li></ul><h3>检测策略（5）</h3><ul><li>DET0131 · Behavioral Detection Strategy for Exfiltration Over Alternative Protocol</li><li>AN0368</li><li>AN0369</li><li>AN0370</li><li>AN0371</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

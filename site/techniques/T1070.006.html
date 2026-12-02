@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator Removal: Timestomp — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Indicator Removal: Timestomp</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Indicator Removal: Timestomp</h1>
+        <p class="subtitle"><span class="badge id">T1070.006</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1070.006</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>ESXi、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Mike Hartley @mikehartley10; Romain Dumont, ESET</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年1月31日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能修改文件时间属性以隐藏新文件或对现有文件的更改。时间戳篡改（Timestomping）是一种修改文件时间戳（修改、访问、创建和更改时间）的技术，通常用于模仿同一文件夹中的文件，将恶意文件与合法文件融合。在 Windows 系统中，$STANDARD_INFORMATION（$SI）和 $FILE_NAME（$FN）属性都在主文件表（MFT）文件中记录时间。$SI（日期/时间戳）显示给最终用户，包括在文件系统视图中，而 $FN 由内核处理。修改 $SI 属性是最常见的时间戳篡改方法，因为可以使用 API 调用在用户级别修改它。然而，$FN 时间戳篡改通常需要与系统内核交互或移动或重命名文件。攻击者修改文件时间戳，使其在取证调查者或文件分析工具看来不显眼。为了规避依赖于识别 $SI 和 $FN 属性之间差异的检测，攻击者还可能通过同时修改两个属性的时间来进行双重时间戳篡改。在 Linux 系统和 ESXi 服务器上，威胁行为者可能尝试使用 touch -a -m -t 时间戳 文件名（将访问和修改时间设置为特定值）或 touch -r 文件名 文件名（将访问和修改时间设置为与另一个文件匹配）等命令执行时间戳篡改。时间戳篡改可与文件名伪装结合使用，以隐藏恶意软件和工具。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0066 · 3PARA RAT</li><li>C0064 · AI-Assisted Breach of Mexico&#x27;s Government Infrastructure</li><li>G0007 · APT28</li><li>G0016 · APT29</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>G1023 · APT5</li><li>S0438 · Attor</li><li>S0239 · Bankshot</li><li>S0570 · BitPaymer</li><li>S1181 · BlackByte 2.0 Ransomware</li><li>S0520 · BLINDINGCAN</li><li>S1226 · BOOKWORM</li><li>S1161 · BPFDoor</li><li>C0032 · C0032</li><li>G0114 · Chimera</li><li>S1149 · CHIMNEYSWEEP</li><li>S0020 · China Chopper</li><li>S0154 · Cobalt Strike</li><li>C0029 · Cutting Edge</li><li>S0687 · Cyclops Blink</li><li>S0021 · Derusbi</li><li>S0081 · Elise</li><li>S0363 · Empire</li><li>S0568 · EVILNUM</li><li>S0181 · FALLCHILL</li><li>S0168 · Gazer</li><li>S0666 · Gelsemium</li><li>S9023 · HiddenFace</li><li>S0260 · InvisiMole</li><li>S0387 · KeyBoy</li><li>G0094 · Kimsuky</li><li>S0641 · Kobalos</li><li>G0032 · Lazarus Group</li><li>S1016 · MacMa</li><li>S1059 · metaMain</li><li>S0083 · Misdat</li><li>S1135 · MultiLayer Wiper</li><li>G0129 · Mustang Panda</li><li>S1090 · NightClub</li></ul><h3>检测策略（4）</h3><ul><li>DET0591 · Cross-Platform Behavioral Detection of File Timestomping via Metadata Tampering</li><li>AN1627</li><li>AN1628</li><li>AN1629</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

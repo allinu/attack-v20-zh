@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Signaling: Socket Filters — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Traffic Signaling: Socket Filters</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Traffic Signaling: Socket Filters</h1>
+        <p class="subtitle"><span class="badge id">T1205.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1205.002</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>CrowdStrike; Tim (Wadhwa-)Brown</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2022年9月30日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能将过滤器附加到网络套接字上，以监控并激活用于持久化或命令与控制的后门。有了提升的权限，攻击者可使用 libpcap 库等功能打开套接字并安装过滤器，以允许或阻止某些类型的数据通过该套接字。过滤器可能应用于通过指定网络接口的所有流量（如果未指定，则应用于每个接口）。当网络接口收到符合过滤条件的数据包时，可在主机上触发其他操作，例如激活反向 shell。要建立连接，攻击者会向目标主机发送符合所安装过滤条件的特制数据包。攻击者已使用这些套接字过滤器触发植入体的安装、执行 ping 回连，以及调用命令 shell。与这些套接字过滤器的通信也可结合协议隧道使用。过滤器可安装在任何安装了 libpcap 的类 Unix 平台上，或使用 Winpcap 的 Windows 主机上。攻击者可使用带 pcap_setfilter 的 libpcap，或使用带 SO_ATTACH_FILTER 选项的标准库函数 setsockopt。由于在收到数据包之前套接字连接不活动，此行为可能难以检测，因为主机上缺乏活动、CPU 开销低，且对原始套接字使用的可见性有限。</p>
+        
+        <h3>程序示例（4）</h3><ul><li>S1161 · BPFDoor</li><li>S1224 · CASTLETAP</li><li>S0587 · Penquin</li><li>S1123 · PITSTOP</li></ul><h3>缓解措施（1）</h3><ul><li>M1037 · 过滤网络流量</li></ul><h3>检测策略（3）</h3><ul><li>DET0162 · Socket-filter trigger → on-host raw-socket activity → reverse connection (T1205.002)</li><li>AN0463</li><li>AN0464</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

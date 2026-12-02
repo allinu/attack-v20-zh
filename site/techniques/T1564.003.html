@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide Artifacts: Hidden Window — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Hide Artifacts: Hidden Window</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Hide Artifacts: Hidden Window</h1>
+        <p class="subtitle"><span class="badge id">T1564.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1564.003</td></tr><tr><td>战术</td><td>隐蔽</td></tr><tr><td>适用平台</td><td>Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Liran Ravich, CardinalOps; Mark Tsipershtein; Travis Smith, Tripwire; Vijay Lalwani</td></tr><tr><td>版本</td><td>2.0</td></tr><tr><td>创建时间</td><td>2020年3月13日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可使用隐藏窗口将恶意活动对用户目击隐藏起来。在某些情况下，应用程序执行操作时通常会显示的窗口可以被隐藏。系统管理员可利用这一点，在执行管理任务时避免干扰用户工作环境。攻击者可能滥用这些功能，对用户隐藏原本可见的窗口，以免用户警觉系统上的攻击者活动。在 macOS 上，应用程序如何运行的配置列在属性列表（plist）文件中。这些文件中的标签之一是 apple.awt.UIElement，它允许 Java 应用程序阻止应用图标出现在 Dock 中。一个常见用途是应用程序在系统托盘中运行，但又不希望同时显示在 Dock 中。类似地，在 Windows 上，PowerShell、Jscript 和 Visual Basic 等脚本语言有多种功能可使窗口隐藏。一个例子是 powershell.exe -WindowStyle Hidden。还可编辑 Windows 注册表，对当前用户隐藏应用程序窗口。例如，将 HKEY_CURRENT_USER\Console\%SystemRoot%_System32_WindowsPowerShell_v1.0_PowerShell.exe 注册表键中的 WindowPosition 子键设置为最大值，PowerShell 窗口将在屏幕外打开并被隐藏。此外，Windows 支持 CreateDesktop() API，可创建带有自己对应 explorer.exe 进程的隐藏桌面窗口。在隐藏桌面窗口上运行的所有应用程序（例如隐藏 VNC（hVNC）会话）对其他桌面窗口不可见。攻击者还可能利用 cmd.exe 作为父进程，然后使用 LOLBin（例如 DeviceCredentialDeployment.exe）隐藏窗口。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>S0331 · Agent Tesla</li><li>G0099 · APT-C-36</li><li>G0073 · APT19</li><li>G0007 · APT28</li><li>G0022 · APT3</li><li>G0050 · APT32</li><li>G0082 · APT38</li><li>S0373 · Astaroth</li><li>S1087 · AsyncRAT</li><li>S1053 · AvosLocker</li><li>S0360 · BONDUPDATER</li><li>S1226 · BOOKWORM</li><li>S1237 · CANONSTAGER</li><li>G0052 · CopyKittens</li><li>S0625 · Cuba</li><li>G0079 · DarkHydrus</li><li>G0009 · Deep Panda</li><li>G0046 · FIN7</li><li>G0047 · Gamaredon Group</li><li>S9010 · GlassWorm</li><li>G0078 · Gorgon Group</li><li>S0037 · HAMMERTOSS</li><li>G0126 · Higaisa</li><li>S0431 · HotCroissant</li><li>S1152 · IMAPLoader</li><li>S1245 · InvisibleFerret</li><li>S0260 · InvisiMole</li><li>S1020 · Kevin</li><li>S0387 · KeyBoy</li><li>G0094 · Kimsuky</li><li>S0437 · Kivars</li><li>S0250 · Koadic</li><li>S0669 · KOCTOPUS</li><li>S1199 · LockBit 2.0</li><li>S1213 · Lumma Stealer</li><li>G0059 · Magic Hound</li><li>S0500 · MCMD</li><li>G1051 · Medusa Group</li><li>S1244 · Medusa Ransomware</li><li>S0455 · Metamorfo</li></ul><h3>缓解措施（2）</h3><ul><li>M1038 · 执行防护</li><li>M1033 · 限制软件安装</li></ul><h3>检测策略（3）</h3><ul><li>DET0128 · Detection Strategy for Hidden Windows</li><li>AN0361</li><li>AN0362</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

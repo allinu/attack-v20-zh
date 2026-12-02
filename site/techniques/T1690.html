@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阻止命令历史记录（Prevent Command History Logging） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">阻止命令历史记录</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>阻止命令历史记录</h1>
+        <p class="subtitle"><span class="badge id">T1690</span> 原名：Prevent Command History Logging
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1690</td></tr><tr><td>子技术</td><td>No sub-techniques</td></tr><tr><td>战术</td><td>防御损害</td></tr><tr><td>适用平台</td><td>ESXi、Linux、网络设备、Windows、macOS</td></tr><tr><td>贡献者</td><td>Austin Clark, @c2defense; Emile Kenning, Sophos; Vikas Singh, Sophos</td></tr><tr><td>版本</td><td>1.0</td></tr><tr><td>创建时间</td><td>2026年4月14日</td></tr><tr><td>最后修改时间</td><td>2026年5月12日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能削弱命令历史记录功能，以隐藏其在已攻陷系统上运行的命令。各种命令解释器都会记录用户在终端中输入的命令，以便用户回顾自己执行过的操作。在 Linux 和 macOS 上，命令历史记录保存在由环境变量 HISTFILE 指向的文件中。当用户注销系统时，这些信息会被刷新到用户主目录中名为 ~/.bash_history 的文件。HISTCONTROL 环境变量决定 history 命令应保存哪些内容，并最终在用户注销时保存到 ~/.bash_history 文件中。HISTCONTROL 在 macOS 上默认不存在，但可由用户设置并会被遵循。HISTFILE 环境变量也在某些 ESXi 系统中使用。攻击者可能清除该历史环境变量（unset HISTFILE），或将命令历史大小设置为零（export HISTFILESIZE=0），以阻止命令被记录。此外，HISTCONTROL 可以通过设置为「ignorespace」来忽略以空格开头的命令。HISTCONTROL 也可以通过设置为「ignoredups」来忽略重复命令。在某些 Linux 系统中，该变量默认设置为「ignoreboth」，同时涵盖上述两种情况。这意味着「 ls」不会被保存，而「ls」会被 history 保存。攻击者可以滥用这一点，只需在所有终端命令前加一个空格，即可不留痕迹地操作。在 Windows 系统上，PSReadLine 模块会跟踪所有 PowerShell 会话中使用的命令，并将其写入文件（默认为 $env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt）。攻击者可以使用 Set-PSReadLineOption -HistorySavePath {File Path} 更改这些日志的保存位置。这将导致 ConsoleHost_history.txt 停止接收日志。此外，可以使用 PowerShell 命令 Set-PSReadlineOption -HistorySaveStyle SaveNothing 关闭向该文件记录日志。攻击者还可能在网络设备上利用网络设备 CLI 禁用历史命令记录（例如 no logging）。</p>
+        
+        <h3>程序示例（13）</h3><ul><li>G0082 · APT38</li><li>C0046 · ArcaneDoor</li><li>S1161 · BPFDoor</li><li>S9015 · BRICKSTORM</li><li>S1186 · Line Dancer</li><li>G1051 · Medusa Group</li><li>C0056 · RedPenguin</li><li>G1041 · Sea Turtle</li><li>S0692 · SILENTTRINITY</li><li>S9024 · SPAWNCHIMERA</li><li>S9051 · The Gentlemen Ransomware</li><li>G1048 · UNC3886</li><li>S1217 · VIRTUALPITA</li></ul><h3>缓解措施（2）</h3><ul><li>M1039 · 环境变量权限</li><li>M1028 · 操作系统配置</li></ul><h3>检测策略（5）</h3><ul><li>DET0563</li><li>AN1556</li><li>AN1557</li><li>AN1558</li><li>AN1559</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

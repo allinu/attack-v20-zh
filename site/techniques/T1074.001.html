@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Staged: Local Data Staging — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Data Staged: Local Data Staging</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Data Staged: Local Data Staging</h1>
+        <p class="subtitle"><span class="badge id">T1074.001</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1074.001</td></tr><tr><td>战术</td><td>收集</td></tr><tr><td>适用平台</td><td>ESXi、Linux、Windows、macOS</td></tr><tr><td>贡献者</td><td>Massimiliano Romano, BT Security</td></tr><tr><td>版本</td><td>1.2</td></tr><tr><td>创建时间</td><td>2020年3月13日</td></tr><tr><td>最后修改时间</td><td>2026年9月11日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能在数据外传之前将收集的数据暂存到本地系统上的中央位置或目录。数据可以保存在单独的文件中，或通过归档收集的数据等技术组合成一个文件。可能使用交互式命令 shell，并且可以使用 cmd 和 bash 中的通用功能将数据复制到暂存位置。攻击者还可能将收集的数据暂存到系统的各种可用格式/位置中，包括本地存储数据库/存储库或 Windows 注册表。</p>
+        
+        <h3>程序示例（40）</h3><ul><li>C0063 · 2025 Poland Wiper Attacks</li><li>S0045 · ADVSTORESHELL</li><li>G1030 · Agrius</li><li>C0062 · Anthropic AI-orchestrated Campaign</li><li>S0622 · AppleSeed</li><li>G0007 · APT28</li><li>C0051 · APT28 Nearest Neighbor Campaign</li><li>G0022 · APT3</li><li>G0082 · APT38</li><li>G0087 · APT39</li><li>C0040 · APT41 DUST</li><li>G1023 · APT5</li><li>S0373 · Astaroth</li><li>S0438 · Attor</li><li>S1029 · AuTo Stealer</li><li>G0135 · BackdoorDiplomacy</li><li>S0128 · BADNEWS</li><li>S0337 · BadPatch</li><li>S1246 · BeaverTail</li><li>S0651 · BoxCaon</li><li>C0015 · C0015</li><li>C0017 · C0017</li><li>C0032 · C0032</li><li>S0274 · Calisto</li><li>S0335 · Carbon</li><li>S0261 · Catchamas</li><li>S1043 · ccf32</li><li>G0114 · Chimera</li><li>S1149 · CHIMNEYSWEEP</li><li>S0667 · Chrommme</li><li>S1235 · CorKLOG</li><li>S0538 · Crutch</li><li>S1153 · Cuckoo Stealer</li><li>S0673 · DarkWatchman</li><li>S9065 · DCSYNCER.SLICK</li><li>G0035 · Dragonfly</li><li>S9013 · DRYHOOK</li><li>S0567 · Dtrack</li><li>S0038 · Duqu</li><li>S0062 · DustySky</li></ul><h3>检测策略（4）</h3><ul><li>DET0261 · Detection of Local Data Staging Prior to Exfiltration</li><li>AN0725</li><li>AN0726</li><li>AN0727</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

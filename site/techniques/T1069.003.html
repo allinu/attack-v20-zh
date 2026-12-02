@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission Groups Discovery: Cloud Groups — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Permission Groups Discovery: Cloud Groups</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Permission Groups Discovery: Cloud Groups</h1>
+        <p class="subtitle"><span class="badge id">T1069.003</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1069.003</td></tr><tr><td>战术</td><td>发现</td></tr><tr><td>适用平台</td><td>IaaS、身份提供程序、办公套件、SaaS</td></tr><tr><td>贡献者</td><td>Isif Ibrahima, Mandiant; Regina Elwell</td></tr><tr><td>版本</td><td>1.5</td></tr><tr><td>创建时间</td><td>2020年2月21日</td></tr><tr><td>最后修改时间</td><td>2026年11月4日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可能试图查找云组和权限设置。了解云权限组可以帮助攻击者确定环境中用户和组的特定角色，以及哪些用户与特定组关联。通过认证访问，可以使用多种工具查找权限组。Get-MsolRole PowerShell cmdlet 可用于获取 Exchange 和 Office 365 账户的角色和权限组。Azure CLI（AZ CLI）和 Google Cloud Identity Provider API 也提供获取权限组的接口。命令 az ad user get-member-groups 将列出 Azure 中与用户账户关联的组，而 API 端点 GET https://cloudidentity.googleapis.com/v1/groups 列出 Google 中用户可用的组资源。在 AWS 中，ListRolePolicies 和 ListAttachedRolePolicies 命令允许用户枚举附加到角色的策略。攻击者可能尝试列出对象的 ACL 以确定所有者和对对象具有访问权限的其他账户，例如通过 AWS GetBucketAcl API。使用此信息，攻击者可以以对给定对象具有权限的账户为目标，或利用他们已经攻陷的账户访问该对象。</p>
+        
+        <h3>程序示例（5）</h3><ul><li>S0677 · AADInternals</li><li>C0027 · C0027</li><li>S1091 · Pacu</li><li>S0684 · ROADTools</li><li>G1057 · ShinyHunters</li></ul><h3>检测策略（3）</h3><ul><li>DET0251 · Behavioral Detection of Cloud Group Enumeration via API and CLI Access</li><li>AN0696</li><li>AN0697</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

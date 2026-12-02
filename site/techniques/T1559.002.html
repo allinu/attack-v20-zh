@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inter-Process Communication: Dynamic Data Exchange — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link" href="../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link active" href="../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../index.html">首页</a><a class="nav-link" href="../matrices/index.html">矩阵</a><a class="nav-link" href="../tactics/index.html">战术</a><a class="nav-link active" href="../techniques/index.html">技术</a><a class="nav-link" href="../mitigations/index.html">缓解措施</a><a class="nav-link" href="../datasources/index.html">数据源</a><a class="nav-link" href="../datacomponents/index.html">数据组件</a><a class="nav-link" href="../assets/index.html">资产</a><a class="nav-link" href="../groups/index.html">群组</a><a class="nav-link" href="../software/index.html">软件</a><a class="nav-link" href="../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="index.html">技术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">Inter-Process Communication: Dynamic Data Exchange</li></ol></nav>
+    <main class="main">
+<div class="card">
+        <h1>Inter-Process Communication: Dynamic Data Exchange</h1>
+        <p class="subtitle"><span class="badge id">T1559.002</span>
+        </p>
+        <table class="meta-table"><tr><td>编号</td><td>T1559.002</td></tr><tr><td>战术</td><td>执行</td></tr><tr><td>适用平台</td><td>Windows</td></tr><tr><td>版本</td><td>1.4</td></tr><tr><td>创建时间</td><td>2020年2月12日</td></tr><tr><td>最后修改时间</td><td>2025年10月24日</td></tr></table>
+        
+        <p class="tech-desc">攻击者可使用 Windows 动态数据交换（DDE）执行任意命令。DDE 是一种客户端-服务器协议，用于应用程序之间一次性或持续的进程间通信（IPC）。建立链接后，应用程序可自主交换事务，包括字符串、温数据链接（数据项更改时的通知）、热数据链接（数据项更改的副本）和命令执行请求。对象链接与嵌入（OLE），即在文档之间链接数据的能力，最初通过 DDE 实现。尽管已被组件对象模型取代，DDE 仍可通过注册表键在 Windows 10 和大多数 Microsoft Office 2016 中启用。Microsoft Office 文档可被 DDE 命令污染，直接或通过该嵌入文件，用于通过钓鱼活动或托管 Web 内容投递执行，从而避免使用 Visual Basic for Applications（VBA）宏。类似地，攻击者可能通过在使用 Windows 电子表格程序打开的 CSV 文件中嵌入 DDE 公式，感染载荷以在受害设备上执行应用程序和/或命令。DDE 也可被在已攻陷机器上操作、无法直接访问命令和脚本解释器的攻击者利用。DDE 执行可通过分布式组件对象模型（DCOM）等远程服务远程调用。</p>
+        
+        <h3>程序示例（20）</h3><ul><li>G0007 · APT28</li><li>G0067 · APT37</li><li>G1002 · BITTER</li><li>G0080 · Cobalt Group</li><li>G0046 · FIN7</li><li>G0084 · Gallmaker</li><li>S0237 · GravityRAT</li><li>S0391 · HAWKBALL</li><li>S0387 · KeyBoy</li><li>G0065 · Leviathan</li><li>G0069 · MuddyWater</li><li>C0013 · Operation Sharpshooter</li><li>G0040 · Patchwork</li><li>S0428 · PoetRAT</li><li>S0223 · POWERSTATS</li><li>S0458 · Ramsay</li><li>S0148 · RTM</li><li>G0121 · Sidewinder</li><li>G0092 · TA505</li><li>S0476 · Valak</li></ul><h3>缓解措施（4）</h3><ul><li>M1048 · 应用程序隔离与沙箱</li><li>M1040 · 端点行为防护</li><li>M1042 · 禁用或移除功能或程序</li><li>M1054 · 软件配置</li></ul><h3>检测策略（1）</h3><ul><li>DET0504 · Detect Abuse of Dynamic Data Exchange (T1559.002)</li></ul>
+        </div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>

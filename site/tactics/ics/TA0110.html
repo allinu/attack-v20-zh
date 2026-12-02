@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>持久化（Persistence） — ATT&amp;CK v20 中文版</title>
+<link rel="stylesheet" href="../../css/bootstrap.min.css">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="container-fluid attack-website-wrapper d-flex flex-column ">
+<div class="row sticky-top flex-grow-0 flex-shrink-1">
+<header class="col px-0">
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <a class="navbar-brand" href="../../index.html">ATT&amp;CK® <span class="brand-ver">v20</span> <span class="brand-zh">中文版</span></a>
+  <div class="collapse navbar-collapse">
+    <ul class="nav nav-tabs ml-auto"><li class="nav-item"><a class="nav-link" href="../../index.html">首页</a></li><li class="nav-item"><a class="nav-link" href="../../matrices/index.html">矩阵</a></li><li class="nav-item"><a class="nav-link active" href="../../tactics/index.html">战术</a></li><li class="nav-item"><a class="nav-link" href="../../techniques/index.html">技术</a></li><li class="nav-item"><a class="nav-link" href="../../mitigations/index.html">缓解措施</a></li><li class="nav-item"><a class="nav-link" href="../../datasources/index.html">数据源</a></li><li class="nav-item"><a class="nav-link" href="../../datacomponents/index.html">数据组件</a></li><li class="nav-item"><a class="nav-link" href="../../assets/index.html">资产</a></li><li class="nav-item"><a class="nav-link" href="../../groups/index.html">群组</a></li><li class="nav-item"><a class="nav-link" href="../../software/index.html">软件</a></li><li class="nav-item"><a class="nav-link" href="../../campaigns/index.html">行动</a></li></ul>
+  </div>
+</nav>
+</header>
+</div>
+<div class="row flex-grow-1 flex-shrink-0">
+  <div class="sidebar-col col-xl-2 col-lg-2 col-md-12 pt-3">
+    <div class="sidebar-sticky">
+  <nav class="nav flex-column side-nav">
+    <div class="side-title">知识库</div>
+    <a class="nav-link" href="../../index.html">首页</a><a class="nav-link" href="../../matrices/index.html">矩阵</a><a class="nav-link active" href="../../tactics/index.html">战术</a><a class="nav-link" href="../../techniques/index.html">技术</a><a class="nav-link" href="../../mitigations/index.html">缓解措施</a><a class="nav-link" href="../../datasources/index.html">数据源</a><a class="nav-link" href="../../datacomponents/index.html">数据组件</a><a class="nav-link" href="../../assets/index.html">资产</a><a class="nav-link" href="../../groups/index.html">群组</a><a class="nav-link" href="../../software/index.html">软件</a><a class="nav-link" href="../../campaigns/index.html">行动</a>
+    
+  </nav>
+</div>
+  </div>
+  <div class="tab-content col-xl-10 col-lg-10 col-md-12 pt-3 main-content">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../index.html">首页</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item"><a href="../index.html">战术</a></li><li class="breadcrumb-item"><span class="bc-sep">›</span></li><li class="breadcrumb-item">持久化</li></ol></nav>
+    <main class="main">
+<div class="card">
+            <h1>持久化</h1>
+            <p class="subtitle"><span class="badge id">TA0110</span> 原名：Persistence · 领域：工业控制系统（ICS）</p>
+            <p>攻击者正试图在你的 ICS 环境中维持其立足点。持久化由攻击者用来在重启、凭据更改以及其他可能切断其访问的中断之后保持对 ICS 系统和设备访问的技术组成。用于持久化的技术包括任何允许他们确保持续活动并在系统上保持立足点的访问、操作或配置更改。这可能包括替换或劫持合法代码、固件和其他项目文件，或添加启动代码并将程序下载到设备上。</p>
+            </div>
+            <div class="card"><h2>相关技术（10）</h2><ul><li><a href="../../techniques/T1694.001.html">Insecure Credentials: Default Credentials</a> <span class="badge id">T1694.001</span></li><li><a href="../../techniques/T1694.002.html">Insecure Credentials: Hardcoded Credentials</a> <span class="badge id">T1694.002</span></li><li><a href="../../techniques/T1693.002.html">Modify Firmware: Module Firmware</a> <span class="badge id">T1693.002</span></li><li><a href="../../techniques/T1693.001.html">Modify Firmware: System Firmware</a> <span class="badge id">T1693.001</span></li><li><a href="../../techniques/T0873.001.html">Project File Infection: Siemens Project File Format</a> <span class="badge id">T0873.001</span></li><li><a href="../../techniques/T1694.html">不安全凭据</a> <span class="badge id">T1694</span></li><li><a href="../../techniques/T1693.html">修改固件</a> <span class="badge id">T1693</span></li><li><a href="../../techniques/T0889.html">修改程序</a> <span class="badge id">T0889</span></li><li><a href="../../techniques/T0859.html">有效账户</a> <span class="badge id">T0859</span></li><li><a href="../../techniques/T0873.html">项目文件感染</a> <span class="badge id">T0873</span></li></ul></div>
+    </main>
+  </div>
+</div>
+<div class="row flex-grow-0 flex-shrink-1">
+  <footer class="col footer">
+    依据 <a href="https://attack.mitre.org/versions/v20/" target="_blank">MITRE ATT&amp;CK v20</a> 网站内容翻译整理 ·
+    术语采用国内安全行业通行译法，无统一译名者保留英文 · 本页为离线静态页面
+  </footer>
+</div>
+</div>
+</body>
+</html>
